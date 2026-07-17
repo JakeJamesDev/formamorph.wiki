@@ -2,7 +2,7 @@
 
 All notable changes to Formamorph. This fork's first line is **2.0.0** — a full TypeScript rebuild of the upstream JavaScript app ([FieryLionite's Formamorph](https://fierylion.itch.io/formamorph), ~v1.2) — with feature parity as the baseline plus new features on top.
 
-> ✅ **2.0.0 – 2.4.0 are released** (collapsed below). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **2.4.0** — the latest released version.
+> ✅ **2.0.0 – 2.4.1 are released** (collapsed below). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **2.4.1** — the latest released version.
 
 Each release groups changes as **Major** / **Minor**, then **Added** / **Removed** / **Fixed**, and within those by audience: 👤 user-facing · 🛠️ developer tooling · ⚙️ backend / invisible.
 
@@ -10,22 +10,23 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 ## 🚧 In Progress
 
-_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **2.4.0** (just released below)._
+_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **2.4.1** (just released below)._
+
+---
+
+<details>
+<summary><strong>✅ 2.4.1 — Released 2026-07-16</strong> — a fix-only follow-up to 2.4.0: sub-locations you can walk back out of and a narrator that knows what place you're inside, dropdowns that stay on screen, and desktop publishing that can update and delete again (click to expand)</summary>
 
 ### Minor Changes
-
-#### ➕ Added
-
-- **👤 User-facing**
-  - **Browse and download community characters and dictionaries.** Community Creations gains Characters and Dictionaries tabs, with the same search, filters, sorting, and paging worlds already had — each tab scoped to its own kind. Downloading one adds it straight to your library, and the button tells you what you're getting: nothing yet, a re-download of the copy you hold, or an update when the author has published a newer version. Each listing keeps a single local copy that a re-download refreshes in place — so if you've edited yours, it asks before replacing it. An oversized portrait offers the same Optimize / Downscale / Keep choice worlds do.
-  - **Publish a character or dictionary.** When you're signed in, the character and dictionary editors gain a **Publish** button, working the same way worlds already do: publish as new, or pick one of your existing listings to update. A character with no portrait and a dictionary (which has no art at all) both get stand-in cover art on the listing, so every card looks right in the grid. Only listings of the same type are offered as update targets — a world can't be replaced by a character.
-- **⚙️ Backend**
-  - **Characters and dictionaries can remember where they came from.** Their local library records now carry the same community link worlds already had — which listing a copy was downloaded from, the version held, when it was downloaded, and whether you've since edited it. The link survives an editor save, and editing a downloaded copy marks it as yours so a later re-download can't quietly overwrite your changes. It's device-local: it never travels in an exported character card or dictionary file, though a **backup** does carry it, the same way backups already carry this for worlds.
 
 #### 🐛 Fixed
 
 - **👤 User-facing**
-  - **Publishing works when you've published a lot.** The publish dialog only ever listed your first 10 published worlds, so an 11th could never be picked to update — it simply wasn't there, with nothing to say so. It now lists every world you've published, and the list scrolls instead of growing the dialog off the top and bottom of the screen (which could put the Publish button out of reach).
+  - **The AI now knows what place your location is inside, and you can walk back out of it.** The **Reachable** scope on the Location and Entities prompt chips now sends the location that contains your current one — listed first — alongside its neighbors, so the narrator knows what building the room is in and who's out there. Previously nothing you could put in a prompt could mention it at all. It's also somewhere you can now travel to: moving into a sub-location with no sub-locations of its own and no neighbors used to strand you there permanently, because the game worked out where you could go from a place without ever considering the one containing it. No prompt edits needed — if you use the Reachable chip, this arrives on its own.
+  - **Long dropdown lists no longer run off the top of the screen.** In a world with a lot of locations, the Change Location list was tall enough that it opened upward and had its top cut off by the edge of the screen, putting the first locations out of reach. Dropdowns now size themselves to the space actually available and scroll inside it. Affects every dropdown in the app, not just Change Location — most noticeable on shorter screens.
+  - **Updating and deleting your published worlds works again in the desktop app.** Publishing an update over an existing world, or deleting one you'd already posted, failed in the desktop app with a "Failed to fetch" error — while both worked fine in the browser. The desktop app rewrites the community server's permissions so a native app can talk to it, and that rewrite was accidentally dropping the permission to update or delete. Publishing a brand-new world and downloading were never affected, and nothing about your worlds or the server needed changing.
+
+</details>
 
 ---
 
