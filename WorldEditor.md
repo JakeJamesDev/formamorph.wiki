@@ -138,11 +138,9 @@ Two more worth knowing:
 
 ### Locations
 
-The link lives on the **location**, not the entity. The Locations picker here is a convenience — it writes the entity into each of those locations' own entity lists. You can set the same relationship from either end.
+The link lives on the **entity**: one character's whereabouts is one field, however many places it turns up in. The location's own Entities picker is the same relationship seen from the other end — set it wherever you prefer.
 
-That storage detail has one consequence worth knowing:
-
-> ⚠️ **Deleting a location drops its entities from it, silently.** The assignments live on the location, so they go when it does. The entities themselves survive — but one that was only in that location is now in no location, which means it never reaches the AI again. Nothing warns you, and the entity still looks fine in its own tab.
+> ⚠️ **Deleting a location removes it from everyone who was there, silently.** The entities themselves survive — but one that was only in that location is now in no location, which means it never reaches the AI again. Nothing warns you, and the entity still looks fine in its own tab.
 
 The default prompt feeds entities from three places, as separate blocks: the player's **current location**, its **sub-locations**, and **reachable** locations.
 
@@ -204,6 +202,8 @@ What nesting decides is where **the story** can take the player. When the AI rea
 | A **top-level** location | Down into its own sub-locations |
 | A **sub-location** | Down into its children, **up** to its parent, and **sideways** to its siblings |
 
+…unless you've drawn a **Connection** between two places, which takes over that pair entirely — see [Connections](#connections) below.
+
 By default the story *offers* the move — a small **Move to _X_?** prompt with **Go** and **Dismiss** — rather than making it for you.
 
 Two consequences worth knowing:
@@ -233,7 +233,27 @@ The **✨ toolbar** beside AI-Facing Summary can draft it from your AI-Facing De
 
 ### Entities
 
-The **Entities** picker lists who's at this location. It's the same link an entity's own **Locations** picker writes, seen from the other end — set it wherever you prefer.
+The **Entities** picker lists who's at this location. Membership is stored on each entity, so editing here writes to their **Locations** — the same link, set from whichever end suits you.
+
+### Connections
+
+Nesting hands out travel for free, and it's always mutual. **Connections** are the deliberate version: a link between *any* two locations, wherever they sit in the tree.
+
+The **Connections** section on a location lists every link it's part of, seen from where you're standing:
+
+| Direction | Means |
+|---|---|
+| **Two-Way** | The story can move the player either way. This is what a new Connection starts as. |
+| **Outgoing** | The story can leave here for the other place — and can never bring them back. |
+| **Incoming** | The story can arrive here from the other place, but not go the other way. |
+
+Pick a place from the **Connect to…** dropdown and press **Add Connection**. The **Travel Hint** box is optional and goes to the AI — *through the shimmering portal*, *down the rope ladder* — so the story knows *how* the trip is made.
+
+> ⚠️ **A Connection replaces whatever free travel those two places had.** That's what makes a one-way link genuinely one-way, even between two sub-locations of the same place. The story is never offered the trip back — it isn't told not to take it, it simply never sees it.
+
+One Connection is one link, so it appears on **both** locations' panels — flipping it from either end moves the same record, and deleting it from either end deletes it once. Deleting a location deletes its Connections with it.
+
+> 💡 The player's own location list is still unfiltered — Connections steer the *story*, exactly like nesting does.
 
 ### Starting location
 
@@ -247,9 +267,7 @@ The checkbox marks a place a new game can begin. It does more than it looks:
 
 ### Getting started
 
-Write the AI-Facing Description first — it's the one doing the work. Reach for nesting when you want the story to move the player on its own, and tick at least one starting location so new games don't begin somewhere arbitrary.
-
-> 📎 The world file also supports a `connections` list for wiring locations together by name, but there's no editor field for it — it can only be set by hand-editing the world JSON.
+Write the AI-Facing Description first — it's the one doing the work. Reach for nesting when you want the story to move the player on its own, add Connections where you want a link nesting can't express, and tick at least one starting location so new games don't begin somewhere arbitrary.
 
 ---
 
