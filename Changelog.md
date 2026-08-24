@@ -14,8 +14,15 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 ### Minor Changes
 
+#### ➕ Added
+
+- **👤 User-facing**
+  - **NovelAI can now draw your images.** Pick **NovelAI** as the image provider in Settings, paste the persistent API token from your NovelAI account, and scene pictures and editor artwork come from the model you already subscribe to — no local image server, no desktop app, straight from the browser. Choosing it sets the model, size and steps to what an **Opus** subscription draws for free (1024×1024 at 28 steps); going above either spends Anlas. Your prompt and negative prompt are translated into whatever the chosen model expects, so V3, V4, V4.5 and V5 all take the same text you already write. **Stop** frees the app up straight away, but NovelAI cannot call back a picture it has started, so that one may still cost Anlas. An expired token, an empty Anlas balance, and a second picture already being drawn each say so in words rather than failing as an unexplained error.
+
 #### 🔧 Fixed
 
+- **👤 User-facing**
+  - **Your edits to a discovered character now survive re-generating and rolling back.** Re-generating a turn or rolling back used to reset the story's discovered cast to how it looked when that turn ended — an edited description reverted, and the game would then spend a request re-describing a character it already knew. Both actions now keep the cast as you have it, dropping only characters introduced by the turns that were undone; re-rolling the very turn that introduced someone discards them, and if the fresh narration names them again they are discovered anew. A character you deleted stays deleted through it all.
 - **🛠️ Developer tooling**
   - **The test suite passes on a UTC runner.** One test asserted the machine's own timezone sits west of Greenwich, one suite's service mock let an effect reject unhandled, and the first CodeMirror typing test could lose a keystroke under CI load — three failures CI hit that a westward dev machine never showed.
 
