@@ -148,11 +148,199 @@ At desktop widths, cards form a two-column reference grid. At narrower widths th
 
 The live Community cards reference uses the production card and shell with neutral, controlled fixtures. It covers long titles, descriptions, tags, counts, selected likes, pending actions, keyboard focus, and update affordances without touching community data.
 
+## Pattern: Compact Find Utility Bar
+
+**Purpose:** Search and replace across a structured editor without taking over the editing workspace.
+
+**Density:** Compact. The floating bar keeps its search, options, counter, navigation, and close actions on one row. Replace expands beneath search without changing the surrounding editor layout.
+
+### Composition
+
+- Place the bar over the upper-left of a bounded editor workspace. Keep enough document context visible to show which field receives the current match.
+- Join Match Case and Match Whole Word to the search input. Their pressed fills show option state without adding separate labels to the row.
+- Keep Previous Match, Next Match, and Close Find as separate actions. Do not combine navigation into one split control.
+- Put replacement in an expandable second row. Align its input with search and keep Replace and Replace All together at the row end.
+- Show the match position and total beside navigation at desktop widths. Move the counter below the controls on narrow screens so the search input keeps useful width.
+- Show the current tab, item, and field as a compact breadcrumb when room permits. The editor itself remains the visible source of truth for replacement results.
+- Confirm Replace All before changing text. Keep the result notice factual and based on the completed action.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Search, options, navigation, replacement, and confirmation | `EditorFindBar` in [`EditorFindBar.tsx`](../src/components/editor/EditorFindBar.tsx) |
+| Search targets, matching, text splices, and grouped writes | [`worldSearch.ts`](../src/lib/worldSearch.ts) |
+| Field and Chip reveal in the authored editor | [`editorFieldFocus.ts`](../src/lib/editorFieldFocus.ts) |
+| Production host and keyboard shortcuts | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
+| Isolated interactive reference | `FindBarReference` in [`FindBarReference.tsx`](../src/components/design-system/FindBarReference.tsx) |
+
+### Keyboard and focus behavior
+
+The production editor opens Find with Ctrl+F and Find and Replace with Ctrl+H. The search input receives focus when the bar opens. Enter moves to the next match, Shift+Enter moves to the previous match, and Escape closes the bar. Expanding Replace and selecting navigation actions leave focus on the action that ran. A host must return focus to a stable opener when the bar closes; the live reference demonstrates that behavior.
+
+### Responsive behavior
+
+At desktop widths, the bar shows the counter and current-field breadcrumb in the floating surface. At mobile widths, it uses the same controls and grouping, moves the counter beneath the main row, hides the breadcrumb, and stays inside the editor width. The editor context stacks its section list above the local fields without horizontal page overflow. Long queries and document values remain constrained by their inputs.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Empty | Navigation and replacement actions are disabled; no field is selected. |
+| Matches | The counter reports the current result and total; the sample marks the field that contains it. |
+| No matches | The counter uses the destructive text color and navigation remains disabled. |
+| Options | Match Case and Match Whole Word use their production pressed states and immediately restart navigation at the first result. |
+| Boundary | Previous from the first match wraps to the last; Next from the last wraps to the first. |
+| Replace | The disclosure adds the joined replacement row; Replace changes one result and Replace All requires confirmation. |
+| Focus | Search receives opening focus; disclosure and navigation retain action focus; closing returns focus to the reference opener. |
+
+The live Find reference uses the production bar and matching code against local component state. Search, navigation, option changes, and replacements update a realistic sample document without using authored-world storage or the clipboard.
+
+### Writing review
+
+The new description states the reference purpose. Action labels use the production Find and Replace terminology, and dynamic status text reports the selected field or the completed local action. Sample names and prose are authored content and keep their own voice. Accessible names receive the same role review as visible controls. Standalone label-fragment grammar remains unverified under the Writing Guide, and reuse here does not certify the existing production Find, replacement, confirmation, or notice copy as fully ASD-STE100 compliant.
+
+## Pattern: Code Template Selection and Detail
+
+**Purpose:** Help an author choose a stat Code Template, supply its parameters, inspect the generated code, and insert the result.
+
+**Density:** Dense and task-focused. The dialog reserves one bounded window for a categorized library and a scrollable detail pane. Fields use the production control height and compact two-column grid where width permits; the generated code remains close to the parameters that change it.
+
+### Composition
+
+- Put Built-In and My Templates in a categorized sidebar at desktop widths. Use one template selector on mobile so the detail pane keeps useful width.
+- Keep the selected template's name and explanation above its parameter form. Use the template declaration as the source of fields and defaults.
+- Put required stat choices and numeric parameters in the same form. Show validation beside the affected field and connect it to the control's accessible description.
+- Update the generated code preview as parameter values change. Keep the preview bounded and scrollable for long code.
+- Freeze the footer below the scrolling panes. Keep Duplicate or Edit and Delete beside Insert Code according to template ownership.
+- Disable Insert Code while any slot is missing or invalid. Ask for confirmation before replacing existing stat code.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Dialog shell, categorized library, detail pane, parameter form, and footer actions | `StatCodeTemplateDialog` in [`StatCodeTemplateDialog.tsx`](../src/components/modals/StatCodeTemplateDialog.tsx) |
+| Slot parsing, defaults, validation, and generated code | [`statCodeTemplates.ts`](../src/lib/statCodeTemplates.ts) |
+| Personal-template persistence and share packs | [`StatTemplateStorageService.ts`](../src/services/StatTemplateStorageService.ts) |
+| Code editing and syntax preview | `CodeArea` and `HighlightedCode` in [`src/components/prompt`](../src/components/prompt/) |
+| Production host and insertion target | `StatManager` in [`StatManager.tsx`](../src/managers/StatManager.tsx) |
+| Isolated interactive reference | `CodeTemplatesReference` in [`CodeTemplatesReference.tsx`](../src/components/design-system/CodeTemplatesReference.tsx) |
+
+### Responsive and overflow behavior
+
+At desktop widths, the fixed-height dialog uses a 15rem library beside the detail pane. The panes scroll independently, so long template names, explanations, forms, and generated code do not move the footer. At mobile widths, the dialog fills the usable viewport, replaces the sidebar with a selector, stacks parameter fields, and keeps actions wrapping within the footer.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Selected | The active desktop library item uses the shared accent fill; the mobile selector shows the same template. |
+| Missing | An unanswered required stat shows `Required`, sets `aria-invalid`, and keeps insertion disabled. |
+| Invalid | An unusable number shows `Must be a number`; the preview stays runnable while insertion remains disabled. |
+| Valid | Completed values remove inline errors, update the preview, and enable Insert Code. |
+| Focus | Dialog controls use the shared focus ring, and keyboard opening moves focus into the dialog. |
+| Overflow | The library, detail pane, and generated code stay bounded and scroll rather than widening the dialog. |
+| Action | Insert Code closes the dialog after writing generated code to the host callback. Personal-template and file actions use their supplied storage boundaries. |
+
+The live Code Templates reference passes neutral sample stats and an in-memory personal-template repository to the production dialog. Insert Code updates a visible local sample target. Duplicate, edit, delete, import, and export remain available, but their reads, writes, and file transfers stay inside the mounted reference and never use the author's template database or files.
+
+### Writing review
+
+New reference instructions name the visible “Open Code Templates” action and local outcome messages report only completed demonstration changes. Code Template, stat, parameter, and generated code retain their product or technical meanings; sample stat names and template prose are authored demonstration content. Accessible labels keep validation in descriptions rather than changing field names. Standalone label-fragment grammar and complete technical-term admission remain unverified under the Writing Guide. Reuse does not certify the existing production dialog copy as fully ASD-STE100 compliant, and code tokens and stat sandbox semantics are unchanged.
+
+## Pattern: Bounded Spatial Workspace
+
+**Purpose:** Edit spatial relationships while keeping nested containment distinct from authored travel.
+
+**Density:** Compact floating controls around a large, bounded work area. Group frames contain their children; labels and arrows share the remaining space rather than becoming a separate list.
+
+### Composition and production mapping
+
+| Need | Production source and treatment |
+| --- | --- |
+| Work area and fullscreen | [`LocationCanvas.tsx`](../src/managers/LocationCanvas.tsx): embedded view with zoom/fit controls; fullscreen adds editing tools, search, and minimap. |
+| Nested Groups | [`locationCanvas.ts`](../src/lib/locationCanvas.ts): measured frames around child locations, including nested Groups. Containment is the frame itself, never a line. |
+| Connection hierarchy | [`FloatingEdge.tsx`](../src/components/FloatingEdge.tsx) and [`canvasEdges.ts`](../src/lib/canvasEdges.ts): muted dashed arrows for implicit sibling travel; solid primary-colored arrows for authored Connections, one arrow per direction. An authored Connection replaces that pair's implicit navigation. |
+| Floating tool groups | `CanvasToolbar` in the canvas: arrangement, alignment/distribution, grid/snap, Connection Style, then undo/redo, separated by hairlines. |
+| Search and reveal | `LocationSearch`: names plus ancestry, keyboard result selection, and viewport reveal of deeply nested locations. |
+| Zoom and orientation | [`CanvasControls.tsx`](../src/components/CanvasControls.tsx): zoom in/out, fit, fullscreen; the fullscreen minimap also pans and navigates. |
+| Manual arrangement and history | [`locationArrange.ts`](../src/lib/locationArrange.ts), [`locationAlign.ts`](../src/lib/locationAlign.ts), and [`canvasHistory.ts`](../src/lib/canvasHistory.ts): explicit edits, with a whole arrangement restored in one undo step. |
+| Isolated reference | [`LocationsCanvasReference.tsx`](../src/components/design-system/LocationsCanvasReference.tsx): the production workspace with local locations, Connections, history, and preferences. |
+
+Opening, zooming, or fitting the canvas never rewrites manual positions. Auto Arrange acts on the selected Group, or a selected child's Group; Auto Arrange All acts recursively when nothing is selected. Preserve these scopes and the existing drag/nesting and touch gestures. These are authoring commands, not background layout behavior.
+
+### Responsive behavior and states
+
+The reference keeps the embedded canvas inside a bounded editor panel. At desktop widths, fullscreen places search at the upper left, tool groups along the top, zoom controls at the lower left, and the minimap at the lower right. On phones, the toolbar scrolls horizontally and search moves beneath it. Use full screen and search/reveal when the whole-map overview makes names too small to read.
+
+| State | Treatment |
+| --- | --- |
+| Selected | Nodes keep the production ring; selected authored arrows thicken and open the Connection inspector. |
+| Disabled | Undo/redo disable at empty history boundaries; alignment needs two locations and distribution needs three. |
+| Focus | Search and toolbar controls retain shared focus styling and accessible names. |
+| Overflow | Long node names truncate; search and the reference's selected-location output expose the complete name. Long Connection labels clamp in the overview and expand on selection/hover; the inspector holds the full travel hint. |
+| Local edits | Moving, arranging, and editing Connections use the real handlers. Fullscreen preserves local history; leaving the reference discards the sample session. |
+
+The reference preserves production density and panel placement. Dense labels can overlap the graph, and the floating Connection inspector can cover other controls at narrow widths; close it to return to those controls. These are reference limitations to review, not patterns to copy into new surfaces without judgment. Theme, palette, font, reduced-motion handling, and touch behavior come from production. Detailed checks and writing limits live in the [review record](../docs-internal/designs/design-system/locations-canvas-review.md).
+
+## Pattern: Grouped Context Actions
+
+**Purpose:** Keep related actions close to the item they affect without crowding its resting surface.
+
+**Density:** Compact. Menu rows use the production label size and padding; section labels use the smaller meta role. The menu shows one action per row and scrolls within 60% of the viewport height.
+
+### Composition
+
+- Start with the reversible preference section. Tile Size uses one radio group and keeps the selected-size checkmark visible.
+- Reserve the same icon or checkmark column on every action row so option text starts on one line.
+- Label the grouping section Add To Group. List existing Groups before Create New Group, and omit the Group that already contains the item.
+- Separate meaning changes with semantic separators: preference, grouping, and the final destructive action.
+- Put Delete alone in the final section. Keep its production trash icon and destructive color.
+- Keep Group names in their authored voice. Long names wrap inside the bounded menu instead of widening the viewport.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Full tile-triggered composition | `LibraryTileContextMenu` in [`LibraryTileContextMenu.tsx`](../src/components/library/LibraryTileContextMenu.tsx) |
+| Main Menu host, Group membership, and tile preferences | `LibraryTileGrid` in [`LibraryTileGrid.tsx`](../src/components/library/LibraryTileGrid.tsx) and `useLibraryTiles` in [`useLibraryTiles.ts`](../src/lib/useLibraryTiles.ts) |
+| Menu primitives, checkmarks, focus, dismissal, and touch hold | [`context-menu.tsx`](../src/components/ui/context-menu.tsx) |
+| Destructive confirmation and cancellation | `ConfirmDialog` in [`ConfirmDialog.tsx`](../src/components/ConfirmDialog.tsx), controlled by [`MainMenu.tsx`](../src/views/MainMenu.tsx) |
+| Isolated reference | [`MainMenuContextMenuReference.tsx`](../src/components/design-system/MainMenuContextMenuReference.tsx) |
+
+### Responsive behavior
+
+On desktop, right-click a tile or focus it and use Shift+F10 or the Context Menu key. Arrow keys move through actions, Enter activates one, and Escape closes the menu and restores focus to the tile. A primary click outside dismisses the menu without activating what is underneath.
+
+On a touch screen, press and hold the tile. Moving the held finger far enough to begin a drag closes the menu; tapping outside dismisses it. The menu uses Radix's available-width token to stay inside viewport edges. Long Group names wrap, and vertical overflow scrolls inside the production height limit.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Default | The menu is closed and the tile keeps the normal Main Menu card treatment. |
+| Checked | The selected Tile Size row has `aria-checked="true"` and the production checkmark. |
+| Disabled | No current action uses a disabled row. While a world tile loads, production omits Delete instead of presenting an unavailable destructive action. |
+| Focus | Keyboard opening focuses the first action; arrow navigation uses the shared focus fill and text treatment. Closing with Escape restores focus to the trigger. |
+| Overflow | Long Group names wrap within the bounded width; enough Groups make the menu scroll within 60% of the viewport height. |
+| Destructive | Delete remains in its own final section and opens the existing confirmation. Cancel keeps the item; Confirm removes it. |
+
+The live reference uses the production menu against a production card shell. Tile size, Group selection, Group creation, removal, deletion, and restoration stay in mounted React state. The sample never reads or writes Main Menu preferences, library records, storage, account data, or authored worlds.
+
+### Writing review
+
+- **Unverified:** “Right-click the sample world. On a touch screen, press and hold the sample world. For keyboard access, focus the sample world. Press Shift+F10 or the Context Menu key.” gives one action per sentence and names its target, but complete technical-term admission for “Right-click,” “touch screen,” “keyboard,” Shift+F10, and Context Menu is not recorded.
+- **Unverified:** “A controlled library sample for the production tile menu.” identifies the sample in one sentence. “Restore the local sample to continue.” states the next local step, and “Restore Sample” names its action. “Grouped library tile actions” is a compact selector phrase. Vocabulary and grammar evidence is not recorded.
+- **Unverified:** status cases are “The tile size is small/medium/large.”, “The sample group is {Group name}.” or “The sample is not in a group.”, and “The local sample is available/deleted.” Vocabulary and grammar evidence is not recorded; interpolated Group names are user-authored fixtures and retain their own voice.
+- **Unverified:** the accessible label “Sample world: The Lantern District” has terminology and formatting review only; standalone label-fragment grammar is outside the listed evidence.
+
+Tile Size, Add To Group, Create New Group, Remove From Group, Delete, Delete World, Cancel, and Confirm reuse production copy so the reference and Main Menu cannot drift. Reuse does not certify those labels or the confirmation as fully ASD-STE100 compliant. In particular, the existing Delete label remains unchanged for production parity; this ticket does not perform the app-wide terminology decision that would be required before replacing it.
+
 ## Functional writing
 
 Keep setting descriptions to one sentence, third person, and no more than 12 words. Put necessary additional detail behind `HintInfo`. Do not claim ASD-STE100 compliance from length or tone alone; use the vocabulary, grammar, meaning, and evidence process in the [Writing Guide](Writing-Guide.md).
 
-Apply that guide by role to all three patterns: settings labels and information, markdown toolbar names and instructions, and card action names and status messages. Accessible text receives the same review as visible text. World introductions, creation titles, descriptions, and tags are authored content; these samples retain their own voice. Existing production copy is not certified by reuse in the showcase.
+Apply that guide by role to all approved patterns: settings labels and information, markdown toolbar names and instructions, card action names and status messages, Find controls and status text, Code Template fields, validation and actions, and context-menu instructions, action labels and local status. Accessible text receives the same review as visible text. World introductions, creation titles, descriptions, tags, and sample Group names are authored content; these samples retain their own voice. Existing production copy is not certified by reuse in the showcase.
 
 The foundation's [review record](../docs-internal/designs/design-system/workflow-review.md) records copy findings, evidence limits, and the two workflow demonstrations. Existing-screen alignment remains separate work.
 
@@ -162,7 +350,7 @@ The project `design-system` skill routes UI changes and prototypes here. Use the
 
 For a new pattern, show a proposal inside a representative Formamorph app screen at desktop and mobile sizes. Keep it separate from the approved registry until the user approves that concrete proposal. Record the approval with the artifacts before adoption.
 
-The reference navigation uses equal flexible columns. Labels can wrap on narrow screens so every reference remains reachable without horizontal page scrolling.
+The reference navigation uses equal flexible columns that wrap into additional rows. Every tab keeps enough width for its label, so all references remain readable and reachable without horizontal page scrolling.
 
 ## Adding an approved pattern
 
