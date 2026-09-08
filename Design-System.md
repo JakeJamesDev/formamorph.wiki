@@ -287,16 +287,17 @@ The reference preserves production density and panel placement. Dense labels can
 
 **Purpose:** Keep related actions close to the item they affect without crowding its resting surface.
 
-**Density:** Compact. Menu rows use the production label size and padding; section labels use the smaller meta role. The menu shows one action per row and scrolls within 60% of the viewport height.
+**Density:** Compact. Menu rows use the production label size and padding; section labels use the smaller meta role. The group shortcuts are bounded, so ordinary menus do not need scrolling.
 
 ### Composition
 
 - Start with the reversible preference section. Tile Size uses one radio group and keeps the selected-size checkmark visible.
-- Reserve the same icon or checkmark column on every action row so option text starts on one line.
-- Label the grouping section Add To Group. List existing Groups before Create New Group, and omit the Group that already contains the item.
+- Align destination text with the action-label column, without repeating folder icons. Keep full accessible names and truncate shortcuts on one line; the picker exposes their full text.
+- Label the grouping section Add To Group. Show the first three eligible Groups in existing order, excluding the current Group before taking three.
+- Follow shortcuts with FolderPlus + Create New Group… and FolderSearch + Add To Group…. The full chooser is last in this section. Keep explanations in the dialog or help.
 - Separate meaning changes with semantic separators: preference, grouping, and the final destructive action.
 - Put Delete alone in the final section. Keep its production trash icon and destructive color.
-- Keep Group names in their authored voice. Long names wrap inside the bounded menu instead of widening the viewport.
+- Keep Group names in their authored voice. Group tiles retain Open Group and Delete Group; assigned items retain Remove From Group in a separate section.
 
 ### Production mapping
 
@@ -312,7 +313,7 @@ The reference preserves production density and panel placement. Dense labels can
 
 On desktop, right-click a tile or focus it and use Shift+F10 or the Context Menu key. Arrow keys move through actions, Enter activates one, and Escape closes the menu and restores focus to the tile. A primary click outside dismisses the menu without activating what is underneath.
 
-On a touch screen, press and hold the tile. Moving the held finger far enough to begin a drag closes the menu; tapping outside dismisses it. The menu uses Radix's available-width token to stay inside viewport edges. Long Group names wrap, and vertical overflow scrolls inside the production height limit.
+On a touch screen, press and hold the tile. Moving the held finger far enough to begin a drag closes the menu; tapping outside dismisses it. Radix positions the bounded menu inside viewport edges. At short heights, enlarged text, or zoom, the shared ScrollArea keeps every action reachable with the same arrowless scrollbar as the picker.
 
 ### State reference
 
@@ -322,7 +323,7 @@ On a touch screen, press and hold the tile. Moving the held finger far enough to
 | Checked | The selected Tile Size row has `aria-checked="true"` and the production checkmark. |
 | Disabled | No current action uses a disabled row. While a world tile loads, production omits Delete instead of presenting an unavailable destructive action. |
 | Focus | Keyboard opening focuses the first action; arrow navigation uses the shared focus fill and text treatment. Closing with Escape restores focus to the trigger. |
-| Overflow | Long Group names wrap within the bounded width; enough Groups make the menu scroll within 60% of the viewport height. |
+| Overflow | Long Group names truncate without losing their accessible names. Group count cannot grow the menu beyond three shortcuts. Exceptional-height overflow uses ScrollArea. |
 | Destructive | Delete remains in its own final section and opens the existing confirmation. Cancel keeps the item; Confirm removes it. |
 
 The live reference uses the production menu against a production card shell. Tile size, Group selection, Group creation, removal, deletion, and restoration stay in mounted React state. The sample never reads or writes Main Menu preferences, library records, storage, account data, or authored worlds.
@@ -335,6 +336,153 @@ The live reference uses the production menu against a production card shell. Til
 - **Unverified:** the accessible label “Sample world: The Lantern District” has terminology and formatting review only; standalone label-fragment grammar is outside the listed evidence.
 
 Tile Size, Add To Group, Create New Group, Remove From Group, Delete, Delete World, Cancel, and Confirm reuse production copy so the reference and Main Menu cannot drift. Reuse does not certify those labels or the confirmation as fully ASD-STE100 compliant. In particular, the existing Delete label remains unchanged for production parity; this ticket does not perform the app-wide terminology decision that would be required before replacing it.
+
+## Pattern: Compact Selection Lists
+
+**Purpose:** Choose one destination from a simple list without reserving room for absent controls.
+
+Use [`CompactSelectionRow`](../src/components/ui/compact-selection-row.tsx) for simple choices. Its production values are the authority: 32px minimum height, 8px horizontal and 6px vertical padding, with no inter-row gap. Typography and wrapped names can increase row height. Do not add empty grip, icon, metadata, or action columns. Rich editor and save rows keep their useful controls and distinct density.
+
+| State | Treatment |
+| --- | --- |
+| Default | Native button; full name wraps and long unbroken text remains inside the row. |
+| Selected | Primary fill, contrasting text, pressed state, and an inline check. Only the selected row needs the check's space. |
+| Focus | Shared inset ring; Tab reaches choices and Enter or Space activates them. |
+| Disabled | Native disabled behavior and reduced opacity. |
+| Empty | A concise status occupies the pane; actions remain available. |
+
+On mobile, preserve the same text-first row and minimum height. Wrapping increases the touch area instead of clipping names. Sorting and secondary row actions belong to richer lists, not this pattern.
+
+## Pattern: Searchable Group Picker
+
+**Purpose:** Keep an unbounded destination list out of the quick-action menu.
+
+[`LibraryGroupPicker`](../src/components/library/LibraryGroupPicker.tsx) composes the shared Dialog, Input, CompactSelectionRow, ScrollArea, and DialogFooter. It names the affected item, focuses Find a Group after menu teardown, and shows all Groups in their existing order. Search filters names without sorting. The current assignment has selected styling and a check; choosing it closes without an assignment write.
+
+- Choosing another row moves the item by stable Group ID and closes the dialog. Existing duplicate names remain distinct destinations.
+- Cancel, Close, and Escape leave the library unchanged and return focus to the opener. A grid that loses its original tile provides a focus fallback.
+- Create New Group… opens the naming form from either entry point. Blank names and trimmed case-insensitive duplicates are rejected; corrections can be submitted with Create Group.
+- Keep search and footer outside the bounded destination pane. The pane uses the shared 10px arrowless scrollbar and reserved gutter. At exceptionally short heights or enlarged text, the outer shared scroller also reveals dialog controls.
+- Keep Cancel before Create in markup and together in the footer. The shared mobile footer stacks the affirmative action above Cancel; desktop places Cancel to its left.
+
+### Production and verification mapping
+
+| Need | Source |
+| --- | --- |
+| Menu and focus handoff | [`LibraryTileContextMenu.tsx`](../src/components/library/LibraryTileContextMenu.tsx) |
+| Assignment and named creation | [`useLibraryTiles.ts`](../src/lib/useLibraryTiles.ts), [`operations.ts`](../src/lib/libraryOrganization/operations.ts) |
+| Isolated live composition | [`MainMenuContextMenuReference.tsx`](../src/components/design-system/MainMenuContextMenuReference.tsx) |
+| Behavior and storage round trip | [`LibraryGroupFlow.test.tsx`](../src/components/library/LibraryGroupFlow.test.tsx) |
+
+Open `#dev?modal=designSystem&tab=context-menu&subtab=picker` or use `subtab=create` for the naming form. These routes use local demonstration state and production components. They do not change stored library data or ship a prototype route.
+
+New functional labels and error/status sentences follow the [Writing Guide](Writing-Guide.md) by role. Authored names retain their voice. The [review record](../docs-internal/designs/design-system/group-picker-review.md) records behavior evidence and unresolved STE limits; brevity does not certify label grammar.
+
+## Pattern: Lists With Controls or Metadata
+
+**Purpose:** Preserve the information and actions needed to identify, edit, order, and manage complex items.
+
+**Density:** Content-led. Rich rows can use the World Editor's 56px floor, inter-row spacing, grip, metadata, selection, and actions. Save rows grow when names wrap and keep their timestamp, game time, reorder grip, and actions. Do not compress either family into the 32px compact-selection pattern.
+
+### Choose the composition by purpose
+
+| List purpose | Composition |
+| --- | --- |
+| Choose one simple destination | Use `CompactSelectionRow`. Do not reserve absent control columns or add sorting. |
+| Edit or order authored items | Use `SortableList`, `SortableRow`, and `EditorRow`; preserve selection, metadata, duplicate/delete controls, and the detail editor. |
+| Choose and manage saved progress | Use `SaveList`; preserve the save name, timestamp, game time, Auto state, ordering, load/select action, export, and delete. |
+
+Keep controls that change the collection outside its scrolling pane when they must remain reachable. The live Save/Load reference keeps Save Name and Save above the list; the World Editor reference keeps the selected item's editor beside or below the list. Do not nest a second vertical scroller merely to imitate a scrollbar.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| World Editor row, selection, metadata, and actions | [`EditorRow.tsx`](../src/components/EditorRow.tsx) |
+| World Editor sorting and item actions | [`SortableList.tsx`](../src/components/SortableList.tsx) |
+| Save metadata, ordering, selection, export, and delete | [`SaveList.tsx`](../src/components/modals/SaveList.tsx) and [`LoadGameDialog.tsx`](../src/components/modals/LoadGameDialog.tsx) |
+| Bounded list viewport | [`scroll-area.tsx`](../src/components/ui/scroll-area.tsx) |
+| Isolated interactive examples | [`RichListReferences.tsx`](../src/components/design-system/RichListReferences.tsx) |
+
+### Responsive behavior
+
+At desktop widths, an editor list can sit beside its detail controls, and the two reference families can share a two-column showcase row. At mobile widths, the references stack. The selected-item editor follows its list, while Save Name and Save stack above the save pane. Long authored names truncate only where a trailing editor control must remain visible; save names wrap because their metadata and actions identify a distinct saved state. Keep every action inside the card width and retain useful touch targets.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Selected | Editor rows use the production primary fill and keep their controls legible. Editing changes the selected local item. |
+| Disabled | Busy save rows and their export actions retain production disabled behavior; do not remove metadata to simplify the state. |
+| Focus | Rows, grips, inputs, and icon actions keep visible shared focus. Keyboard selection reveals the active item in the bounded pane. |
+| Long content | Editor names truncate before actions; save names wrap above their metadata. Accessible names preserve the complete authored value. |
+| Overflow | Long collections scroll inside one bounded pane. Adjacent editors, Save Name, Save, and status remain reachable outside it. |
+| Action | Editing, duplication, deletion, saving, loading, exporting, and sorting use controlled callbacks in the live reference. They change mounted sample state only. |
+
+The Rich Lists reference uses the same production row components as World Editor and Save/Load. Its fixtures contain long names, realistic types, timestamps, game time, and an Autosave. It never reads or writes authored worlds, saved games, IndexedDB, local storage, files, or endpoints.
+
+### Writing review
+
+The reference descriptions, control labels, dynamic status, and accessible action names were reviewed by role through the [Writing Guide](Writing-Guide.md). Authored character, location, and save names retain their voices. Standalone label grammar, complete technical-term admission, reused production copy, and dynamic substitutions remain unverified; the [review record](../docs-internal/designs/design-system/rich-lists-scrollbars-review.md) records those limits.
+
+## Standard: Scrollbars
+
+Use [`ScrollArea`](../src/components/ui/scroll-area.tsx) for bounded vertical content when it preserves the surface's behavior. It is the shared World Editor appearance: a 10px vertical track, rounded theme-derived thumb, no up/down chevrons, and an 11px viewport gutter so the overlay thumb does not obscure content.
+
+- Keep one vertical scrolling owner per pane. Preserve wheel, touch, keyboard, and focus-reveal behavior.
+- Give the pane a definite height or a flex-resolved height. A maximum height alone does not give the Radix viewport a scroll boundary.
+- Keep search, primary inputs, and footer actions outside the list viewport when they must remain reachable while the collection scrolls.
+- Preserve horizontal scrolling where content requires it. The shared viewport assumes vertical content and forces its content wrapper to block layout; do not apply it blindly to code, tables, or other horizontal scrollers.
+- Native text editors, editable regions, canvases, virtualizers, drag lists, and popover-hosted scrollers can have selection, autoscroll, wheel-lock, or focus contracts. Match the appearance only where supported, and do not wrap them in a nested ScrollArea to hide native chrome.
+- Use `type="always"` when the scrollbar itself communicates that a bounded reference can scroll. Other production surfaces can retain the component's normal visibility behavior.
+
+The [scrollbar and list inventory](../docs-internal/designs/design-system/rich-lists-scrollbars-review.md) groups remaining native and specialized surfaces by limitation. It is follow-up scope, not authorization for an app-wide migration.
+
+## Pattern: Paired Footer Actions
+
+**Purpose:** Make acceptance predictable by keeping a negative action before its affirmative partner.
+
+**Density:** Compact. Keep the pair together in the footer action area; unrelated navigation or utility actions need their own justified grouping.
+
+### Composition
+
+- Order a pair as negative | affirmative: Cancel or decline on the left, then acceptance or continuation on the right.
+- Keep the pair together. Do not place unrelated controls between the negative and affirmative actions.
+- Treat placement and color as separate semantics. A destructive affirmative action keeps the destructive variant in the right-hand confirmation position.
+- Preserve existing labels and operation semantics. This rule changes neither what an action does nor whether it requires confirmation.
+- Put the negative action before the affirmative action in keyboard order. Do not use visual ordering to create a keyboard sequence that disagrees with the controls.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Ordinary dialog pair and responsive layout | `DialogFooter`, `DialogClose`, and `Button` in [`src/components/ui`](../src/components/ui/) |
+| Destructive confirmation pair | `AlertDialogFooter`, `AlertDialogCancel`, and `AlertDialogAction` in [`alert-dialog.tsx`](../src/components/ui/alert-dialog.tsx) |
+| Isolated acceptance and deletion examples | [`FooterActionOrderReference.tsx`](../src/components/design-system/FooterActionOrderReference.tsx) |
+| Existing alignment follow-up and copy review | [Footer action order review](../docs-internal/designs/design-system/footer-action-order-review.md) |
+
+### Responsive and keyboard behavior
+
+At `sm` and wider, the shared footer renders the negative action on the left and the affirmative action on the right. Below `sm`, the shared reverse-column layout puts the affirmative action above the negative action. Keep negative-first DOM order so Tab reaches Cancel or decline before acceptance or continuation at every size. When a footer intentionally constrains available width, add reverse wrapping to that footer so long labels or enlarged text put the affirmative line above the negative line. Buttons keep their labels intact, and the footer must remain inside the dialog without horizontal page overflow.
+
+Closing through Cancel, Escape, or the close control changes no data and returns focus to a valid opener. Confirmation changes only the operation named by the dialog. The live reference keeps both outcomes in mounted sample state and never writes authored worlds, saves, library data, or settings.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Disabled | Keep acceptance disabled until its required input is valid. Cancellation remains available unless an operation cannot safely stop. |
+| Focus | Both actions use the shared visible focus ring. Closing returns focus to the reference opener. |
+| Canceled | Cancel and Escape close the dialog without changing the sample state. |
+| Confirmed | The affirmative action closes the dialog and updates only its local sample state. |
+| Destructive | Delete keeps the destructive fill and confirmation semantics in the affirmative position. |
+| Overflow | The pair stacks before labels force horizontal page overflow; controls remain reachable with enlarged text. |
+
+The live Footer Actions reference demonstrates Cancel | Create Group and Cancel | Delete with production dialogs and footer controls. A constrained example uses the established Download and Embed — Works Offline label to demonstrate wrapping. Create Group starts disabled, keyboard focus moves through the negative-first action order, and the destructive example preserves its semantic treatment.
+
+### Writing review
+
+The reference descriptions and local status messages were reviewed by copy role against the Writing Guide. Behavior claims were exercised against the isolated callbacks. Standalone label grammar, complete vocabulary admission, and reused production labels remain unverified; the [review record](../docs-internal/designs/design-system/footer-action-order-review.md) lists those limits. Reuse does not certify the production copy as fully ASD-STE100 compliant.
 
 ## Functional writing
 
