@@ -12,6 +12,25 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **2.18.0** (just released below)._
 
+### Major Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Stat code can set its own bounds, pin placeholders, switch traits, and read what the turn did before it ran:**
+    - **Existing worlds keep working.** `return <number>` means what it always did. When a world from an earlier version loads, its `stats.find(s => s.name === "Health")` lookups become `stats["Health"]` and its `stats.find(s => s.id === currentStatId)` lookups become `self`. The Stat Code Guide documents the full surface.
+    - **Stats by name.** `stats` holds every stat by name, the same way `placeholders` and `traits` do: `stats.Health.value`, or `stats["Two Words"]` for a name with a space. `self` is the stat's own entry in it. A name no stat has reads as a stat of zeros, and `Object.values(stats)` lists every stat.
+    - **One name per stat, whatever a chip rolled.** A stat whose name carries a placeholder chip reads in code as that placeholder's own name: a stat named `{{Beast}} Power` is `stats["Beast Power"]` in every playthrough. Completions, Test Code, the Test Bench, and play all use that name, so what completes is what runs. The player and the AI still read the rolled name.
+    - **`self` and bounds.** Code sees `self`, the stat it belongs to, and can write `self.value`, `self.min`, `self.max`, or `self.regen`. A bound it sets holds until the code writes it again and wins over the authored bound, trait changes, and the AI's max changes. A field it leaves alone keeps the turn's own result, so a script can move the cap and leave the value to the AI.
+    - **The turn's inputs.** Every stat carries `previous`, the whole stat as it stood at the start of the turn, and `delta`, every change the turn made: `ai`, the AI's raw ask; `regen`, what regen added; `total`, the two added up; and `actual`, what landed. Each `delta` member has `value`, `min`, `max`, and `regen`. Both are frozen, so a write to them does nothing. Code reads its stat after this turn's AI change and regen, so it can clamp or scale an ask before it lands.
+    - **Placeholders.** `placeholders` holds every placeholder by name with its current text, its authored values, a weighted `roll()`, and `unpin()`. Calling `pin(text)` — or writing `value`, which does the same thing — pins the placeholder to any text until the code changes it, and the roll returns when it stops.
+    - **Traits.** `traits` holds every authored trait by name with `enabled` and `acquired`. Writing `enabled` switches the trait exactly as the checkbox does, siblings included, acquires a trait the player never took, and ignores Player Can Toggle In-Game. Switches show in the turn log under the stat that made them.
+    - **Saves.** A loaded save runs each stat's current code, name, description, and type from the world, not the copy frozen when the save was made, from its next turn on. The save's own value, bounds, starting value, applied AI changes, and code-set bounds stay exactly as the save had them, and a stat the world no longer has runs its saved code unchanged.
+    - **Safety.** A run that throws or times out changes nothing. A write to a placeholder or trait name the world does not have is dropped and reported. Re-roll and undo restore code-set bounds, pins, and switches, from the first coded turn on.
+    - **Editor.** Completions cover the new names. The editor underlines a write to a field the sandbox lacks, a stat, placeholder, or trait the world lacks, or another stat's entry, and warns when two stats or two placeholders share a name. **Test Code** lists every field, placeholder, and trait a run wrote; a trait switch is shown and never applied.
+    - **Renames.** When you give a stat, a placeholder, or a trait a new name, and stat code somewhere in the world reaches it by the old one, the editor asks whether to update those references. Choosing **Update Code** rewrites every lookup of the old name across every stat's code, in whichever form it was written: `stats.Health`, `stats['Health']`, or `stats["Health"]`. Choosing **Leave Code** changes nothing. The question comes once, when you finish the name — not while you type it — and a rename through Find and Replace asks it too. Renaming onto a name another entry already carries asks nothing, because the duplicate-name warning already covers it.
+    - **Templates and Test Bench.** **Templates** gains **Bound From Another Stat**, **Placeholder Follows This Stat**, and **Trait by Threshold**, and placeholder and trait slots pick from the world's own names. The Test Bench's stat code check runs under the new surface and adds a warning row for code that writes to a placeholder or trait name the world does not have.
+
 ---
 
 <details>
