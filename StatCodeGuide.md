@@ -4,7 +4,7 @@ This guide explains Formamorph's **stat code** — a small JavaScript script att
 
 ## Overview
 
-Stat code runs in a sandbox when a stat changes, or every turn when it reads the clock (see [When Your Code Runs](#when-your-code-runs)). It can:
+Stat code runs in a sandbox on every turn (see [When Your Code Runs](#when-your-code-runs)). It can:
 
 - **Derive a value** from other stats (e.g., carrying capacity based on strength)
 - **Combine stats** (e.g., defense calculated from armor + agility)
@@ -18,19 +18,18 @@ Stat code runs in a sandbox when a stat changes, or every turn when it reads the
 ## How It Works
 
 1. Each stat can have an optional JavaScript script
-2. When the AI changes a stat, or every turn if any code reads the clock, the script runs in a safe environment after the AI's changes and regen apply
+2. On every turn, the script runs in a safe environment after the AI's changes and regen apply
 3. The script reads every stat, the story clock, the world's placeholders, and the world's traits
 4. `return <number>` sets the stat's value, clamped to its range. Writes to `self`, `placeholders`, and `traits` apply after the run
 5. A script that throws or times out changes nothing
 
 ### When Your Code Runs
 
-| Your code… | Runs… |
-| --- | --- |
-| doesn't mention a clock variable | whenever a stat changes |
-| mentions any clock variable | **every turn**, whether or not a stat changed |
+**Your code runs on every turn.** There is no schedule to choose and nothing to switch on. It runs on the opening turn, after the opening narration, and on a turn where the AI asked for no stat change.
 
-Time passes on every turn, so code that reads the clock has to run on every turn — otherwise a time-based stat would only tick on the turns the AI happened to report a stat change. Code that doesn't read the clock keeps the original schedule.
+Each run happens after the AI's changes and this turn's regen land.
+
+> 💡 Your code runs even when the stat request is off, or when it fails. On such a turn `delta.ai` reads zeros, so code that scales an ask leaves the value where it stood.
 
 ## Writing Stat Code
 
@@ -141,18 +140,60 @@ if (lost > 0 && self.value === self.max) {
 
 | Member | What it is |
 | --- | --- |
-| `value` | The text the placeholder reads as now, with pins applied |
 | `values` | Every authored value as text, in authored order. Values with weight 0 are included |
+| `value` | What is in force. One text on a Wildcard or a Variable, a list on an Object |
+| `text` | `value` as one string: exactly what the prompt sees. A list joins with `", "`. Read-only |
 | `roll()` | One draw with the author's weights. The draw is not kept |
-| `pin(text)` | Pin the placeholder to that text |
+| `pin(x)` | Pin the placeholder. Takes what `value` reads on that entry |
 | `unpin()` | Remove the pin code set. The next pin in rank, or the roll, shows again |
 
-`pin(text)` pins the placeholder to that text until the code changes it again. Writing `value` does the same thing — `pin` is the suggested spelling, and the last of `pin`, `value` or `unpin` a run calls wins. The pin sits over the roll and every other pin; it never replaces them, so `unpin()` hands the placeholder back to whatever sat underneath. Any text is allowed, on the list or off it:
+#### Paths
+
+Code reaches a placeholder the way the editor names it. An entity or a book that owns placeholders is a step of its own, and a placeholder that holds parts carries them as members:
+
+```javascript
+placeholders.Molly.Hair              // the Hair that Molly owns
+placeholders.Molly.Hair.Shade        // the Shade that Hair holds
+placeholders["Old Molly"]["Eye Color"]  // brackets, at any depth
+```
+
+| You write | You reach |
+| --- | --- |
+| `placeholders.Hair` | The world's own `Hair`, where it has one |
+| `placeholders.Molly.Hair` | Molly's `Hair`, always |
+
+A bare name reaches the world's own row first. Where the world holds none of that name, it reaches the last one authored, and the editor says so. Write the path for the exact one.
+
+An owner step is not a placeholder: it has none of the six members in the table above, only the placeholders it owns. Every placeholder has all six, so a part named `value` or `roll` loses the name to the member — the editor warns on the part's name field.
+
+#### The three words
+
+`values` is what the author wrote. `value` is what is in force right now. `text` is what the prompt sees.
+
+A Wildcard draws one value, so its `value` is one text and its `text` is that same text. An Object shows every value at once, so its `value` is the list of values in force and its `text` joins that list with `", "`. Compare against narration wording with `text`, never with `value`. `text` reads the same on either kind.
+
+```javascript
+// Works on either kind: the prompt's own words.
+if (placeholders.Hair.text.includes('gray')) self.value -= 1;
+```
+
+#### Pinning
+
+`pin(x)` pins the placeholder until the code changes it again. Writing `value` does the same thing — `pin` is the suggested spelling, and the last of `pin`, `value` or `unpin` a run calls wins. The pin sits over the roll and every other pin; it never replaces them, so `unpin()` hands the placeholder back to whatever sat underneath. Any text is allowed, on the list or off it:
 
 ```javascript
 // Mood follows Sanity's band.
 placeholders.Mood.pin(self.value < 20 ? 'furious' : self.value < 50 ? 'wary' : 'calm');
 ```
+
+`pin` takes the type `value` reads. A Wildcard takes one text. An Object takes a list, and one text handed to an Object pins a one-item list:
+
+```javascript
+// The prompt then reads "gray, cropped short".
+placeholders.Hair.pin(['gray', 'cropped short']);
+```
+
+A list handed to a Wildcard, or anything that is not text, **fails the run**, and every write that run made is discarded.
 
 A write to a placeholder name the world does not have is dropped. **Test Code** and the Test Bench both report it.
 
@@ -173,6 +214,8 @@ traits.Cursed.enabled = self.value <= 0;
 ```
 
 A write to a trait name the world does not have is dropped. **Test Code** and the Test Bench both report it. A write to `acquired` is dropped, and **Test Code** says so.
+
+> ℹ️ **A trait name with a placeholder chip in it reads in code as the placeholder's own name.** A trait named `{{Beast}} Fury` is `traits["Beast Fury"]` in every playthrough, whatever the chip rolled. The player still sees the rolled name, and the turn log still writes it.
 
 ### Order of Effects
 
