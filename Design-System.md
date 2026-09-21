@@ -109,6 +109,35 @@ At desktop widths, the toolbar stays compact and wraps only when its container r
 
 The live Markdown reference reuses the complete production editor. It demonstrates the compact groups, separators, split-button current actions, long-content overflow, local editing, and rendered preview without a showcase-only toolbar.
 
+### Conditional prompt text
+
+In prompt editors, a chip's prepend and append text appears inline with its exact spaces and line breaks. Show a highlighted `↵` only on otherwise empty affix lines, without adding it to the stored text. Highlight that text with the chip's color using `TINT_MARK_CLASS` and `tintMarkStyle` from [`previewTint.ts`](../src/lib/previewTint.ts), the same translucent treatment used in Preview. Preserve the surrounding text color. Do not add a section label or side rule.
+
+The highlight and pill belong to one token. Selecting either opens the chip's options; editing Prepend or Append keeps focus in that input. Removing or dragging the chip includes its affixes. Spaces retain their spacing without a colored mark; newline markers use the affix highlight. The highlight's tooltip identifies the empty-value condition, and the options explain it on mobile. Read-only presets show the same text with disabled options.
+
+Every prompt-variable chip offers a single-line **Header** above any Prepend/Append controls. Use the selected Format for a level-two Markdown heading, an uppercase Simple label, or paired XML tags. Keep raw Header text in the placement. Show generated boundaries with the same conditional highlight and chip options; move, copy, or remove the whole placement together.
+
+Chips without body formatting show **Format** only while Header contains nonblank text. The first Header uses Simple, independent of the preset's style. Format changes the heading and wrappers while preserving the body. Clearing Header hides Format and remembers its selection through editing and sharing. Placeholder Chips keep their existing controls.
+
+Headed chips form separate sections, reusing authored line breaks and preserving extra blank lines. The section contains Header, Prepend, the value, Append, and any XML closing tag. Blank values and the exact `N/A` sentinel omit the whole section. Custom XML parents remain authored text.
+
+Persona, Location and Entities use plain text for Name, including in Preview. Disable Format for Name only when Header is blank, through the shared read-only axis pattern. Clearing Header retains Format and affixes.
+
+Open `#dev?modal=designSystem&tab=prompt-chips` for the production-backed [Prompt Chips reference](../src/components/design-system/PromptChipsReference.tsx). Its local sample covers Header, present and absent Persona values, and read-only editing without saving settings or calling a model.
+
+### Shared chip insertion and movement
+
+Drag a palette chip into an editable field to create one placement at the drop caret. Drag a placed chip within its field to move it, including its conditional text. Click insertion remains available at the remembered caret. Undo and Redo restore each committed operation.
+
+| Palette | Eligible fields |
+| --- | --- |
+| World Editor Placeholders | Registered placeholder fields in the current panel, including unfocused and empty fields |
+| Prompt toolbar | Its own prompt field and its offered prompt variables |
+
+Both use the same drag image, insertion indicator, drop handling, and cleanup. Cancellation and unsupported drops preserve the document. Read-only fields and Preview reject edits; placed chips do not move between fields or token families.
+
+The Prompt Chips reference includes production prompt and placeholder editors with local state. Use its empty Notes field to check palette targeting, and its Read-Only control to check protected states. Shared behavior lives in [the drag source](../src/components/prompt/chipDragSource.ts), [field registration](../src/components/prompt/ChipInsertTarget.tsx), and [drop handling](../src/components/prompt/ChipDrag.tsx). Both real screens run [the same browser contract](../e2e/chipInteraction.ts).
+
 ## Pattern: Image-Led Community Creation Cards
 
 **Purpose:** Let readers scan community creations through their artwork while keeping the name, author, summary, social proof, and secondary actions easy to find.
