@@ -12,6 +12,21 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.0.1** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **The Markdown Guidance chip has a Definitions variant, and the Experimental preset uses it.** It lists the inline syntax the story displays: bold, italics, strikethrough, and quoted dialogue. Each line shows the syntax and what it means to a reader. Bold means louder words, and italics mean words from outside the narration. It gives no direction on when to use them. It's empty while **Markdown Formatting** is off, so its section disappears.
+
+- **🛠️ Developer tooling**
+  - **A Markdown definition probe compares syntax definitions, usage guidance, and no formatting section in the Experimental preset.** It narrates calm, dialogue, and pivot scenes in Sedge Landing at paired seeds. It counts each defined syntax per reply, prints every colored highlight with its key, and counts block syntax, unknown color keys, and unbalanced highlight markers as false positives.
+
+#### 🔧 Fixed
+
+- **👤 User-facing**
+  - **The Entities chip with Name content lists only who is in the scene in the Choices and re-roll prompts.** That variant read the whole location roster, past the presence filter the other variants respect. Every variant of the chip now comes from one enumerated set, so a new variant cannot miss the filter.
+
 ---
 
 <details>
