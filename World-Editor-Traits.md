@@ -107,12 +107,16 @@ To check another bearer, pick one after you pick the target:
 
 For example, *Squire* requires **You**: *Paladin*. A squire entity gets its Squire trait only when the player is a Paladin.
 
+A requirement that names an entity describes a relationship to someone else. When the player plays that entity, the requirement falls away. *Squire to Albus* requires *Albus: Paladin*, so it is offered to every player except Albus. A trait with a second target, such as *Paladin* on the same bearer, stays and uses the other target. An entity's own traits keep every requirement, so Albus can still gate his own trait on *Albus: Paladin*.
+
 ## Entity Traits
 
 An entity can have traits of its own. Each entity with traits shows as a node in the **Traits** tab, below the world's traits.
 
-- **Add one from the Traits tab.** Select **+**, then **Add Trait to Entity**, and pick the entity. In Advanced mode, **Add Group to Entity** adds a group the same way.
-- **Or add one in the entity's editor**, in its **Traits** section.
+- **Add one from the Traits tab.** In Advanced mode, select **+**, then **Add Trait to Entity**, and pick the entity. **Add Group to Entity** adds a group the same way.
+- **Or add one in the entity's editor**, in its **Traits** tab, in Advanced mode. Type a name in the search box, select **+**, then **Add Trait to <entity>** or **Add Group to <entity>**.
+
+The entity's **Traits** tab is the **Traits** tab for that entity alone. It shows the entity's traits, groups and links in the same tree, with the same row buttons. Select a row to edit it in place; the **Traits** back row returns to the list. Drag rows, links included, to reorder and nest them inside the entity. A **Requires** chip opens its target when the entity holds it; a world trait or a persona reads as plain text there. To link a trait or move one to another entity, use the **Traits** tab.
 
 An entity's active traits describe it to the AI, the same way the player's do. When the player plays the entity as a [persona](Persona-Authoring), its traits are the player's.
 
@@ -202,6 +206,8 @@ The pin's own value applies when a bearer has the trait directly, with no link. 
 
 An entity's own trait pins never reach anyone else's text. Albus's class never changes the player's description.
 
+> 💡 **A persona's own placeholder takes the pin, not the world's.** When the player plays Albus, his *Paladin* pins his own *Class Garb*, and a world *Class Garb* chip in an opening shows its rolled value. When world text should read the played persona's garb, give the persona no placeholder of that name and pick its link values from the world list. The bundled world **Emberwatch** does both: its cast owns Class Garb and Heritage, and its personas use the world's.
+
 ## Test Bench Checks
 
 The **Test Bench** checks every bearer as if the player picked it. That includes entities with the **Persona** checkbox and Custom Persona.
@@ -224,6 +230,8 @@ A world where the player and some entities have a class.
 4. **Add Custom Persona and link Classes to it.** A player with no world persona now picks a class too.
 
 In play, a player who picks *Wizard* never unlocks Albus's *Smite*, and Albus's garb never changes the player's description.
+
+The bundled world **Emberwatch** is the full version of this example. Open it in the World Editor with Advanced mode on, and read **How this world is built** in its readme.
 
 ## Getting started
 
