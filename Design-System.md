@@ -185,9 +185,9 @@ The Prompt Chips reference includes production prompt and placeholder editors wi
 - Put a concise description below the art, then align likes, downloads, and comments across one row.
 - Put tags after counts. Show two rows in the resting card and disclose the remainder on hover rather than making every card taller.
 - Keep the contextual download control in the art’s top-right corner. Other secondary actions remain in their established contextual placements.
-- Give entities the split layout. Their art is tall, so it sits at 2:3 on the left and the text sits on the right. The title and author move to the top of the art, and the art’s actions move to its bottom-right corner. A split card is about twice as wide, so the Entity grid shows three per row on wide screens, two on medium screens and one on phones.
-- Give an entity with no image its Morph art (`EntityPlaceholderArt`): its first letter in goo, in a hue picked from its id. Never a gray box or an icon.
-- Give an entity listing that the server flags as a stand-in its Morph art too. The card never fetches or shows the stored file.
+- Give entities and Avatars the split layout. Their art is tall, so it sits at 2:3 on the left and the text sits on the right. The title and author move to the top of the art, and the art’s actions move to its bottom-right corner. A split card is about twice as wide, so the Entity and Avatar grids show three per row on wide screens, two on medium screens and one on phones.
+- Give an entity or Avatar with no image its Morph art (`EntityPlaceholderArt`): its first letter in goo, in a hue picked from its id. Never a gray box or an icon.
+- Give an entity or Avatar listing that the server flags as a stand-in its Morph art too. The card never fetches or shows the stored file.
 - Use controlled callbacks in the showcase. The reference never opens a listing, publishes, downloads, deletes, or changes a like outside its local state.
 
 ### Production mapping
@@ -214,10 +214,10 @@ At desktop widths, cards form a two-column reference grid. At narrower widths th
 | Disabled | A pending favorite callback disables the production heart until the local callback completes. |
 | Focus | Thumbnail actions reveal on keyboard focus and use the shared ring. |
 | Overflow | Titles clamp in the resting card and expand up to three lines on hover; a tooltip preserves clipped titles. Long author names truncate inside the art. Tags disclose after two rows. |
-| Loading | The Entity grid loads with split-card skeletons, so it keeps its shape when the listings arrive. |
+| Loading | The Entity and Avatar grids load with split-card skeletons, so it keeps its shape when the listings arrive. |
 | Action | The update action and favorite callback report local outcomes only. |
 
-The live Community cards reference uses the production card and shell with neutral, controlled fixtures. It covers long titles, descriptions, tags, counts, selected likes, pending actions, keyboard focus, and update affordances without touching community data. Two entity cards show Morph art: one has no image, and one is a flagged stand-in with a stored thumbnail.
+The live Community cards reference uses the production card and shell with neutral, controlled fixtures. It covers long titles, descriptions, tags, counts, selected likes, pending actions, keyboard focus, and update affordances without touching community data. One Avatar card shows the split layout. Another Avatar card is a flagged stand-in and shows Morph art. Two entity cards show Morph art: one has no image, and one is a flagged stand-in with a stored thumbnail.
 
 ### Writing review
 
@@ -352,7 +352,7 @@ The reference keeps the embedded canvas inside a bounded editor panel. At deskto
 
 | State | Treatment |
 | --- | --- |
-| Selected | Nodes keep the production ring; selected authored arrows thicken and open the Connection inspector. |
+| Selected | Nodes keep the production ring; selected authored arrows thicken and open the Connection inspector with that arrow's Travel Hint box focused. Each arrow of a pair takes clicks only on its own outer side. |
 | Disabled | Undo/redo disable at empty history boundaries; alignment needs two locations and distribution needs three. |
 | Focus | Search and toolbar controls retain shared focus styling and accessible names. |
 | Overflow | Long node names truncate; search rows truncate too. Only the reference's selected-location output exposes the complete name. Long Connection labels clamp in the overview and expand on selection/hover; the inspector holds the full travel hint. |
@@ -640,7 +640,7 @@ A tab name may repeat across panels, and may match a tab on the editor's own str
 | The strip itself | `PanelTabsList` in [`panel-tabs.tsx`](../src/components/ui/panel-tabs.tsx) |
 | Tab, list, and panel primitives | [`tabs.tsx`](../src/components/ui/tabs.tsx) |
 | Five-tab instance and its registry | `EntityManager` in [`EntityManager.tsx`](../src/managers/EntityManager.tsx) and [`entityPanelTabs.ts`](../src/views/entityPanelTabs.ts) |
-| Four-tab instance and its registry | `LocationManager` in [`LocationManager.tsx`](../src/managers/LocationManager.tsx) and [`locationPanelTabs.ts`](../src/views/locationPanelTabs.ts) |
+| Five-tab location instance and its registry | `LocationManager` in [`LocationManager.tsx`](../src/managers/LocationManager.tsx) and [`locationPanelTabs.ts`](../src/views/locationPanelTabs.ts) |
 | Instance whose tab name the editor also uses | `TraitManager` in [`TraitManager.tsx`](../src/managers/TraitManager.tsx) and [`traitPanelTabs.ts`](../src/views/traitPanelTabs.ts) |
 | Instance that drops its strip in Simple mode | `StatManager` in [`StatManager.tsx`](../src/managers/StatManager.tsx) and [`statPanelTabs.ts`](../src/views/statPanelTabs.ts) |
 | Two-tab instance, mounted by two hosts | `DictionaryManager` in [`DictionaryManager.tsx`](../src/managers/DictionaryManager.tsx) and [`dictionaryPanelTabs.ts`](../src/views/dictionaryPanelTabs.ts) |
@@ -676,8 +676,8 @@ The live reference renders four of the five production strips against their own 
 ### Writing review
 
 - Tab names come from the four production registries, so the reference and the editor cannot drift. Reuse does not certify those names as fully ASD-STE100 compliant.
-- **Unverified:** the section headings "Five Tabs", "Four Tabs", "A Tab Name the Editor Also Uses", and "Two Tabs, Two Hosts", and the four `Meta` lines, have terminology review only; vocabulary and grammar evidence is not recorded.
-- **Unverified:** the entity bodies for Traits and Openings, "The entity's own traits and groups, each one opening on the editor's Traits tab" and "The entity's openings, drawn when a player starts at one of its locations", have terminology review against the production tab contents only; vocabulary and grammar evidence is not recorded.
+- **Unverified:** the section headings "Five Tabs" (entity and location), "A Tab Name the Editor Also Uses", and "Two Tabs, Two Hosts", and the four `Meta` lines, have terminology review only; vocabulary and grammar evidence is not recorded.
+- **Unverified:** the entity bodies for Traits and Openings, "The entity's own traits and groups, each one opening on the editor's Traits tab" and "The entity's openings, drawn when a player starts at one of its locations", and the location body for Openings, "The location's openings, drawn when a game starts at this location", have terminology review against the production tab contents only; vocabulary and grammar evidence is not recorded.
 
 ## Pattern: Narration Turn
 
@@ -825,6 +825,35 @@ The same levels work on desktop and on a phone. Nothing opens to the side, so a 
 | --- | --- |
 | Field Reset, stale marker, label row, footer | `FieldReset`, `LabelRow` and `BlueprintFooter` in [`BlueprintReset.tsx`](../src/components/editor/BlueprintReset.tsx) |
 | Trait link panel and footer | `LinkedTraitManager` and `LinkFooter` in [`TraitLinkPanel.tsx`](../src/managers/TraitLinkPanel.tsx) |
+
+## Pattern: Travel Hint Pair
+
+**Purpose:** Edit a two-way Connection's two Travel Hints, one for each direction, or use one hint for both.
+
+- 📚 **Two stacked boxes.** Each box edits one direction and carries that direction in its label. A link copies the top box into the bottom box.
+- 🔗 **Vertical link toggle.** A ghost button sits to the right of both boxes and spans their full height. Its icon, turned upright, is a chain (`link`) when linked and a broken chain (`unlink`) when unlinked. Its tooltip names what a click does: **Link Travel Hints** or **Unlink Travel Hints**.
+- 🔒 **Linked.** The top box writes both directions. The bottom box is read-only, muted, and shows the top box's text. Screen readers hear that it copies the first Travel Hint.
+- ✏️ **Unlinked.** Both boxes are editable. Unlinking restores the text the bottom box had before the last link.
+- ➡️ **One-way.** One box and no toggle. Switching to two-way adds the second box, linked.
+
+The link state is never saved. The pair opens linked when both hints are equal, and reads the state again when the hints change somewhere else, such as an undo.
+
+| Instance | Box labels |
+| --- | --- |
+| Canvas inspector | An arrow icon plus the destination name. Clicking an arrow on the canvas focuses its box. |
+| Location panel's Connections list | **To** *partner* for the trip out, **From** *partner* for the trip in |
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Boxes, toggle, link memory | `TravelHintPair` in [`TravelHintPair.tsx`](../src/components/editor/TravelHintPair.tsx) |
+| Link and unlink rewrites, opening state | `withLink`, `withUnlink` and `hintsLinked` in [`connectionEditing.ts`](../src/lib/connectionEditing.ts) |
+| Canvas inspector | `ConnectionInspector` in [`LocationCanvas.tsx`](../src/managers/LocationCanvas.tsx) |
+| Location panel | [`LocationConnections.tsx`](../src/managers/LocationConnections.tsx) |
+| Isolated reference | [`TravelHintPairReference.tsx`](../src/components/design-system/TravelHintPairReference.tsx) |
+
+Open `#dev?modal=designSystem&tab=travel-hints` for linked, unlinked, and one-way samples in local state. The **Locations** tab's quay-to-garden pair has different hints, so its arrow labels sit on their outer sides.
 
 ## UI and prototype workflow
 
