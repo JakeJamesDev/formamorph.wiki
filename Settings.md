@@ -7,6 +7,7 @@ To open it, select **Menu** on the main menu, then **Settings**. During a game, 
 > The **Prompts** and **Tools** tabs have their own pages: [Prompts](Prompts) and [Tools](Tools). This page covers the other four tabs.
 
 ## How to Change the Narration Layout
+<!-- keywords: chat mode, pages mode, view, display, look, style, chat bubbles, book -->
 
 1. Open **Settings**.
 2. Open the **Display** tab.
@@ -15,6 +16,7 @@ To open it, select **Menu** on the main menu, then **Settings**. During a game, 
 The game changes at once. See [Narration](#narration) for what each layout shows.
 
 ## How to Color Quoted Speech
+<!-- keywords: dialogue, highlight, talking, italic, colour, text -->
 
 1. Open **Settings**.
 2. Open the **Display** tab.
@@ -24,6 +26,7 @@ The game changes at once. See [Narration](#narration) for what each layout shows
 To set quoted speech in italic, select **Quote Italic**. It works with or without **Quote Color**.
 
 ## How to Change the Narration Font
+<!-- keywords: text, typeface, bigger text, size, readability, style -->
 
 1. Open **Settings**.
 2. Open the **Display** tab.
@@ -33,6 +36,7 @@ To set quoted speech in italic, select **Quote Italic**. It works with or withou
 The font changes the story text only. **Use Global** uses the app's **Font**.
 
 ## How to Turn On a Thinking Mode
+<!-- keywords: reasoning, planning, smarter, better answers, chain of thought, cot -->
 
 1. Open **Settings**.
 2. Open the **Output** tab.
@@ -41,6 +45,7 @@ The font changes the story text only. **Use Global** uses the app's **Font**.
 The line under the control says what the picked mode does. **Native** adds no thinking step. See [Reasoning](#reasoning) for the cost of each mode.
 
 ## How to Limit Active Characters
+<!-- keywords: entities, max, cap, too many, speed, staged, fewer -->
 
 1. Open **Settings**.
 2. In the switch next to the title, select **Advanced**.
@@ -50,6 +55,7 @@ The line under the control says what the picked mode does. **Native** adds no th
 6. Type the largest number of entities to stage each turn. The default is 5.
 
 ## How to Restore Default Worlds
+<!-- keywords: get back, deleted, bundled, built-in, starter, reinstall, recover -->
 
 1. Open **Settings**.
 2. In the switch next to the title, select **Advanced**.
@@ -101,7 +107,7 @@ What you see and hear.
 |---|---|
 | **Narration Layout** | **Pages** shows one turn at a time, and the page buttons go back. **Chat** shows every turn in one list that you scroll, with your actions on the right. |
 | **Narration Reveal** | **Choose reveal animation…** sets how each sentence appears as it streams: **Fade**, **Move in**, **Scale** and **Blur**, with an easing and a minimum speed. The dialog has a preview. |
-| **AI Language** | Sets the language or style of the narration and the choices. Pick a suggestion or type your own, such as *formal English*. |
+| **AI Language** | Sets the language or style of the narration, the choices and the answers in [Formaquestion](Formaquestion). Pick a suggestion or type your own, such as *formal English*. |
 | **Paragraph Limit** | **Advanced.** **None**, **Single** or **Auto**. **Auto** fits the paragraph count to **Max Output Tokens**, so the turn has a planned ending. With **None**, a long turn can stop at the token cap with no real ending. |
 | **Markdown Formatting** | **Advanced.** Lets the narration use bold, lists and tables. See [Text Formatting](TextFormatting). |
 
@@ -199,7 +205,7 @@ See [When Each Memory Happened](Memory#when-each-memory-happened).
 
 ### Attachments
 
-**Image Attachments** adds an attach button to the action box, for up to 4 images with one action. The images go with that turn only. Your model must read images; a text-only model returns an error. Each prompt's **Include Attachments** option sets which requests get the images.
+**Image Attachments** adds an attach button to the action box, for up to 4 images with one action. The images go with that turn only. It also lets you attach images to a question in [Formaquestion](Formaquestion). Your model must read images; a text-only model returns an error. Each prompt's **Include Attachments** option sets which requests get the images.
 
 ### Performance
 
