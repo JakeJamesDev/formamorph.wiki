@@ -99,6 +99,7 @@ Formaquestion is one window for the whole app. It shows above every dialog, and 
 | Control | What it does |
 |---|---|
 | Title bar | Drag it to move the window |
+| **AI Context** | Shows what each question sent to your AI. It shows only with **Show AI Context** on. See [AI Context](#ai-context) |
 | **Formaquestion Settings** | Opens the settings of Formaquestion. See [Formaquestion Settings](#formaquestion-settings) |
 | **Wide View** | Changes between the narrow and the wide layout |
 | **Close** | Closes the window |
@@ -192,6 +193,7 @@ The **General** tab sets how your AI answers, how a question finds its guide sec
 | **Semantic Search** | Off | Finds guide sections by meaning, with a small model on your device. The first time you turn it on, the app downloads the model and shows the progress. If the download fails, the switch goes off and **Retry** starts it again. Until the model is ready, questions use the other sources. |
 | **Use the Open Screen** | On | Sends the screen you have open and its guide section |
 | **History Length** | 4 | Sets how many earlier questions and answers each request holds, from 0 to 20. 0 sends each question alone. |
+| **Show AI Context** | Off | Adds an **AI Context** button to the title bar. It shows what each question sent to your AI. See [AI Context](#ai-context). |
 
 With **Keyword Search**, **AI Picks** and **Use the Open Screen** all off, no guide section can reach your AI. The request then holds your question alone, and the answer has no note that it is not from the guide.
 
@@ -225,7 +227,7 @@ Under the two settings is the same preset editor as **Settings** → **AI Endpoi
 3. Set **Answer Endpoint** to the new preset.
 
 ### Prompts
-<!-- keywords: help prompt, compare to default, edit prompt, custom prompt, prompt preset, duplicate preset, rename preset, delete preset, reset prompt, chips, answer prompt, pick prompt, lookup prompt, read-only -->
+<!-- keywords: help prompt, compare to default, edit prompt, custom prompt, prompt preset, duplicate preset, rename preset, delete preset, reset prompt, chips, answer prompt, pick prompt, lookup prompt, read-only, export preset, import preset, preset file, move preset, another device -->
 
 The **Prompts** tab holds the help prompts: the text that tells your AI how to answer. The prompts are in a preset, apart from the prompt presets of your game. A change to the game's preset never changes help.
 
@@ -241,6 +243,8 @@ The **Prompts** tab holds the help prompts: the text that tells your AI how to a
 - **Reset to Default** above a custom prompt returns that one prompt to the text of this release. A custom preset does not get the updates of a release on its own.
 - **Compare to Default** above a custom prompt opens a diff of your text against the text of this release. Text you added is tinted. Text you removed is struck through. **Raw** shows your text as it is. The button is off for a prompt that equals the default.
 - This device keeps the presets, with the other Formaquestion settings.
+- A custom preset has **Export** beside the list. It saves the preset to a file, with your **My Tools** and the switches of the **Tools** tab. **Default** has no export.
+- **Import** beside the list adds the preset from a file and makes it the one in use.
 
 Each prompt editor is a chip editor, as in **Settings** → **Prompts**. The chips are the parts the app reads back or names elsewhere:
 
@@ -270,19 +274,34 @@ Each preset has its own options, and a copy of a preset takes them. **Default** 
 3. Select **Answer**, **Picks** or **Lookup**, and edit the text. Keep the chips the app reads back.
 4. Close the settings and ask a question. The next request uses the new text.
 
+**How to move a help preset to another device:**
+
+1. On the first device, select your custom preset, then select **Export**. Formamorph saves a `.help-preset.json` file.
+2. On the other device, open the **Prompts** tab, select **Import**, and choose the file.
+
+The file holds the three prompts, the answer options, your **My Tools**, and the switches and **Max Calls per Request** of the **Tools** tab. It holds no endpoint, token or other setting.
+
+- If you already have a preset with that name, the import adds a number to the new name.
+- If you already have a Tool with that name, the import skips that Tool and names it. Your Tool keeps its own switch.
+- The switches in the file apply to its Tools and to the built-in functions, such as **read_guide**.
+- A file with a Script Tool that is on shows a warning, because a script runs code when the AI calls it.
+- A file from a different version, or a file that is not complete, is refused. Nothing changes.
+
 ### Tools
-<!-- keywords: functions, function calls, guide lookup, lookup mode, read_guide, read more sections, local model, max calls, tool calls, not supported, my tools, own tools, custom tools, chat assistant, new tool, import tools, export tools, tool pack, world text -->
+<!-- keywords: functions, function calls, guide lookup, lookup mode, read_guide, read more sections, local model, max calls, tool calls, not supported, my tools, own tools, custom tools, chat assistant, new tool, import tools, export tools, tool pack, world text, dice, roll, random number -->
+
 
 The **Tools** tab lists the functions your AI can call while it answers. It uses the layout of **Settings** → **Tools**: the list on the left, and the selected function on the right. **Built-In** holds the functions that ship with the app. **My Tools** holds the Tools you make for help questions.
 
 | Function | Default | What it does |
 |---|---|---|
 | **read_guide** | Off | The guide lookup. Your AI reads more guide sections when the sections in the request don't answer the question. It can search the guide by words or read sections by id. |
+| **roll** | Off | A dice roll. Ask your AI to roll, such as "roll two six-sided dice", and it rolls and gives you the total. |
 
 - **Enabled** turns a function on or off. This device keeps the switches, for every help preset.
-- **Max Calls per Request** sets how many times your AI can call the function for one question, from 1 to 20. Leave it blank for the default of 3.
+- **Max Calls per Request** sets how many times your AI can call the function for one question, from 1 to 20. Leave it blank for the default: 3 for **read_guide**, 4 for **roll**.
 - The panel also shows the text your AI reads about the function, and its parameters.
-- The guide lookup is part of the app. You can't edit, copy or delete it.
+- **read_guide** and **roll** are part of the app. You can't edit, copy or delete them.
 - The **Tools** switch under **Settings** → **Output** does not apply to Formaquestion.
 
 A function goes out only when the **Answer Endpoint** takes function calls. If it doesn't, or the app hasn't confirmed it yet, the tab shows a note, and each question goes out as one request with no function. The default cloud endpoint takes no function calls.
@@ -295,8 +314,8 @@ A function goes out only when the **Answer Endpoint** takes function calls. If i
 
 **My Tools.** Make your own Tools for help questions, and Formaquestion can work as a chat assistant for the world you have open. They are a list of their own: a Tool you make here never goes to a game prompt, and a Tool from **Settings** → **Tools** does not show here.
 
-- **New Tool** opens the same editor as **Settings** → **Tools**. See [The Tool Editor](Tools#the-tool-editor). A Tool can't take the name of a built-in function, such as **read_guide**.
-- **Enabled** turns a Tool on or off. A Tool you save here starts on, and an imported Tool is off until you turn it on. This device keeps the switches.
+- **New Tool** opens the same editor as **Settings** → **Tools**. See [The Tool Editor](Tools#the-tool-editor). A Tool can't take the name of a built-in function: **read_guide** or **roll**.
+- **Enabled** turns a Tool on or off. A Tool you save here starts on, and a Tool from a Tool pack is off until you turn it on. A help preset file sets the switches of its own Tools. This device keeps the switches.
 - **Max Calls per Request** caps the calls for one question. Leave it blank for the default of 4. There is no **Offered To**, because one request takes every Tool that is on.
 - **Edit** and **Delete** act on the selected Tool. **Delete** can't be undone.
 - **Try It** runs the Tool on the world you have open in the game or the World Editor, else on a sample world.
@@ -314,6 +333,28 @@ A Tool that's on reads the world you have open, so text from that world can go t
 1. Next to **My Tools**, select **Export Tools** to save `tools.json`, or **Import Tools** to add Tools from a file.
 2. The file is the same Tool pack as **Settings** → **Tools**, so a pack from one list opens in the other. An import skips a Tool you already have, and names it. A file with a Script Tool shows a warning, because a script runs code when the AI calls it.
 
+## AI Context
+<!-- keywords: debug a question, see the request, inspect help, wrong section, trace, export json, bug report, search block, samplers, request card -->
+
+**AI Context** shows what each question of the conversation sent to your AI, and what came back. Use it to find why an answer went wrong: a section the search missed, or a prompt you changed.
+
+1. Select the gear in the title bar, and turn on **Show AI Context** on the **General** tab.
+2. Select **AI Context** in the title bar.
+
+The dialog has the layout of the game's [AI Context Inspector](How-to-Play#the-ai-context-inspector). It lists the questions of the conversation, newest first. The Formaquestion window stays above it.
+
+| Block | What it shows |
+|---|---|
+| **Search** | The screen you had open and whether **Use the Open Screen** was on, the help preset, and each search the question ran. For each search: the sections each source ranked, then the merged order. A section marked **sent** reached your AI. **Sent** lists those sections in the order of the request. |
+| **Request N: AI Picks** | The **AI Picks** request, and the lines your AI picked |
+| **Request N: Answer** | The answer request, its **Tool Rounds** when the lookup ran, its reasoning, and the answer as your AI wrote it |
+
+- A request card has the same blocks as a request in the game's inspector. Its header names the endpoint that served it, its reasoning fields, its **Max Tokens**, and its sampler values. A **Custom Prompt** mark shows when the prompt of that request differs from the default text.
+- **Collapse all** and **Expand all** fold or open every block.
+- **Export** downloads every question and its trace as a `.json` file, for a bug report.
+- The app records the trace of every question, so a question you asked before you turned the switch on is in the dialog too.
+- **Clear** on the **Ask** tab removes the traces with the conversation. A reload empties them.
+
 ## On Mobile
 <!-- keywords: full screen sheet, small screen, keyboard covers, slides in, touch, no resizing -->
 
@@ -323,7 +364,7 @@ On a screen narrower than 768 pixels, Formaquestion fills the screen. It has the
 - The sheet opens above an open dialog. When you close the sheet, the dialog is as you left it.
 - The keyboard does not open until you select a field. With the keyboard open, the sheet fits the space above it.
 - The sheet has no **Wide View**, and you cannot move it or change its size.
-- **Formaquestion Settings** fills the screen, so the sheet hides while it is open. When you close the settings, the sheet shows again as you left it, and an answer that was coming in continues.
+- **Formaquestion Settings** and **AI Context** fill the screen, so the sheet hides while one is open. When you close it, the sheet shows again as you left it, and an answer that was coming in continues.
 - On Android, the back action closes the sheet first, before a dialog under it.
 
 ## The Help Tab
