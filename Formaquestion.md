@@ -263,7 +263,7 @@ The **Guide** tab lists each page of this guide. Select a page to show or hide i
 ## Formaquestion Settings
 <!-- keywords: gear, options, configure help, help settings, turn off search, plain chat -->
 
-**Formaquestion Settings** opens from **Settings** in the **⋮** menu of the Formaquestion title bar. The window closes while the settings are open and opens again when you close them. It has four tabs: **General**, **Endpoint**, **Prompts** and **Tools**.
+**Formaquestion Settings** opens from **Settings** in the **⋮** menu of the Formaquestion title bar. The window closes while the settings are open and opens again when you close them. It has five tabs: **General**, **Endpoint**, **Prompts**, **Tools** and **Mascot**.
 
 - The Formaquestion window stays above the settings, so you can change a setting and ask a question to see the effect.
 - This device keeps each setting. The settings are not in a backup or an export.
@@ -336,6 +336,7 @@ Each prompt editor is a chip editor, as in **Settings** → **Prompts**. The chi
 | **Lookup Function** | Lookup | The name of the function your AI calls to read more guide sections |
 | **Pick Limit** | Picks | The most sections one pick reply names. The app reads that many picks at most, whatever the prompt says. |
 | **Reply Format** | Picks | The rule for how the pick reply is written, so the app can read the picks |
+| **Mascot Voice** | Answer, Lookup | Your mascot's Voice, with a line that keeps the guide's steps and control names as the guide writes them. With the mascot off, or an empty Voice, it sends nothing. |
 
 A chip sends its text, and no chip sends nothing. Remove the **Not in Guide Marker** chip from a custom Answer prompt, and your AI is not told to mark an answer that is not from the guide. The guide sections and your question are not in a prompt: the app builds that part of the request.
 
@@ -400,6 +401,26 @@ A Tool that's on reads the world you have open, so text from that world can go t
 
 1. Next to **My Tools**, select **Export Tools** to save `tools.json`, or **Import Tools** to add Tools from a file.
 2. The file is the same Tool pack as **Settings** → **Tools**, so a pack from one list opens in the other. An import skips a Tool you already have, and names it. A file with a Script Tool shows a warning, because a script runs code when the AI calls it.
+
+### Mascot
+<!-- keywords: character, mascot, rig, layers, overlays, base image, expression, state, reset mascot, my own character -->
+
+The **Mascot** tab turns the mascot on or off and edits its rig: a base image with layers drawn on top.
+
+| Row | What it does |
+|---|---|
+| **Mascot** | Shows a character beside a bare chat column. On by default. |
+| **Preview** | Shows the Idle look. Expand a layer to see the base with that layer alone. Drag a box on it to set the head view. |
+| **Head View** | Shows the part of the mascot inside the box. A mobile-size screen shows only the head, at the left of the pill. On a desktop, **Show Head Only** in the pill shows the head in place of the whole mascot. |
+| **Base Image** | Draws under every layer. Upload your own image, or remove yours to go back to the default. |
+| **Layers** | Lists every layer in draw order, with its name, its kind and its **Enabled** checkbox |
+| **Reset Mascot** | Restores the default mascot and deletes every image you added. It asks first. |
+
+- Drag a layer by its grip to change the draw order. A layer lower in the list draws on top.
+- Expand a layer to change its name and its kind. An **Expression** is a face your AI can pick. A **State** stacks with the face, such as the arms.
+- Each layer holds overlay images, drawn in order and stretched to the base size. Drag an overlay to move it, or upload more.
+- The slots take image files only, not links. This device keeps your images, outside the settings.
+- When you remove an overlay, a layer or your base image, the app deletes each image that no other layer uses.
 
 ## AI Context
 <!-- keywords: debug a question, see the request, inspect help, wrong section, trace, export json, bug report, search block, samplers, request card -->
