@@ -1,5 +1,6 @@
 # 📜 Prompts
 <!-- keywords: prompt engineering, templates, instructions sent, where is the tab, tab missing, ai behavior, writing style rules -->
+<!-- route: settings.prompts -->
 
 The **Prompts** tab in Settings holds the text the app sends to the AI for each request. A **prompt preset** is one full set of that text, with its per-prompt options. The app sends the prompts of the active preset.
 
@@ -18,7 +19,7 @@ The built-in presets are read-only. To change a prompt, make your own preset fir
 3. Type a name in the **New Preset** dialog.
 4. Select **Save**.
 
-The new preset is a copy of the preset that was active, and it is now the active preset. To copy a built-in preset in one step, select **Duplicate & Edit** on its read-only notice. The copy is named "*preset name* (copy)".
+The new preset is a copy of the preset that was active, and it is now the active preset. To copy a preset in one step, select the **Duplicate** button next to the **Preset** list, or **Duplicate & Edit** on a read-only notice. The copy is named "*preset name* (copy)".
 
 ## How to Edit a Prompt
 <!-- keywords: change, rewrite, customize, system, instructions, tweak, modify, writing style, tone, longer responses, ai behavior, rules, restore shipped text, preview result, second person, narrator personality -->
@@ -34,7 +35,7 @@ The app saves each change at once. To go back to the shipped text, select **Rese
 
 ## How to Route a Prompt to Another Endpoint
 <!-- keywords: different model, second model, small model, faster, separate api, two models, per task, cheaper, multiple backends, mix providers, assign, split work, reachable, dual setup -->
-<!-- route: settings.prompts -->
+<!-- route: settingsPromptSurfaces.options -->
 
 You can send one prompt to a different text endpoint, such as a small fast model for **Choices**. First add the endpoint as a preset on the **Endpoints** tab. See [Text](Settings#text).
 
@@ -55,7 +56,7 @@ To send the prompt to the active endpoint again, select **Use Active Endpoint**.
 
 To add a preset that someone shared:
 
-1. Open the **Preset** list and select **Import Preset…**.
+1. Select the **Import** button next to the **Preset** list.
 2. Paste the share code, or select **Choose file…** and pick the `.json` file.
 3. Read the warnings and the preset's Overview, then set its **Name**.
 4. Select **Import**. When you selected the checkbox to overwrite a preset with the same name, the button reads **Overwrite**.
@@ -92,6 +93,7 @@ While you play a world with its own preset, the **Prompts** tab edits that world
 
 ## Prompt Presets
 <!-- keywords: xml, experimental, which to choose, difference between, rename, delete, reset all, built in list, what is included, script warning -->
+<!-- route: settings.prompts -->
 
 The **Preset** list holds four built-in presets, then your own presets.
 
@@ -111,11 +113,13 @@ A preset holds:
 - which Tools are on. See [Tools](Tools).
 - the **Overview**, on your own presets
 
-The buttons next to the **Preset** list act on the active preset. On a narrow screen they are in the **Preset Actions** menu.
+The icon buttons next to the **Preset** list manage your presets. Point at an icon to see its name. On a narrow screen they are in the **Preset Actions** menu.
 
 | Button | What it does |
 |---|---|
+| **Duplicate** | Makes an editable copy named "*preset name* (copy)" and selects it. Built-in presets have it too. |
 | **Rename** | Changes your preset's name |
+| **Import** | Adds a preset from a share code or a `.json` file. See [How to Share a Prompt Preset](#how-to-share-a-prompt-preset). |
 | **Export** | Opens the share code and the `.json` download. Built-in presets have it too. |
 | **Publish** | Lists your preset in Community Creations. Shows while you are logged in. |
 | **Reset** | Sets every prompt in your preset back to its shipped text |
@@ -155,6 +159,7 @@ The **Import Preset** dialog shows warnings before you import. A preset with a S
 
 ## The Prompts
 <!-- keywords: what each does, pipeline, missing from list, not showing, director, storyboard, diary, scene tags, order of requests, which runs when -->
+<!-- route: settingsPrompts.narration -->
 
 The list on the left groups the prompts by the job they do. A prompt shows only while its feature is on. When you turn a feature off, its prompt is not in the list, and the app sends nothing for it.
 
@@ -180,6 +185,7 @@ The settings in the last column are in Settings → **Output**, and **Enable Ima
 
 ## The Surfaces of a Prompt
 <!-- keywords: anatomy, per prompt temperature, max length, history length, how many turns, reasoning budget, recap message, full request map, attachments option, thinking effort -->
+<!-- route: settings.prompts -->
 
 Select a prompt to open its **Anatomy**. The rows under the prompt open its other surfaces. On a narrow screen, one list at the top holds the prompts and the surfaces.
 
@@ -256,6 +262,7 @@ The editor has **Undo** and **Redo** buttons. **Edit full screen** opens the edi
 
 ## World Prompts and the Diff Viewer
 <!-- keywords: custom prompt notice, compare, green and red, what changed, authors instructions, ignore, use mine instead, overrides my preset, raw, side by side -->
+<!-- route: worldPrompts -->
 
 A world can bring its own **Narration**, **Choices** or **Stats** prompt. An author writes them under **Custom Prompts** in the World Editor's **Overview** tab. See [World Editor Overview](World-Editor-Overview). A world prompt takes the place of your preset's prompt for that pass.
 

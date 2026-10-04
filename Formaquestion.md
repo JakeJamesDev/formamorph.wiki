@@ -36,6 +36,19 @@ Your AI writes the answer from the guide sections that match your question. To e
 
 The AI gets your earlier questions and its answers, so you do not have to say the topic again. To start again on a new topic, select **Clear Conversation** in the title bar's **⋮** menu.
 
+## How to Go to the Screen an Answer Describes
+<!-- keywords: take me there, jump, go there, open the screen, open the tab, navigate, link, shortcut, show me where, find the control, button under the answer, open settings from help, direct me, takes me to the dialog -->
+<!-- route: formaquestion.ask -->
+
+1. Ask a question.
+2. Under the answer, select **Take Me There**.
+
+The button opens the screen, dialog or tab that the top source under **Sources** describes. The top source is the first one that is not the guide section of the screen you have open. The button sits next to **Sources**. On a desktop screen, the window stays open, so you can read the steps while you work. On a mobile-size screen, the sheet closes.
+
+- When the button needs you to leave a game in progress, the app asks first. Select **Cancel** to stay. The game does not change.
+- When the button needs you to close a World Editor that has unsaved changes, the editor asks first, as it does when you close it. A jump to **Settings** opens over the editor and does not ask.
+- The button does not show when the answer is not from the guide, when the top source has no screen, or when the answer stopped or failed.
+
 ## How to Ask About a Screenshot
 <!-- keywords: image, picture, paste, upload, attach, what is this, screen capture, photo, snip, print screen, vision model, clipboard, identify button, show my screen, drag file -->
 <!-- route: formaquestion.ask -->
@@ -72,6 +85,7 @@ To go back to the list of pages, select **Contents** above the section.
 
 ## How to Get Help for the Screen You Have Open
 <!-- keywords: this page, current, where am i, context, here, contextual, this dialog, this menu, relevant section, what am i seeing, explain this tab, suggested topic -->
+<!-- route: formaquestion -->
 
 1. Open the screen, dialog or tab that you need help with.
 2. Open Formaquestion.
@@ -96,17 +110,82 @@ To see the contents and a section side by side, select **Wide View** in the titl
 
 With the keyboard, press Tab until the **Help** tab has focus. Then press the arrow keys.
 
+## How to Change the Chat Style
+<!-- keywords: window style, minimal, full, auto, framed window, bare column, no title bar, switch chrome, pill, frame, title bar back, bring back the frame, unframed -->
+<!-- route: formaquestionSettings.general -->
+
+1. Select **⋮** in the Formaquestion title bar, or in the pill above a bare column.
+2. Under **Chat Style**, select **Auto**, **Minimal** or **Full**.
+
+You can also set it in the **Window** group of the **General** tab. Both places change the same setting.
+
+- **Auto** is **Minimal** while the mascot is on, and **Full** while it's off.
+- **Minimal** is a bare chat column. **Full** is the framed window.
+- **Full** with the mascot on keeps the mascot beside the frame.
+- The window stays where it was, and your conversation stays. Each style keeps its own size. See [The Window](#the-window).
+
+## How to Make the Bare Chat Easier to Read
+<!-- keywords: hard to read, text over my screen, busy background, see through, transparent, backdrop, panel behind the chat, contrast, readability, scrim, opacity, dim, minimal chat text -->
+<!-- route: formaquestionSettings.general -->
+
+1. Select **⋮** in the Formaquestion title bar, then **Settings**. The **General** tab opens first.
+2. Under **Window**, move **Backdrop**.
+
+The backdrop is a panel behind the bare chat column, in the color of the app. A higher value hides more of the screen behind the text. The setting runs from 0 to 100% in steps of 5, and starts at 60%. Set 0 to draw no panel. The panel shows whenever the **Minimal** style shows, also under **Auto** with the mascot on.
+
+## How to Return to the Newest Answer
+<!-- keywords: scroll down, jump to the end, long conversation, old messages, bottom, latest answer, down arrow, scroll to end, lost my place, newest message -->
+<!-- route: formaquestion.ask -->
+
+1. Scroll up in the conversation to read an earlier answer.
+2. Select **Scroll to End**, the round arrow above the question field.
+
+The arrow shows when the end of the conversation is more than half a window height away. It goes away when you get near the end. After you select it, new text keeps scrolling into view as it arrives. The framed window and the bare column both have the arrow. See [Ask](#ask).
+
+## How to Change the Size of the Mascot
+<!-- keywords: bigger mascot, smaller mascot, scale, resize mascot, mascot too big, mascot too small, size slider, auto size, fit the chat, percent -->
+<!-- route: formaquestionSettings.mascot -->
+
+1. Select **⋮** in the Formaquestion title bar, then **Settings**.
+2. Select the **Mascot** tab.
+3. Move **Scale** in the preview.
+
+The first stop is **Auto**. **Auto** fits the mascot to the height of the chat, and follows the chat when you resize it. Any other stop is a percent of the base image's size in pixels, from 25% to 150%. A percent mascot stays level with the bottom of the chat column and rises above it. It never grows past the room on the screen.
+
+The preview does not change with **Scale**. The window does. This device keeps the setting, outside your mascot card. See [Mascot](#mascot).
+
+## How to Set the Head View With the Mask
+<!-- keywords: crop, mask handles, head only, face crop, resize the box, move the box, trim, drag the edges, corners, arrow keys, head view box, face box, keyboard -->
+<!-- route: formaquestionSettings.mascot -->
+
+1. Open the **Mascot** tab in **Formaquestion Settings**.
+2. Point at the preview. The Mask box shows eight handles and a center grip.
+3. Drag a handle to move one edge, or a corner to move two. Drag inside the box to move the whole box.
+4. Watch **Head View**, next to the preview. It shows the result as you drag.
+
+To draw a new box, drag on the preview outside the current one. With the keyboard, press Tab to a handle, then press an arrow key to move it one pixel. Shift with an arrow key moves it ten pixels. The handles fade while your pointer is away, unless one has focus or you are dragging. On a touch screen they stay drawn. See [The Mask](#the-mask).
+
 ## How to Use a Different AI for Help
-<!-- keywords: other model, separate ai, help uses another endpoint, change the model for help, faster help, free model for help, different server, own endpoint, answer endpoint, pick endpoint, small model -->
+<!-- keywords: other model, separate ai, help uses another endpoint, change the model for help, faster help, free model for help, different server, own endpoint, answer endpoint, search endpoint, small model -->
 <!-- route: formaquestionSettings.endpoint -->
 
 1. Select **⋮** in the Formaquestion title bar, then **Settings**.
 2. Select the **Endpoint** tab.
-3. In the editor, select **Add New Preset**.
+3. In the editor, select **Add New Preset**. The new preset is a copy of the one under the heading, and **Answer Endpoint** moves to it.
 4. Enter the endpoint, token and model of the other AI.
-5. Set **Answer Endpoint** to the new preset.
 
-Your game keeps its own AI. To send the **AI Picks** request to a small, fast model, set **Pick Endpoint** the same way. See [Endpoint](#endpoint).
+Your game keeps its own AI. The editor always edits the preset that **Answer Endpoint** uses. To edit another preset, set **Answer Endpoint** to it first. To send the **AI Search** request to a small, fast model, set **Search Endpoint** to a preset. See [Endpoint](#endpoint).
+
+## How to Edit the Preset That Help Uses
+<!-- keywords: change the endpoint settings, edit the model, edit the url, change the token, which preset am I editing, endpoint editor heading, answer preset, copy a preset, tune a variant, delete a preset, follow active, editor has no list -->
+<!-- route: formaquestionSettings.endpoint -->
+
+1. Open the **Endpoint** tab in **Formaquestion Settings**.
+2. Read the heading above the editor. It says **Edit** and the name of the preset that **Answer Endpoint** uses.
+3. To edit another preset, set **Answer Endpoint** to it. The heading and the editor change with it.
+4. To try a variant, select **Add New Preset**. The copy opens in the editor, and **Answer Endpoint** moves to it. The first preset stays as it was.
+
+While **Answer Endpoint** is **Use Active Endpoint**, the heading names the active preset and says **Active Endpoint**. A delete of the preset in use moves **Answer Endpoint** back to **Use Active Endpoint**. A change to a preset applies to the game too. See [Endpoint](#endpoint).
 
 ## How to Turn On Reasoning for Help
 <!-- keywords: thinking, think harder, reasoning model, hard question, effort, reasoning level, show thinking, think before answering, better answers, deep answer, slow answers, thinking block -->
@@ -137,10 +216,21 @@ If the download fails, the checkbox clears and **Retry** shows. Until the model 
 1. Select **⋮** in the Formaquestion title bar, then **Settings**.
 2. Select the **Prompts** tab.
 3. Select **Duplicate & Edit**, or **Add New Preset…** in the preset list.
-4. Select **Answer**, **Picks** or **Lookup**, and edit the text. Keep the chips that the app reads back.
+4. Select **Answer**, **Search** or **Lookup**, and edit the text. Keep the chips that the app reads back.
 5. Close the dialog and ask a question. The next request uses your text.
 
-**Default** is read-only, so your copy is the one you edit. Select **Compare to Default** to see what a new release changed, or **Reset to Default** to start again. See [Prompts](#prompts).
+**Default** is read-only, so your copy is the one you edit. Select **Compare to Default** to see what a new release changed, or **Reset to Default** to start again. Select **Preview** above a prompt to read it as your AI gets it. See [Prompts](#prompts).
+
+## How to Change the Length of a Help Reply
+<!-- keywords: tokens, token limit, temperature, repetition penalty, shorter replies, longer answers, creative, sampler, search options, lookup options, custom checkbox, reply length, cut off answer -->
+<!-- route: formaquestionSettings.prompts -->
+
+1. Open the **Prompts** tab in **Formaquestion Settings**.
+2. Select a custom preset. **Default** shows its options read-only.
+3. Select **Options** under **Answer**, **Search** or **Lookup**.
+4. Check **Max Output**, **Custom Temperature** or **Custom Repetition Penalty**, then set a value.
+
+Each prompt has its own options for its own request. Clear a box to return that field to the value of **Default**. The preset file carries the options. See [Prompts](#prompts).
 
 ## How to Add a Tool to Formaquestion
 <!-- keywords: custom tool, own tool, new function, chat assistant, world lookup, create a tool, tool for help, function call, my tools, script tool, give the ai a function, extend the assistant -->
@@ -162,7 +252,7 @@ Your AI calls the Tool when the question needs what it returns. The endpoint mus
 
 1. On the first device, open the **Prompts** tab.
 2. Select your custom preset.
-3. Select **Export**. Formamorph saves a `.help-preset.json` file.
+3. Select **Export**. On a narrow screen, open the **Preset Actions** menu first. Formamorph saves a `.help-preset.json` file.
 4. Copy the file to the other device.
 5. On the other device, open the **Prompts** tab.
 6. Select **Import** and choose the file.
@@ -184,7 +274,7 @@ The dialog shows one question per page, the newest first, with its request cards
 
 1. Select **⋮** in the Formaquestion title bar, then **Settings**. The **General** tab opens first.
 2. Clear **Keyword Search**.
-3. Clear **AI Picks**.
+3. Clear **AI Search**.
 4. Clear **Semantic Search**.
 5. Clear **Use the Open Screen**.
 6. Select the **Tools** tab and check that **read_guide** is off.
@@ -196,6 +286,7 @@ The request now holds your question alone. The answer has no note that it is not
 
 ## The Window
 <!-- keywords: f1 key behavior, stays on top, remembers position, off screen, focus cursor, narrow or wide, disappeared, always visible, chat style, minimal, full, framed window, bare column -->
+<!-- route: formaquestion -->
 
 Formaquestion is one window for the whole app. It shows above every dialog, and it keeps its conversation, its search text and its open section while the app is open.
 
@@ -223,17 +314,19 @@ F1 does one of three things:
 
 ## Ask
 <!-- keywords: privacy, what is sent, reads my saves, hallucinate, inaccurate, general knowledge note, history lost, send disabled, which model answers, reload -->
+<!-- route: formaquestion.ask -->
 
 The **Ask** tab sends your question to your AI, together with the guide sections that match it. The answer shows as the AI writes it.
 
-Until the answer starts, a line under your question says what it waits on: **Checking your AI…** for a connection check, **Picking sections…** for the **AI Picks** request, **Searching the guide…** for **Semantic Search**, **Waiting for your AI…** for the answer request, and **Looking up…** while the AI reads more of the guide. While the model reasons, the **Thinking** header shows the wait instead.
+Until the answer starts, a line under your question says what it waits on: **Checking your AI…** for a connection check, **Searching with your AI…** for the **AI Search** request, **Searching the guide…** for **Semantic Search**, **Waiting for your AI…** for the answer request, and **Looking up…** while the AI reads more of the guide. While the model reasons, the **Thinking** header shows the wait instead.
 
 - **Sources**, under an answer, lists the guide sections that the AI got. Select one to read it.
+- **Take Me There**, next to **Sources**, opens the screen that the top source describes. See [How to Go to the Screen an Answer Describes](#how-to-go-to-the-screen-an-answer-describes).
 - **Thinking**, above an answer, shows how the AI reasoned, when your model reasons. It starts closed. Open or close one, and later answers start the same way.
 - When the guide does not cover your question, the AI answers from general knowledge. A note above the answer says that it is not from the guide and can be wrong about Formamorph. **Nearest Sections** then takes the place of **Sources** and lists the guide sections closest to your question.
 - The request holds your question and those guide sections. It holds nothing from your worlds or your saves.
 - The request also holds your last four questions and the AI's answers to them, as text. It does not hold their guide sections again. **History Length** sets how many.
-- Before the answer, the app sends one more short request, while **AI Picks** is on. In it, your AI gets the list of every guide heading and picks the sections that answer your question. The answer then uses those picks together with the sections that the search finds. When that request fails or picks no section, the answer uses the search alone.
+- Before the answer, the app sends one more short request, while **AI Search** is on. In it, your AI gets the list of every guide heading and chooses the sections that answer your question. The answer then uses those sections together with the sections that the other searches find. When that request fails or chooses no section, the answer uses the other searches alone.
 - The search for a follow-up also uses your previous question, so a short question such as "and then?" finds the same topic.
 - With **Image Attachments** on, a question can carry up to 4 images, the same as an action. **Attach images** shows next to the field, and a paste or a drop on the field adds an image. The images go with that question only, and the app does not store them.
 - **Clear Conversation**, in the **⋮** menu, removes every question and answer, and ends an answer that is coming in.
@@ -241,6 +334,7 @@ Until the answer starts, a line under your question says what it waits on: **Che
 - The answer is in your **AI Language**. Control names stay as the guide writes them. See [Settings](Settings).
 - Enter sends the question. Shift+Enter starts a new line.
 - **Stop** ends an answer and keeps its text.
+- **Scroll to End**, the round arrow above the question field, shows while the end of the conversation is more than half a window height away. Select it to go to the end and keep following the answer. See [How to Return to the Newest Answer](#how-to-return-to-the-newest-answer).
 - With no AI connected, **Send** shows the guide sections that match your question. The Demo AI always counts as connected.
 - When the AI does not answer, an error message shows, and the guide sections that match your question show in place of the answer. Text that came before the failure stays.
 - The conversation stays while the app is open, also when you close the window or go to a different screen. The app does not store it, so a reload or a restart empties it.
@@ -250,6 +344,7 @@ An answer can be wrong. Use **Sources** to check it against the guide.
 
 ## Search
 <!-- keywords: ranking, results order, plural, nothing found, release notes, minimum letters, latest changes, scoring -->
+<!-- route: formaquestion.search -->
 
 The **Search** tab finds sections by the words you type. It needs no network and no AI.
 
@@ -267,6 +362,7 @@ In the wide layout, the results replace the contents on the left while the searc
 
 ## Guide
 <!-- keywords: chapter list, part numbers, on this page, internal links, external website, expand page, collapse -->
+<!-- route: formaquestion.guide -->
 
 The **Guide** tab lists each page of this guide. Select a page to show or hide its sections.
 
@@ -278,6 +374,7 @@ The **Guide** tab lists each page of this guide. Select a page to show or hide i
 
 ## Formaquestion Settings
 <!-- keywords: gear, options, configure help, help settings, turn off search, plain chat -->
+<!-- route: formaquestionSettings -->
 
 **Formaquestion Settings** opens from **Settings** in the **⋮** menu of the Formaquestion title bar. The window closes while the settings are open and opens again when you close them. It has five tabs: **General**, **Endpoint**, **Prompts**, **Tools** and **Mascot**.
 
@@ -285,64 +382,69 @@ The **Guide** tab lists each page of this guide. Select a page to show or hide i
 - This device keeps each setting. The settings are not in a backup or an export.
 
 ### General
-<!-- keywords: chat style, window style, reasoning, thinking, effort, reasoning budget, answer reveal, answer animation, fade in, keyword search, ai picks, open screen, history length, extra request, earlier questions, no guide -->
+<!-- keywords: chat style, window style, reasoning, thinking, effort, reasoning budget, answer reveal, answer animation, fade in, keyword search, ai search, open screen, history length, extra request, earlier questions, no guide -->
+<!-- route: formaquestionSettings.general -->
 
-The **General** tab sets how the window looks, how your AI answers, how a question finds its guide sections, and what the request holds. Its rows are in four groups: **Window**, **Answer**, **Search** and **Request**.
+The **General** tab sets how the window looks, how your AI answers, how a question finds its guide sections, and what the request holds. Its rows are in four groups: **Window**, **Answer**, **Search** and **Request**. **Chat Style** and **Backdrop** are in **Window**.
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Chat Style** | Auto | Sets how the window looks: **Auto**, **Minimal** or **Full**. **Auto** is **Minimal** with the **Mascot** on. The **⋮** menu has the same three choices. |
-| **Reasoning** | Off | Lets your AI reason before it answers, so answers take longer. The levels and the budget come from the **Answer Endpoint**. **Global** follows **Native Reasoning** under Settings → Output. The **AI Picks** request never reasons. For a model that cannot reason, a note shows in place of the control. |
+| **Backdrop** | 60% | Shades the screen behind the chat so the text stands out, from 0 to 100% in steps of 5. The backdrop shows with the **Minimal** style. Set 0 for none. |
+| **Reasoning** | Off | Lets your AI reason before it answers, so answers take longer. The levels and the budget come from the **Answer Endpoint**. **Global** follows **Native Reasoning** under Settings → Output. The **AI Search** request never reasons. For a model that cannot reason, a note shows in place of the control. |
 | **Answer Reveal** | Fade | Sets how each answer appears as it streams. **Choose reveal animation…** opens the same dialog as **Narration Reveal**, with its own values: a change to one never changes the other. With every effect off, answers show with no animation. |
 | **Keyword Search** | On | Finds the guide sections that have the words of your question |
-| **AI Picks** | On | Sends one more request for each question, in which your AI picks guide sections from the list of headings |
+| **AI Search** | On | Sends one more request for each question, in which your AI chooses guide sections from the list of headings |
 | **Semantic Search** | Off | Finds guide sections by meaning, with a small model on your device. The first time you turn it on, the app downloads the model and shows the progress. If the download fails, the checkbox clears and **Retry** starts it again. Until the model is ready, questions use the other sources. |
 | **Use the Open Screen** | On | Sends the screen you have open and its guide section |
 | **History Length** | 4 | Sets how many earlier questions and answers each request holds, from 0 to 20. 0 sends each question alone. |
 
-With **Keyword Search**, **AI Picks** and **Use the Open Screen** all off, no guide section can reach your AI. The request then holds your question alone, and the answer has no note that it is not from the guide.
+With **Keyword Search**, **AI Search** and **Use the Open Screen** all off, no guide section can reach your AI. The request then holds your question alone, and the answer has no note that it is not from the guide.
 
 When a search runs and finds no section, the answer still gets that note.
 
 ### Endpoint
-<!-- keywords: different model, other endpoint, separate ai, small model for picks, help endpoint, answer endpoint, pick endpoint, follow active, same as answer -->
+<!-- keywords: different model, other endpoint, separate ai, small model for search, help endpoint, answer endpoint, search endpoint, follow active, same as answer -->
+<!-- route: formaquestionSettings.endpoint -->
 
 The **Endpoint** tab sets where help questions go. Help can use a different AI than your game.
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Answer Endpoint** | **Use Active Endpoint** | Sends your questions to this endpoint for answers |
-| **Pick Endpoint** | **Same as Answer** | Sends the **AI Picks** request to this endpoint. A small, fast model works well here. |
+| **Search Endpoint** | **Same as Answer** | Sends the **AI Search** request to this endpoint. A small, fast model works well here. |
 
 - **Use Active Endpoint** follows the endpoint you pick in **Settings** → **AI Endpoints**.
 - A preset you choose shows whether it answers. Select **Recheck** to check again.
 - If you delete a preset that a setting names, that setting goes back to its default.
 - The **Ask** tab says when your AI is not connected. It checks the **Answer Endpoint**.
 
-Under the two settings is the same preset editor as **Settings** → **AI Endpoints**, on the same presets.
+The two settings share one row. Under them is the same preset editor as **Settings** → **AI Endpoints**, on the same presets.
 
-- Its preset list chooses the preset to edit. It does not change where the game or help sends requests.
-- **Add New Preset** adds a copy of the preset you are editing, and opens it in the editor.
+- The editor has no preset list. It always edits the preset that **Answer Endpoint** uses. Its heading, **Edit** and the preset's name, changes when you change **Answer Endpoint**. While **Answer Endpoint** follows the active endpoint, the heading names that preset and says **Active Endpoint**.
+- **Add New Preset** adds a copy of the preset you are editing, moves **Answer Endpoint** to the copy, and opens the copy in the editor.
+- Delete the preset that **Answer Endpoint** uses, and **Answer Endpoint** goes back to **Use Active Endpoint**.
 - A change to a preset applies everywhere that preset is used, the game included.
 
 ### Prompts
-<!-- keywords: help prompt, compare to default, edit prompt, custom prompt, prompt preset, duplicate preset, rename preset, delete preset, reset prompt, chips, answer prompt, pick prompt, lookup prompt, read-only, export preset, import preset, preset file, move preset, another device -->
+<!-- keywords: help prompt, compare to default, edit prompt, custom prompt, prompt preset, duplicate preset, rename preset, delete preset, reset prompt, chips, answer prompt, search prompt, lookup prompt, read-only, export preset, import preset, preset file, move preset, another device -->
+<!-- route: formaquestionSettings.prompts -->
 
 The **Prompts** tab holds the help prompts: the text that tells your AI how to answer. The prompts are in a preset, apart from the prompt presets of your game. A change to the game's preset never changes help.
 
 | Prompt | What it does |
 |---|---|
 | **Answer** | Tells your AI how to answer from the guide sections in the request |
-| **Picks** | Tells your AI how to pick guide sections from the list of headings, for the **AI Picks** request |
+| **Search** | Tells your AI how to choose guide sections from the list of headings, for the **AI Search** request |
 | **Lookup** | Tells your AI how to answer when it can read more sections through the lookup function |
 
 - **Default** is read-only. Its text comes from the app, so each release updates it.
 - **Duplicate & Edit** in the notice above a Default prompt makes a copy of the preset and opens it for edits. The **Duplicate** button beside the preset list does the same. **Add New Preset…** in the list asks for a name first.
-- A custom preset has **Rename** and **Delete** beside the list. When you delete the preset in use, help goes back to **Default**.
+- A custom preset has **Rename**, **Reset** and **Delete** beside the list. On a narrow screen, they are in the **Preset Actions** menu. **Reset** returns all three prompts and their options to the text of this release, after it asks. When you delete the preset in use, help goes back to **Default**.
 - **Reset to Default** above a custom prompt returns that one prompt to the text of this release. A custom preset does not get the updates of a release on its own.
 - **Compare to Default** above a custom prompt opens a diff of your text against the text of this release. Text you added is tinted. Text you removed is struck through. **Raw** shows your text as it is. The button is off for a prompt that equals the default.
 - This device keeps the presets, with the other Formaquestion settings.
-- A custom preset has **Export** beside the list. It saves the preset to a file, with your **My Tools** and the switches of the **Tools** tab. **Default** has no export.
+- **Export** beside the list saves the preset to a file, with your **My Tools** and the switches of the **Tools** tab. **Default** exports too, and importing that file adds a custom preset.
 - **Import** beside the list adds the preset from a file and makes it the one in use.
 
 Each prompt editor is a chip editor, as in **Settings** → **Prompts**. The chips are the parts the app reads back or names elsewhere:
@@ -351,19 +453,19 @@ Each prompt editor is a chip editor, as in **Settings** → **Prompts**. The chi
 |---|---|---|
 | **Not in Guide Marker** | Answer, Lookup | The line your AI writes first when the guide does not cover the question. The app reads that line and shows the notice above the answer. |
 | **Lookup Function** | Lookup | The name of the function your AI calls to read more guide sections |
-| **Pick Limit** | Picks | The most sections one pick reply names. The app reads that many picks at most, whatever the prompt says. |
-| **Reply Format** | Picks | The rule for how the pick reply is written, so the app can read the picks |
+| **Search Limit** | Search | The most sections one search reply names. The app reads that many sections at most, whatever the prompt says. |
+| **Reply Format** | Search | The rule for how the search reply is written, so the app can read it |
 | **Mascot Voice** | Answer, Lookup | Your mascot's Voice, with a line that keeps the guide's steps and control names as the guide writes them. With the mascot off, or an empty Voice, it sends nothing. |
 
 A chip sends its text, and no chip sends nothing. Remove the **Not in Guide Marker** chip from a custom Answer prompt, and your AI is not told to mark an answer that is not from the guide. The guide sections and your question are not in a prompt: the app builds that part of the request.
 
 Each prompt editor has an **Edit** tab and a **Preview** tab. **Preview** shows the prompt as your AI gets it, with each chip replaced by its text. **Mascot Voice** shows your mascot's Voice while the mascot is on.
 
-Each prompt has an **Options** row under it in the list of prompts. The options apply to that prompt's request: **Answer** to the answer request, **Picks** to the **AI Picks** request, and **Lookup** to the answer request when your AI can call **read_guide**.
+Each prompt has an **Options** row under it in the list of prompts. The options apply to that prompt's request: **Answer** to the answer request, **Search** to the **AI Search** request, and **Lookup** to the answer request when your AI can call **read_guide**.
 
 | Option | Default | What it does |
 |---|---|---|
-| **Max Output** | 800 tokens for **Answer** and **Lookup**, 150 for **Picks** | Sets how long the reply can run |
+| **Max Output** | 800 tokens for **Answer** and **Lookup**, 150 for **Search** | Sets how long the reply can run |
 | **Custom Temperature** | 0.2 | Sets how freely the reply is worded |
 | **Custom Repetition Penalty** | 1 | Sets how hard the reply avoids repeated words |
 
@@ -381,13 +483,14 @@ See [How to Move a Custom Preset to Another Device](#how-to-move-a-custom-preset
 
 ### Tools
 <!-- keywords: functions, function calls, guide lookup, lookup mode, read_guide, read more sections, local model, max calls, tool calls, not supported, my tools, own tools, custom tools, chat assistant, new tool, import tools, export tools, tool pack, world text, dice, roll, random number -->
+<!-- route: formaquestionSettings.tools -->
 
 
 The **Tools** tab lists the functions your AI can call while it answers. It uses the layout of **Settings** → **Tools**: the list on the left, and the selected function on the right. **Built-In** holds the functions that ship with the app. **My Tools** holds the Tools you make for help questions.
 
 | Function | Default | What it does |
 |---|---|---|
-| **read_guide** | Off | The guide lookup. Your AI reads more guide sections when the sections in the request don't answer the question. It can search the guide by words or read sections by id. |
+| **read_guide** | Off | The guide lookup. It starts off, and it runs only while the **Answer Endpoint** takes function calls. Your AI reads more guide sections when the sections in the request don't answer the question. It can search the guide by words or read sections by id. It roughly quadruples the input tokens of a question. |
 | **roll** | Off | A dice roll. Ask your AI to roll, such as "roll two six-sided dice", and it rolls and gives you the total. |
 
 - **Enabled** turns a function on or off. This device keeps the switches, for every help preset.
@@ -400,11 +503,12 @@ A function goes out only when the **Answer Endpoint** takes function calls. If i
 
 #### How to Let Your AI Read More of the Guide
 <!-- keywords: lookup mode, read more sections, local model, function calls, read_guide, deeper answers, search the guide itself, tool calls, bigger context -->
-<!-- route: formaquestionSettings -->
 
 1. Set **Answer Endpoint** to a model that takes function calls, such as a local model.
-2. Open the **Tools** tab, select **read_guide**, and turn on **Enabled**.
+2. Open the **Tools** tab, select **read_guide**, and turn on **Enabled**. It starts off.
 3. Ask a question. Your AI reads more sections when it needs them, and the answer lists them under **Sources**.
+
+Turn **Enabled** off to skip the extra input tokens. Each question then goes out as one request with the matching sections in it.
 
 **My Tools.** Make your own Tools for help questions, and Formaquestion can work as a chat assistant for the world you have open. They are a list of their own: a Tool you make here never goes to a game prompt, and a Tool from **Settings** → **Tools** does not show here.
 
@@ -418,26 +522,29 @@ A Tool that's on reads the world you have open, so text from that world can go t
 
 #### How to Share Tools With the Game's List
 <!-- keywords: tool pack, tools.json, import tools, export tools, move a tool, gameplay tool, copy a tool, share a tool, pack file -->
-<!-- route: formaquestionSettings.tools -->
 
 1. Next to **My Tools**, select **Export Tools** to save `tools.json`, or **Import Tools** to add Tools from a file.
 2. The file is the same Tool pack as **Settings** → **Tools**, so a pack from one list opens in the other. An import skips a Tool you already have, and names it. A file with a Script Tool shows a warning, because a script runs code when the AI calls it.
 
 ### Mascot
 <!-- keywords: character, mascot, rig, layers, overlays, base image, expression, state, reset mascot, my own character, face, wave, thinking face, initial look, idle look, thinking look, voice, mask, head view, transition, jelly, dissolve, bounce, mascot card, export mascot, import mascot, share my mascot, turn off the mascot, minimal window -->
+<!-- route: formaquestionSettings.mascot -->
 
 The **Mascot** tab turns the mascot on or off and edits its rig: a base image with layers drawn on top. The mascot stands beside the chat and reacts to your questions.
 
-With the mascot on and the **Chat Style** at **Auto**, Formaquestion has no frame, no title bar and no tabs. It is a bare chat column with the mascot on its left. Select a source name under an answer to open the guide section in a reader on the right. Close the reader with **Close Reader**. The column and the mascot stay. The pill above the column holds the grip, the **⋮** menu and **Close**, and the grip moves all three pieces. Drag the corner under the ask field to change the column's size.
+With the mascot on and the **Chat Style** at **Auto**, Formaquestion has no frame, no title bar and no tabs. It is a bare chat column with the mascot beside it. The mascot stands on the side of the column that has more room on the screen. It moves to the other side when you drag the column past the middle of the screen, and the head on the pill moves to the same end. Select a source name under an answer to open the guide section in a reader on the other side of the column. Close the reader with **Close Reader**. The column and the mascot stay. The pill above the column holds the grip, the **⋮** menu and **Close**, and the grip moves all three pieces. Drag the corner under the ask field to change the column's size.
 
-With the **Chat Style** at **Full**, the whole mascot stands left of the framed window, at its height. A mobile-size screen shows no mascot with the framed sheet.
+With the **Chat Style** at **Full**, the whole mascot stands beside the framed window, on the same side rule. Its height follows the frame while **Scale** is **Auto**. A mobile-size screen shows no mascot with the framed sheet.
+
+The tab has two columns on a wide dialog. The preview stays in view on the left, and the other rows scroll on the right. On a narrower dialog, the preview comes first and the whole tab scrolls.
 
 | Row | What it does |
 |---|---|
 | **Mascot** | Shows a character beside a bare chat column. On by default. |
 | **Voice** | Tells your AI how help answers sound while the mascot is on. The **Mascot Voice** chip sends this text. |
-| **Preview** | Shows the Idle look. Expand a layer to see the base with that layer alone. Drag a box on it to set the head view. |
-| **Head View** | Shows the part of the mascot inside the box. A mobile-size screen shows only the head, at the left of the pill. On a desktop, **Show Head Only** in the pill shows the head in place of the whole mascot. **Show Full Mascot** goes back. |
+| **Preview** | Shows the Idle look, or what you select. Select a layer to see the base with all of that layer's overlays. Select one overlay to see the base with that overlay alone. Drag the Mask on it to set the head view. The **Scale** slider, the **Transition** rows and **Play** are in the same box. |
+| **Scale** | Sizes the mascot beside the chat. **Auto** fits the height of the chat. A percent, from 25% to 150%, is a share of the base image's size in pixels. This device keeps it, outside your mascot card. |
+| **Head View** | Shows the part of the mascot inside the box. A mobile-size screen shows only the head, at the pill. On a desktop, **Show Head Only** in the pill shows the head in place of the whole mascot. **Show Full Mascot** goes back. With a percent **Scale**, the head draws at that share of its size, and never taller than the chat. |
 | **Base Image** | Draws under every layer. Upload your own image, or remove yours to go back to the default. |
 | **Layers** | Lists every layer in draw order, with its name, its kind and its **Enabled** checkbox |
 | **Initial Look**, **Idle Look**, **Thinking Look** | Set the face and the state that the mascot shows at each moment. See [The Looks](#the-looks). |
@@ -445,6 +552,7 @@ With the **Chat Style** at **Full**, the whole mascot stands left of the framed 
 | **Reset Mascot**, **Import**, **Export** | **Reset Mascot** restores the default mascot and deletes every image you added. **Import** replaces your mascot with a card from a file. **Export** saves your mascot as a card. Reset and Import ask first. See [The Mascot Card](#the-mascot-card). |
 
 - Drag a layer by its grip to change the draw order. A layer lower in the list draws on top.
+- Select a layer to expand it and show it on the preview. Collapse it, and the preview goes back to the Idle look.
 - Expand a layer to change its name and its kind. An **Expression** is a face your AI can pick. A **State** stacks with the face, such as the arms.
 - Each layer holds overlay images, drawn in order and stretched to the base size. Drag an overlay to move it, or upload more.
 - The slots take image files only, not links. This device keeps your images, outside the settings.
@@ -467,7 +575,16 @@ A look is one expression and one state. Each look row has two lists, one for the
 
 #### The Mask
 
-The Mask is the box that sets the head view. Drag a box on **Preview** to set it. **Head View** shows the result while you drag. A drag under 16 pixels of the base image counts as a press and keeps the Mask. **Reset Mascot** restores the default Mask. This device keeps your choice between **Show Head Only** and **Show Full Mascot**.
+The Mask is the box that sets the head view. It has eight handles, one on each corner and one on each edge, and a grip in the center. **Head View** shows the result while you drag.
+
+- Drag an edge handle to move that edge. Drag a corner handle to move two edges. Drag inside the box to move all of it.
+- The box stays inside the base image and above a small minimum size.
+- Drag outside the box to draw a new one. A drag under 16 pixels of the base image counts as a press and keeps the Mask.
+- Press Tab to a handle, then an arrow key. A side handle moves along its own axis, and a corner or the center grip moves both ways. One press moves one pixel of the base image, and Shift moves ten. Each key press saves at once.
+- The handles fade while your pointer is away from the box. On a touch screen they stay drawn. With reduced motion, they show and hide with no fade.
+- **Head View** sits in a fixed slot. A wide Mask shows a shorter head, so the slot does not move while you drag.
+
+**Reset Mascot** restores the default Mask. This device keeps your choice between **Show Head Only** and **Show Full Mascot**.
 
 #### The Transition
 
@@ -481,7 +598,7 @@ The mascot plays its transition each time its look changes: from the Initial Loo
 
 - **Jelly** is the default. **Reset Mascot** returns the transition to its defaults.
 - Your system's reduced-motion setting turns the transition off. The tab says so while it applies.
-- **Play** runs the change from the Thinking Look to the look on the preview.
+- **Play** changes the preview between the look it shows and the Thinking Look. Each press plays the transition one way, and the next press plays it back.
 
 #### The Mascot Card
 
@@ -492,6 +609,7 @@ The mascot plays its transition each time its look changes: from the Initial Loo
 
 ## AI Context
 <!-- keywords: debug a question, see the request, inspect help, wrong section, trace, export json, bug report, search block, samplers, request card -->
+<!-- route: formaquestionAiContext -->
 
 **AI Context** shows what each question of the conversation sent to your AI, and what came back. Use it to find why an answer went wrong: a section the search missed, or a prompt you changed.
 
@@ -502,7 +620,7 @@ The dialog has the layout of the game's [AI Context Inspector](How-to-Play#the-a
 | Block | What it shows |
 |---|---|
 | **Search** | The screen you had open and whether **Use the Open Screen** was on, the help preset, and each search the question ran. For each search: the sections each source ranked, then the merged order. A section marked **sent** reached your AI. **Sent** lists those sections in the order of the request. |
-| **Request N: AI Picks** | The **AI Picks** request, and the lines your AI picked |
+| **Request N: AI Search** | The **AI Search** request, and the lines your AI chose |
 | **Request N: Answer** | The answer request, its **Tool Rounds** when the lookup ran, its reasoning, and the answer as your AI wrote it |
 
 - A request card has the same blocks as a request in the game's inspector. Its header names the endpoint that served it, its reasoning fields, its **Max Tokens**, and its sampler values. A **Custom Prompt** mark shows when the prompt of that request differs from the default text.
