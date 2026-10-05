@@ -43,7 +43,7 @@ The AI gets your earlier questions and its answers, so you do not have to say th
 1. Ask a question.
 2. Under the answer, select **Take Me There**.
 
-The button opens the screen, dialog or tab that the top source under **Sources** describes. The top source is the first one that is not the guide section of the screen you have open. The button sits next to **Sources**. On a desktop screen, the window stays open, so you can read the steps while you work. On a mobile-size screen, the sheet closes.
+The button opens the screen, dialog or tab that the top source under **Sources** describes. The top source is the one whose steps the answer copies. When the answer copies none, it's the first one that is not the guide section of the screen you have open. The button sits next to **Sources**. On a desktop screen, the window stays open, so you can read the steps while you work. On a mobile-size screen, the sheet closes.
 
 - When the button needs you to leave a game in progress, the app asks first. Select **Cancel** to stay. The game does not change.
 - When the button needs you to close a World Editor that has unsaved changes, the editor asks first, as it does when you close it. A jump to **Settings** opens over the editor and does not ask.
@@ -98,7 +98,7 @@ The row is the first item on the **Search** tab and on the **Guide** tab. It nam
 <!-- route: formaquestion -->
 
 1. Drag the title bar to move the window. In the minimal chat, drag the grip on the pill.
-2. Drag the bottom right corner to change its size. Each chat style keeps its own size.
+2. Move your pointer near any side or corner of the window and drag the handle that shows there. A side changes one dimension, a corner changes both. Each chat style keeps its own size.
 
 To see the contents and a section side by side, select **Wide View** in the title bar. Select it again to go back.
 
@@ -115,13 +115,13 @@ With the keyboard, press Tab until the **Help** tab has focus. Then press the ar
 <!-- route: formaquestionSettings.general#chat-style -->
 
 1. Select **⋮** in the Formaquestion title bar, or in the pill above a bare column or over the mascot.
-2. Under **Chat Style**, select **Auto**, **Bubble**, **Minimal** or **Full**.
+2. Under **Chat Style**, select **Auto**, **Minimal** or **Full**.
 
 You can also set it in the **Window** group of the **General** tab. Both places change the same setting.
 
 - **Auto** is **Bubble** while the mascot is on, and **Full** while it's off.
-- **Bubble** shows the mascot speaking the newest answer from a speech bubble. With the mascot off, **Bubble** shows **Minimal**.
-- In **Bubble**, the pill and the mascot's grip show when the window opens and hide after one second, and the speech bubble's box fades with them. The chat's corner grip stays in view. They come back when your pointer is over the mascot or a piece, when keyboard focus is on a piece, and while the **⋮** menu is open. On a touch screen they stay up. With reduced motion, they show and hide with no fade.
+- **Bubble** shows the mascot speaking the newest answer from a speech bubble. It needs the mascot, so **Auto** is the only way to it.
+- In **Bubble**, drag the mascot to move the window. The pill and the mascot's grip show when the window opens and hide after one second, and the speech bubble's box fades with them. The chat's grip stays in view, on the chat corner with the most free screen beyond the window. They come back when your pointer is over the mascot or a piece, when keyboard focus is on a piece, and while the **⋮** menu is open. On a touch screen they stay up. With reduced motion, they show and hide with no fade.
 - **Minimal** is a bare chat column. **Full** is the framed window.
 - **Full** with the mascot on keeps the mascot beside the frame.
 - The window stays where it was, and your conversation stays. Each style keeps its own size. See [The Window](#the-window).
@@ -149,28 +149,27 @@ The arrow shows when the end of the conversation is more than half a window heig
 <!-- route: formaquestionSettings.general#mascot-position -->
 
 1. Select **⋮** in the Formaquestion title bar, or in the pill above a bare column.
-2. Under **Mascot Position**, select **Beside**, **Below** or **Auto**.
+2. Under **Mascot Position**, select **Above**, **Below**, **Inside** or **Outside**.
 
-You can also set it in the **Window** group of the **General** tab. Both places change the same setting, and this device keeps it.
+You can also set it in the **Mascot Position** dropdown in the **Window** group of the **General** tab. Both places change the same setting, and this device keeps it.
 
-- **Beside** stands the mascot next to the chat, on the side with more room.
-- **Below** stands the mascot under the chat. The chat stops growing at a set share of the screen height, so the mascot always has room. If the chat is taller when you select **Below**, it shrinks to that height.
-- **Auto** stands the mascot under the chat while the chat is at most that tall, and beside it when the chat grows taller. The mascot moves the moment the chat crosses the line.
+- **Above** stands the mascot over the chat, and **Below** under it. The chat stops growing at a set share of the screen height, so the mascot always has room. If the chat is taller when you select one of them, it shrinks to that height.
+- **Inside** stands the mascot beside the chat, toward the middle of the screen. **Outside** stands it beside the chat, toward the nearer edge of the screen.
+- The side flips only when the piece you drag crosses the middle of the screen. Drag the pill and the chat crosses to the mascot's other side; drag the mascot and the chat crosses to hers.
 - The reader stays beside the chat.
-- **Mascot Position** applies to the **Minimal** and **Full** styles. Under **Bubble**, the row and the **⋮** menu choices are hidden.
+- Under **Bubble**, only **Inside** and **Outside** apply, so the dropdown and the **⋮** menu offer those two. Without the mascot, there is nothing to place, so they are hidden.
 - The **⋮** menu of the mobile-size sheet has no **Mascot Position** choices, since the sheet shows no mascot.
 
 ## How to Change the Size of the Mascot
 <!-- keywords: bigger mascot, smaller mascot, scale, resize mascot, mascot too big, mascot too small, size slider, auto size, fit the chat, percent -->
-<!-- route: formaquestionSettings.mascot#scale -->
+<!-- route: formaquestionSettings.general#mascot-scale -->
 
 1. Select **⋮** in the Formaquestion title bar, then **Settings**.
-2. Select the **Mascot** tab.
-3. Move **Scale** in the preview.
+2. On the **General** tab, move **Mascot Scale** in the **Window** group.
 
 The first stop is **Auto**. **Auto** fits the mascot to the height of the chat, and follows the chat when you resize it. Any other stop is a percent of the base image's size in pixels, from 25% to 150%. A percent mascot stays level with the bottom of the chat column and rises above it. It never grows past the room on the screen.
 
-The preview does not change with **Scale**. The window does. This device keeps the setting, outside your mascot card. See [Mascot](#mascot).
+The **Mascot** tab's preview does not change with **Mascot Scale**. The window does. This device keeps the setting, outside your mascot card. It is hidden while the mascot is off. See [Mascot](#mascot).
 
 ## How to Set the Head View With the Mask
 <!-- keywords: crop, mask handles, head only, face crop, resize the box, move the box, trim, drag the edges, corners, arrow keys, head view box, face box, keyboard -->
@@ -336,13 +335,13 @@ F1 does one of three things:
 
 The **Ask** tab sends your question to your AI, together with the guide sections that match it. The answer shows as the AI writes it.
 
-Until the answer starts, a line under your question says what it waits on: **Checking your AI…** for a connection check, **Searching with your AI…** for the **AI Search** request, **Searching the guide…** for **Semantic Search**, **Waiting for your AI…** for the answer request, and **Looking up…** while the AI reads more of the guide. While the model reasons, the **Thinking** header shows the wait instead.
+Until the answer starts, a line under your question says what it waits on: **Checking your AI…** for a connection check, **Searching with your AI…** for the **AI Search** request, **Searching the guide…** for **Semantic Search**, **Waiting for your AI…** for the answer request, and **Looking up…** while the AI reads more of the guide. While the model reasons, the **Thinking** header shows the wait instead. With the mascot on, these lines say its name: **Morphie is getting ready…**, **Morphie is choosing guide sections…**, **Morphie is thinking…**, **Morphie is reading the guide…**, **Morphie did not answer**, and the empty conversation asks you to **Ask Morphie how to do something in Formamorph**. A custom mascot's lines use its own name.
 
 - **Sources**, under an answer, lists the guide sections that the AI got. Select one to read it.
 - **Take Me There**, next to **Sources**, opens the screen that the top source describes. See [How to Go to the Screen an Answer Describes](#how-to-go-to-the-screen-an-answer-describes).
 - **Thinking**, above an answer, shows how the AI reasoned, when your model reasons. It starts closed. Open or close one, and later answers start the same way.
 - When the guide does not cover your question, the AI answers from general knowledge. A note above the answer says that it is not from the guide and can be wrong about Formamorph. **Nearest Sections** then takes the place of **Sources** and lists the guide sections closest to your question.
-- The request holds your question and those guide sections. It holds nothing from your worlds or your saves.
+- The request holds your question and those guide sections. It holds nothing from your saves. It holds nothing from your worlds either, unless **test_stat_code** or one of your **My Tools** reads the world you have open. See [Tools](#tools).
 - The request also holds your last four questions and the AI's answers to them, as text. It does not hold their guide sections again. **History Length** sets how many.
 - Before the answer, the app sends one more short request, while **AI Search** is on. In it, your AI gets the list of every guide heading and chooses the sections that answer your question. The answer then uses those sections together with the sections that the other searches find. When that request fails or chooses no section, the answer uses the other searches alone.
 - The search for a follow-up also uses your previous question, so a short question such as "and then?" finds the same topic.
@@ -403,13 +402,14 @@ The **Guide** tab lists each page of this guide. Select a page to show or hide i
 <!-- keywords: mascot switch, turn off the mascot, turn on the mascot, chat style, window style, reasoning, thinking, effort, reasoning budget, answer reveal, answer animation, fade in, keyword search, ai search, open screen, history length, extra request, earlier questions, no guide -->
 <!-- route: formaquestionSettings.general -->
 
-The **General** tab sets how the window looks, how your AI answers, how a question finds its guide sections, and what the request holds. Its rows are in four groups: **Window**, **Answer**, **Search** and **Request**. **Mascot**, **Chat Style**, **Mascot Position** and **Backdrop** are in **Window**.
+The **General** tab sets how the window looks, how your AI answers, how a question finds its guide sections, and what the request holds. Its rows are in four groups: **Window**, **Answer**, **Search** and **Request**. **Mascot**, **Chat Style**, **Mascot Position**, **Mascot Scale** and **Backdrop** are in **Window**.
 
 | Setting | Default | What it does |
 |---|---|---|
 | **Mascot** | On | Shows the mascot with a bare chat column. It takes effect at once, with no **Save**. With it off, the **Mascot** tab disables every control and shows a link back to this row. |
-| **Chat Style** | Auto | Sets how the window looks: **Auto**, **Bubble**, **Minimal** or **Full**. **Auto** is **Bubble** with the **Mascot** on. The **⋮** menu has the same four choices. |
-| **Mascot Position** | Auto | Sets whether the mascot stands beside or under the chat: **Beside**, **Below** or **Auto**. **Auto** stands the mascot under a short chat and beside a tall one. The **⋮** menu has the same three choices. Hidden under **Bubble**. |
+| **Chat Style** | Auto | Sets how the window looks: **Auto**, **Minimal** or **Full**. **Auto** is **Bubble** with the **Mascot** on. The **⋮** menu has the same three choices. |
+| **Mascot Position** | Outside | Sets where the mascot stands around the chat: **Above**, **Below**, **Inside** or **Outside**. The **⋮** menu has the same choices. Under **Bubble**, only **Inside** and **Outside** show. Hidden while the mascot is off. |
+| **Mascot Scale** | 25% | Sizes the mascot beside the chat. **Auto** fits the height of the chat. A percent, from 25% to 150%, is a share of the base image's size in pixels. This device keeps it, outside your mascot card. Hidden while the mascot is off. |
 | **Backdrop** | 60% | Shades the screen behind the chat so the text stands out, from 0 to 100% in steps of 5. The backdrop shows with the **Bubble** and **Minimal** styles. Set 0 for none. |
 | **Reasoning** | Off | Lets your AI reason before it answers, so answers take longer. The levels and the budget come from the **Answer Endpoint**. **Global** follows **Native Reasoning** under Settings → Output. The **AI Search** request never reasons. For a model that cannot reason, a note shows in place of the control. |
 | **Answer Reveal** | Fade | Sets how each answer appears as it streams. **Choose reveal animation…** opens the same dialog as **Narration Reveal**, with its own values: a change to one never changes the other. With every effect off, answers show with no animation. |
@@ -419,7 +419,9 @@ The **General** tab sets how the window looks, how your AI answers, how a questi
 | **Use the Open Screen** | On | Sends the screen you have open and its guide section |
 | **History Length** | 4 | Sets how many earlier questions and answers each request holds, from 0 to 20. 0 sends each question alone. |
 
-With **Keyword Search**, **AI Search** and **Use the Open Screen** all off, no guide section can reach your AI. The request then holds your question alone, and the answer has no note that it is not from the guide.
+A question about code always sends the **Quick Reference** of the Stat Code Guide. On a stat's **Code** tab, it comes second, after the tab's own section. From any other screen, it comes first, and the answer request does not name the screen.
+
+With **Keyword Search**, **AI Search** and **Use the Open Screen** all off, no other guide section can reach your AI. A question that is not about code then goes alone, and the answer has no note that it is not from the guide.
 
 When a search runs and finds no section, the answer still gets that note.
 
@@ -476,7 +478,7 @@ Each prompt editor is a chip editor, as in **Settings** → **Prompts**. The chi
 | **Lookup Function** | Lookup | The name of the function your AI calls to read more guide sections |
 | **Search Limit** | Search | The most sections one search reply names. The app reads that many sections at most, whatever the prompt says. |
 | **Reply Format** | Search | The rule for how the search reply is written, so the app can read it |
-| **Mascot Voice** | Answer, Lookup | Your mascot's Voice, with a line that keeps the guide's steps and control names as the guide writes them. With the mascot off, or an empty Voice, it sends nothing. |
+| **Mascot Voice** | Answer, Lookup | Your mascot's name and Voice: "You are Morphie." for the mascot that comes with the app, then the Voice, with a line that keeps the guide's steps and control names as the guide writes them. With the mascot off, or an empty Voice, it sends nothing. |
 
 A chip sends its text, and no chip sends nothing. Remove the **Not in Guide Marker** chip from a custom Answer prompt, and your AI is not told to mark an answer that is not from the guide. The guide sections and your question are not in a prompt: the app builds that part of the request.
 
@@ -503,7 +505,7 @@ See [How to Move a Custom Preset to Another Device](#how-to-move-a-custom-preset
 - A file from a different version, or a file that is not complete, is refused. Nothing changes.
 
 ### Tools
-<!-- keywords: functions, function calls, guide lookup, lookup mode, read_guide, read more sections, local model, max calls, tool calls, not supported, my tools, own tools, custom tools, chat assistant, new tool, import tools, export tools, tool pack, world text, dice, roll, random number -->
+<!-- keywords: functions, function calls, guide lookup, lookup mode, read_guide, read more sections, local model, max calls, tool calls, not supported, my tools, own tools, custom tools, chat assistant, new tool, import tools, export tools, tool pack, world text, dice, roll, random number, test stat code, check code, test_stat_code, code test, broken code -->
 <!-- route: formaquestionSettings.tools -->
 
 
@@ -513,11 +515,12 @@ The **Tools** tab lists the functions your AI can call while it answers. It uses
 |---|---|---|
 | **read_guide** | Off | The guide lookup. It starts off, and it runs only while the **Answer Endpoint** takes function calls. Your AI reads more guide sections when the sections in the request don't answer the question. It can search the guide by words or read sections by id. It roughly quadruples the input tokens of a question. |
 | **roll** | Off | A dice roll. Ask your AI to roll, such as "roll two six-sided dice", and it rolls and gives you the total. |
+| **test_stat_code** | On | The code test. On a question about stat code, your AI checks its code and runs it once before it answers, as **Test Code** does. It reads the world you have open, so the names of its stats, traits, entities, placeholders and dictionaries can go to your **Answer Endpoint**. It never changes the world. With no world open, it checks the code without the names and does not run it. Your AI is told to fix what the test finds, and to give its best code and name the error that remains after its last call. |
 
 - **Enabled** turns a function on or off. This device keeps the switches, for every help preset.
-- **Max Calls per Request** sets how many times your AI can call the function for one question, from 1 to 20. Leave it blank for the default: 3 for **read_guide**, 4 for **roll**.
+- **Max Calls per Request** sets how many times your AI can call the function for one question, from 1 to 20. Leave it blank for the default: 3 for **read_guide**, 4 for **roll**, 3 for **test_stat_code**.
 - The panel also shows the text your AI reads about the function, and its parameters.
-- **read_guide** and **roll** are part of the app. You can't edit, copy or delete them.
+- **read_guide**, **roll** and **test_stat_code** are part of the app. You can't edit, copy or delete them.
 - The **Tools** switch under **Settings** → **Output** does not apply to Formaquestion.
 
 A function goes out only when the **Answer Endpoint** takes function calls. If it doesn't, or the app hasn't confirmed it yet, the tab shows a note, and each question goes out as one request with no function. The default cloud endpoint takes no function calls.
@@ -548,32 +551,32 @@ A Tool that's on reads the world you have open, so text from that world can go t
 2. The file is the same Tool pack as **Settings** → **Tools**, so a pack from one list opens in the other. An import skips a Tool you already have, and names it. A file with a Script Tool shows a warning, because a script runs code when the AI calls it.
 
 ### Mascot
-<!-- keywords: character, mascot, rig, layers, overlays, base image, expression, state, reset mascot, my own character, face, wave, thinking face, initial look, idle look, thinking look, voice, mask, head view, transition, jelly, dissolve, bounce, mascot card, export mascot, import mascot, share my mascot, turn off the mascot, minimal window, mascot preset, duplicate mascot, rename mascot, delete mascot, save mascot, unsaved changes, more than one mascot, mascot full screen -->
+<!-- keywords: morphie, mascot name, who is the mascot, character, mascot, rig, layers, overlays, base image, expression, state, reset mascot, my own character, face, wave, thinking face, initial look, idle look, thinking look, voice, mask, head view, transition, jelly, dissolve, bounce, mascot card, export mascot, import mascot, share my mascot, turn off the mascot, minimal window, mascot preset, duplicate mascot, rename mascot, delete mascot, save mascot, unsaved changes, more than one mascot, mascot full screen -->
 <!-- route: formaquestionSettings.mascot -->
 
-The **Mascot** tab edits the mascot's rig: a base image with layers drawn on top. The mascot stands beside the chat and reacts to your questions. The **Mascot** switch is in the **Window** group on the **General** tab. With the mascot off, this tab disables every control and shows "The Mascot is off. Select “General” to turn it on." Select **General** in that line to open the **General** tab.
+The **Mascot** tab edits the mascot's rig: a base image with layers drawn on top. The mascot stands beside the chat and reacts to your questions. The mascot's name is its preset's name. Your AI answers as that name, and a screen reader reads it on the mascot. The **Mascot** switch is in the **Window** group on the **General** tab. With the mascot off, this tab disables every control and shows "The Mascot is off. Select “General” to turn it on." Select **General** in that line to open the **General** tab.
 
-You can keep more than one mascot. The **Preset** list at the top of the tab picks the one Formaquestion shows. **Default** is the mascot that comes with the app. It is read-only, and it updates with each release. To change it, select **Duplicate** and edit the copy.
+You can keep more than one mascot. The **Preset** list at the top of the tab picks the one Formaquestion shows. **Morphie** is the mascot that comes with the app. She is read-only, and she updates with each release. To change her, select **Duplicate** and edit the copy.
 
 | Button | What it does |
 |---|---|
 | **Duplicate** | Copies the mascot you see into one you can edit, and selects it |
 | **Rename** | Renames this mascot |
 | **Delete** | Deletes this mascot and the images no other mascot uses. It asks first. |
-| **Reset** | Puts the Default's rig in place of this mascot's. **Cancel** takes it back. |
+| **Reset** | Puts Morphie's rig in place of this mascot's. **Cancel** takes it back. |
 | **Import** | Adds a mascot from a card file, and selects it. See [The Mascot Card](#the-mascot-card). |
 | **Export** | Saves this mascot as a card |
 | **View full screen** | Opens the whole tab full screen. **Exit full screen** or Escape returns it. |
 
-Only **Duplicate**, **Import**, **Export** and **View full screen** show while **Default** is selected. Point at a button to see what it does. On a narrow screen, the buttons are in the **Preset Actions** menu.
+Only **Duplicate**, **Import**, **Export** and **View full screen** show while **Morphie** is selected. Point at a button to see what it does. On a narrow screen, the buttons are in the **Preset Actions** menu.
 
 Your changes on the tab show in the preview at once. The window, the face your AI picks and **AI Context** keep the saved mascot until you select **Save** at the bottom of the tab. **Cancel** drops your changes. When you change the mascot, the tab or close **Formaquestion Settings** with changes not saved, the app asks you to save them, exit without saving, or stay.
 
-With the mascot on and the **Chat Style** at **Auto** or **Bubble**, the mascot speaks the newest answer from a speech bubble that points at its head. A long answer grows up to the top of the screen, then scrolls inside the bubble. Under the bubble, a strip holds **Previous Answer** and **Next Answer** at its ends. Between them are the answer's **Thinking** toggle, **Sources** and **Take Me There**. The open **Thinking** text shows inside the bubble. **Sources** opens a list of the guide sections the answer used; select one to open it in the reader. Your question and the ask field stand at the mascot's feet. Before your first question, only the mascot and the ask field show. Drag the mascot, or the pill over its head, to move the window. The bubble stands on the side of the mascot with more room. It moves to the other side when you drag the mascot past the middle of the screen. Drag the corner grip on the bubble to change the chat's width and height. The **Backdrop** fills the size you set, and a short answer's bubble stays small inside it, as in the minimal column. Drag the grip on the mascot's top corner to change its size; it sets the same **Scale** as the **Mascot** tab. In the head view, the bubble, the head with the pill, the strip, your question and the ask field stand in one column.
+With the mascot on and the **Chat Style** at **Auto** or **Bubble**, the mascot speaks the newest answer from a speech bubble that points at its head. A long answer grows up to the top of the screen, then scrolls inside the bubble. Under the bubble, a strip holds **Previous Answer** and **Next Answer** at its ends. Between them are the answer's **Thinking** toggle, **Sources** and **Take Me There**. The open **Thinking** text shows inside the bubble. **Sources** opens a list of the guide sections the answer used; select one to open it in the reader. Your question and the ask field stand at the mascot's feet. Before your first question, only the mascot and the ask field show. Drag the mascot, or the pill over its head, to move the window. The bubble stands on the side of the mascot with more room. It moves to the other side when you drag the mascot past the middle of the screen. Drag the corner grip on the bubble to change the chat's width and height. The **Backdrop** fills the size you set, and a short answer's bubble stays small inside it, as in the minimal column. Drag the grip on the mascot's top corner to change its size; it sets the same **Mascot Scale** as the **General** tab. In the head view, the bubble, the head with the pill, the strip, your question and the ask field stand in one column.
 
 With the **Chat Style** at **Minimal**, Formaquestion has no frame, no title bar and no tabs. It is a bare chat column with the mascot beside it. The mascot stands on the side of the column that has more room on the screen. It moves to the other side when you drag the column past the middle of the screen, and the head on the pill moves to the same end. Select a source name under an answer to open the guide section in a reader on the other side of the column. Close the reader with **Close Reader**. The column and the mascot stay. The pill above the column holds the grip, the **⋮** menu and **Close**, and the grip moves all three pieces. Drag the corner under the ask field to change the column's size.
 
-With the **Chat Style** at **Full**, the whole mascot stands beside the framed window, on the same side rule. Its height follows the frame while **Scale** is **Auto**. A mobile-size screen shows no mascot with the framed sheet.
+With the **Chat Style** at **Full**, the whole mascot stands beside the framed window, on the same side rule. Its height follows the frame while **Mascot Scale** is **Auto**. A mobile-size screen shows no mascot with the framed sheet.
 
 The tab has two columns on a wide dialog. The preview stays in view on the left, and the other rows scroll on the right. On a narrower dialog, the preview comes first and the whole tab scrolls.
 
@@ -581,9 +584,8 @@ The tab has two columns on a wide dialog. The preview stays in view on the left,
 |---|---|
 | **Mascot** | Shows the mascot with a bare chat column. On by default. |
 | **Voice** | Tells your AI how help answers sound while the mascot is on. The **Mascot Voice** chip sends this text. |
-| **Preview** | Shows the Idle look, or what you select. Select a layer to see the base with all of that layer's overlays. Select one overlay to see the base with that overlay alone. Drag the Mask on it to set the head view. The **Scale** slider, the **Transition** rows and **Play** are in the same box. |
-| **Scale** | Sizes the mascot beside the chat. **Auto** fits the height of the chat. A percent, from 25% to 150%, is a share of the base image's size in pixels. This device keeps it, outside your mascot card. |
-| **Head View** | Shows the part of the mascot inside the box. A mobile-size screen shows only the head, at the pill. On a desktop, **Show Head Only** in the pill shows the head in place of the whole mascot. **Show Full Mascot** goes back. With a percent **Scale**, the head draws at that share of its size, and never taller than the chat. |
+| **Preview** | Shows the Idle look, or what you select. Select a layer to see the base with all of that layer's overlays. Select one overlay to see the base with that overlay alone. Drag the Mask on it to set the head view. The **Transition** rows and **Play** are in the same box. |
+| **Head View** | Shows the part of the mascot inside the box. A mobile-size screen shows only the head, at the pill. On a desktop, **Show Head Only** in the pill shows the head in place of the whole mascot. **Show Full Mascot** goes back. With a percent **Mascot Scale**, the head draws at that share of its size, and never taller than the chat. |
 | **Base Image** | Draws under every layer. Upload your own image, or remove yours to go back to the default. |
 | **Layers** | Lists every layer in draw order, with its name, its kind and its **Enabled** checkbox |
 | **Initial Look**, **Idle Look**, **Thinking Look** | Set the face and the state that the mascot shows at each moment. See [The Looks](#the-looks). |
@@ -602,7 +604,7 @@ A look is one expression and one state. Each look row has two lists, one for the
 
 | Look | When the mascot shows it |
 |---|---|
-| **Initial Look** | The first time the mascot appears after the app starts. It stays until you send your first question. The default mascot waves. |
+| **Initial Look** | The first time the mascot appears after the app starts. It stays until you send your first question. Morphie waves. |
 | **Thinking Look** | From the moment you send a question until the answer starts. It stays while your AI reasons. |
 | **Idle Look** | When the answer starts. Its state shows with every answer. Its expression shows when your AI picked no face. |
 
@@ -622,7 +624,7 @@ The Mask is the box that sets the head view. It has eight handles, one on each c
 - The handles fade while your pointer is away from the box. On a touch screen they stay drawn. With reduced motion, they show and hide with no fade.
 - **Head View** sits in a fixed slot. A wide Mask shows a shorter head, so the slot does not move while you drag.
 
-**Reset** restores the Default's Mask. This device keeps your choice between **Show Head Only** and **Show Full Mascot**.
+**Reset** restores Morphie's Mask. This device keeps your choice between **Show Head Only** and **Show Full Mascot**.
 
 #### The Transition
 
@@ -642,7 +644,7 @@ The mascot plays its transition each time its look changes: from the Initial Loo
 
 **Export** saves the mascot you see as a `.webp` card, with your changes not saved yet. The card shows the Initial Look, and it holds the mascot's name and the whole rig: every layer and image, the three looks, the Mask, the transition and the Voice. Send the file to a friend. **Import** reads a `.webp` card and adds it as a new mascot. Your other mascots stay as they are. It does not change the **Mascot** switch.
 
-- The new mascot takes the name in the card. A card with no name takes the file's name. A name already in use gets a number, such as "Captain 2".
+- The new mascot takes the name in the card, and your AI answers as that name. A card with no name takes the file's name. A name already in use gets a number, such as "Captain 2".
 
 - A card with a bad field, or one from a different version, is refused. The error names the field, and your mascot stays as it was.
 - The card is an image file with your art inside it. Share it only with people you want to see that art.
