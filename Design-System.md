@@ -922,7 +922,7 @@ Open `#dev?modal=designSystem&tab=travel-hints` for linked, unlinked, and one-wa
 ### Composition
 
 - 🏷️ **Help tab.** A launcher that stays flat against one of the four screen edges and is round on its inner side. Its label reads top to bottom on the right edge, bottom to top on the left edge, and left to right on the top and the bottom. It is never upside down. A press opens or closes the window. A drag, or an arrow key while the tab has focus, moves it. The tab shows the accent fill while the window is open.
-- 🪟 **Floating window.** A title bar with the name, **Wide View**, a **⋮** menu and **Close**. **Wide View** keeps one icon and stays lit while on. The menu holds **Clear Conversation**, the **Chat Style** radio items (**Auto**, **Minimal**, **Full**), **AI Context** and **Settings**, in that order in both chromes. It renders in the window's layer, and hangs from the corner of the button that has room, so it always comes from the button. **Close** is a bare X in the dialog style. A dialog opened from the menu closes the window and reopens it on close. The title bar moves the window. A grip at the bottom right corner resizes it. The window stays whole on the screen. Only the tab snaps to an edge.
+- 🪟 **Floating window.** A title bar with the name, **Wide View**, a **⋮** menu and **Close**. **Wide View** keeps one icon and stays lit while on. The menu holds **Clear Conversation**, the **Chat Style** radio items (**Auto**, **Minimal**, **Full**), the **Mascot Position** radio items (**Beside**, **Below**, **Auto**), **AI Context** and **Settings**, in that order in both chromes. The mobile-size sheet leaves out **Mascot Position**, since it draws no mascot. It renders in the window's layer, and hangs from the corner of the button that has room, so it always comes from the button. **Close** is a bare X in the dialog style. A dialog opened from the menu closes the window and reopens it on close. The title bar moves the window. A grip at the bottom right corner resizes it. The window stays whole on the screen. Only the tab snaps to an edge.
 - ↔️ **Two widths.** Narrow (400px) shows one part at a time behind three tabs: **Ask**, **Search** and **Guide**. Wide (720px) shows a rail with search and contents beside the conversation or the reader. **Wide View** swaps them, and the grip crosses the same line at 560px. The conversation, the search text and the open section carry over.
 - 💬 **Conversation.** A scrolling log of questions and answers above the question field. It stays at its end while an answer comes in, unless the player scrolled up. The question field is one line and grows with its text while focused, as the game's action box does.
 - 🙋 **Question bubble.** The player's question, right-aligned on `muted`, with an 8-unit left margin so it never spans the full width.
@@ -1145,9 +1145,9 @@ The badge labels are **Supporter** and **Supporter+**. Copy says Profile Image, 
 ### Composition
 
 - 🏷️ **Label and select.** The label reads **Preset**. The select lists the presets, then a separator, then **Add New Preset…** as its last row. It has no Import row. A surface that picks the preset elsewhere, such as the Formaquestion **Endpoint** tab, shows a heading in place of the label and select.
-- 🔘 **Icons at `md` and up.** Each action is a ghost icon button with a tooltip. Destructive actions sit left of the select, with Delete outermost. File actions sit right of it.
+- 🔘 **Icons at `md` and up.** Each action is a ghost icon button with a tooltip. Destructive actions sit left of the select, with Delete outermost. File actions sit right of it. A panel that opens full screen ends the file actions with **View full screen**, which reads **Exit full screen** while the panel is full screen.
 - ⋯ **One menu below `md`.** A single **Preset Actions** button holds every action. File actions come first, then a separator, then the destructive ones in red.
-- ✋ **Confirm first.** Reset and Delete open a confirm that names the preset. Cancel returns focus to the icon, or to the **Preset Actions** button when the menu opened the confirm.
+- ✋ **Confirm first.** Reset and Delete open a confirm that names the preset. A surface whose Reset Undo or Cancel can revert, such as the Formaquestion **Mascot** tab, resets with no confirm. A surface can title its own confirm. Cancel returns focus to the icon, or to the **Preset Actions** button when the menu opened the confirm.
 - 🟢 **Badge.** An endpoint preset select shows whether its server answers, under the select. The row carries one dot, one line and **Recheck**.
 - ↩️ **Reset and Compare.** The pair sits right-aligned, Reset left of Compare. One prompt on screen puts it in the modal footer. Stacked prompts put a smaller pair at the right of each label row.
 
@@ -1155,10 +1155,11 @@ The badge labels are **Supporter** and **Supporter+**. Copy says Profile Image, 
 | --- | --- |
 | Settings → Prompts | Duplicate, Rename, Import, Export, Publish (when the account can publish), Reset, Delete |
 | Formaquestion → Prompts | Duplicate, Rename, Import, Export, Reset, Delete |
+| Formaquestion → Mascot | Duplicate, Rename, Import, Export, View full screen, Reset (no confirm), Delete |
 | Text endpoint, in both modals | Duplicate, Rename, Reset, Delete |
 | Image endpoint | Duplicate, Rename, Reset, Delete. Delete hides while one preset remains. |
 
-An endpoint preset has no Import or Export, because the file would carry an API token. A built-in preset keeps only Duplicate, Import and Export where the surface offers them. A surface that passes no handler for an action drops that action from both widths.
+An endpoint preset has no Import or Export, because the file would carry an API token. A built-in preset keeps only Duplicate, Import, Export and View full screen where the surface offers them. A surface that passes no handler for an action drops that action from both widths.
 
 ### Production mapping
 
@@ -1171,7 +1172,7 @@ An endpoint preset has no Import or Export, because the file would carry an API 
 | Probes | [`useEndpointReachable.ts`](../src/lib/useEndpointReachable.ts), [`probe.ts`](../src/lib/imageGen/probe.ts) |
 | Reset and Compare | `PromptResetCompare` in [`PromptResetCompare.tsx`](../src/components/prompt/PromptResetCompare.tsx), its words in [`promptResetCompareCopy.ts`](../src/components/prompt/promptResetCompareCopy.ts) |
 | Compare dialog | `PromptCompareDialog` in [`PromptCompareDialog.tsx`](../src/components/prompt/PromptCompareDialog.tsx) |
-| Production hosts of the header | [`SettingsModal.tsx`](../src/components/modals/SettingsModal.tsx), [`FormaquestionPromptsTab.tsx`](../src/components/formaquestion/FormaquestionPromptsTab.tsx), [`TextEndpointEditor.tsx`](../src/components/modals/TextEndpointEditor.tsx) |
+| Production hosts of the header | [`SettingsModal.tsx`](../src/components/modals/SettingsModal.tsx), [`FormaquestionPromptsTab.tsx`](../src/components/formaquestion/FormaquestionPromptsTab.tsx), [`FormaquestionMascotTab.tsx`](../src/components/formaquestion/FormaquestionMascotTab.tsx), [`TextEndpointEditor.tsx`](../src/components/modals/TextEndpointEditor.tsx) |
 | Production hosts of the badge | The three above, and [`GenerateImageButton.tsx`](../src/components/GenerateImageButton.tsx) for the in-game image preset |
 | Production host of the pair | [`SettingsModal.tsx`](../src/components/modals/SettingsModal.tsx) |
 | Isolated reference | [`PresetHeaderReference.tsx`](../src/components/design-system/PresetHeaderReference.tsx) |
@@ -1190,7 +1191,7 @@ Build a new preset header from `presetHeaderActions` and `PresetHeader`. Do not 
 | State | Treatment |
 | --- | --- |
 | Editable | The full action set of the surface. |
-| Built-in | Duplicate, Import and Export only. No Reset or Delete. |
+| Built-in | Duplicate, Import, Export and View full screen only. No Rename, Reset or Delete. |
 | Narrow | One **Preset Actions** button. The menu lists every action of the wide row. |
 | One image preset | Delete hides until a second preset exists. |
 | Heading form | A heading takes the place of the label and select. The same icons or menu follow it. |
@@ -1208,7 +1209,61 @@ The probe asks for a model list or node info and never sends a prompt, so no che
 
 ### Writing review
 
-The labels are **Preset**, **Duplicate**, **Rename**, **Import**, **Export**, **Publish**, **Reset**, **Delete**, **Preset Actions**, **Add New Preset…**, **Recheck** and **Compare**, all in Title Case. An icon's tooltip is its label. The Reset and Compare tooltips are one sentence with no period. The badge lines are status text: one word or phrase, and the missing model name changes with the preset. Each confirm names what it changes, the preset or the prompt, and says "This can't be undone." The reference sample text and status lines were checked against the Writing Guide by copy role. This review does not certify the production confirm text as ASD-STE100 compliant.
+The labels are **Preset**, **Duplicate**, **Rename**, **Import**, **Export**, **Publish**, **Reset**, **Delete**, **Preset Actions**, **Add New Preset…**, **Recheck** and **Compare**, all in Title Case. **View full screen** and **Exit full screen** keep the sentence case of the editor's own full-screen toggles. An icon's tooltip is its label, unless the surface passes a longer tip: the **Mascot** tab's tips say what each action does, such as "Make an editable copy of this mascot". The Reset and Compare tooltips are one sentence with no period. The badge lines are status text: one word or phrase, and the missing model name changes with the preset. Each confirm names what it changes, the preset or the prompt, and says "This can't be undone." The reference sample text and status lines were checked against the Writing Guide by copy role. This review does not certify the production confirm text as ASD-STE100 compliant.
+
+## Pattern: Landing Pulse
+
+**Purpose:** Point the eye at one row after a **Take Me There** landing. The ring runs once and stops.
+
+> ✅ **Approved.** The user approved this pattern in the reference (2026-10-04). Production has no landing that uses it yet.
+
+**Density:** None of its own. The ring draws outside the row's box and changes no layout.
+
+### Composition
+
+- 🎯 **One row.** The ring goes on the whole row: the label, the control and its hint. It never goes on a section or a tab.
+- ⭕ **Ring.** A 2px outline in the `ring` color, 4px outside the row. It uses `outline`, so it moves nothing. The row takes `--radius` minus 2px while the ring shows, and the ring's corners grow with its offset. Use the pattern on rows with no fill or border of their own, so the corner change does not show.
+- ⏱️ **Pulse.** 1500ms in all. The ring holds for the first 40%, then grows to 10px out and fades to clear. It runs once, and the class leaves the row when the animation ends.
+- ♿ **Reduced motion.** The same ring, still, for the same 1500ms. Then it goes away at once.
+- 🛑 **Canceled.** When the row hides mid-pulse, the class comes off with the animation.
+- ⌨️ **Focus.** The landing focuses the row's control, not the label's ⓘ button. Where a control draws a select and a segmented group and hides one per width, focus goes to the one on screen. The control's own inset focus ring then sits inside the landing ring.
+- 🔁 **Repeat.** A second landing on the same row restarts the pulse from the start.
+- 📏 **Room.** The pulse reaches 12px past the row. Give the row at least that much padding inside its scroll area, or the fade clips.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Add the class, restart it, take it off on animation end | `pulseLanding` in [`landingPulse.ts`](../src/lib/landingPulse.ts) |
+| The control to focus | `landingControl` in [`landingPulse.ts`](../src/lib/landingPulse.ts) |
+| The ring, the pulse and the still ring | `.landing-pulse` and `.landing-ring` in [`index.css`](../src/index.css) |
+| Isolated reference | [`LandingPulseReference.tsx`](../src/components/design-system/LandingPulseReference.tsx) |
+
+`pulseLanding` reads the system's reduced-motion setting, and a caller can pass `reducedMotion` to choose. It returns a cancel for unmount. Only the **Take Me There** landing uses the pattern.
+
+Open `#dev?modal=designSystem&tab=landing-pulse` for a sample Settings tab in both themes. Pick a **Target Row**, check **Reduced Motion** for the still ring, then press **Play Landing** in either theme.
+
+### Responsive behavior
+
+- At `sm` and wider, the ring wraps the label column and the control column as one row.
+- Below `sm`, the row stacks, and the ring wraps the label, the control and the hint.
+- The ring and its pulse are the same at every width.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Idle | No ring. The row has no landing class. |
+| Pulse | The `landing-pulse` class: the ring holds, then grows and fades. |
+| Reduced motion | The `landing-ring` class: the ring holds without movement, then goes away. |
+| Ended | The class is off the row. A later landing adds it again. |
+| Canceled | The row hid mid-pulse. The class is off the row. |
+| Repeat | The pulse restarts from the start. One end takes the class off. |
+| Focus | The control's inset focus ring shows inside the landing ring. |
+
+### Writing review
+
+The pattern adds no player-facing text. The reference labels **Play Landing**, **Target Row** and **Reduced Motion** are Title Case. The row labels and hints come from the production Settings copy. The card description is one sentence with a period, as the other references have. This review is local; it does not certify STE compliance.
 
 ## UI and prototype workflow
 
