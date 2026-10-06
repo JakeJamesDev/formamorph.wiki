@@ -12,6 +12,18 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.2.0** (just released below)._
 
+### Major Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **The World Editor and Community Creations move their sections to a collapsible side rail.** Settings swaps its Simple/Advanced switch for a mode select that says what each mode shows.
+  - **The World Editor and Community Creations keep the back arrow in the same place on every screen.** Every header now shares one back button, one height and one side spacing.
+  - **Community Creations picks its section from a collapsible side rail below a full-width header.** The rail remembers if you collapse it. The sort select, the order toggle and refresh now end the header row.
+  - **The World Editor's tabs move to a collapsible side rail inside the list.** Lines split the tab groups, and the rail remembers whether you collapsed it. It shows only icons when the list is narrow, and stays in place but unavailable while the Test Bench fills the list.
+  - **On desktop, the World Editor puts Save, Export World and the mode select in one bar above both panes.** It shows Saved or Unsaved changes beside the title, with Find and the Test Bench in its center. The bar has no help button.
+  - **On mobile, the World Editor's header holds Find, the Test Bench and the mode select, with no help button.** The Sections list splits its groups with lines, in the same order as the desktop rail. Morphie and the guide answer questions about each tab.
+
 ### Minor Changes
 
 #### ➕ Added
@@ -31,6 +43,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The desktop app recovers from a crashed or frozen window, and Android gives the app more memory.** The desktop app shows a message, then reloads. When the window hangs, you can wait or reload.
   - **A failed world save always shows an error, and full storage shows the space left with an Export World button.** Saves never hang. Save & Exit in play and the Authoring Tour show the same message. Linked library items change only after the world saves.
   - **Editor lists on large worlds redraw only the rows that changed.** Typing in a name and dragging a row in the Entities, Locations, Traits and Placeholders lists stay responsive when a world has hundreds of rows.
+  - **Dragging a location on the Locations Canvas checks drop targets faster on large worlds.** The canvas no longer rechecks every location's ancestry on each pointer move, and group frames redraw only when the drop target changes.
+  - **The World Editor uses far less memory on large worlds while you edit and save.** It no longer keeps extra copies of the world to track unsaved edits. Saving a large world also finishes faster.
+  - **The location and persona pickers stay quick while you type in a large world.** The Connect To, Starting Location and Starts On lists redraw only the items that changed. They look and work as before.
+  - **Importing a large world and publishing one no longer freeze the app.** The Main Menu reads and upgrades the world file in the background, and Publish builds its upload there too. Messages stay the same.
+  - **Long editor lists on large worlds draw only the rows on screen, so a drag starts without a pause.** The Entities, Locations, Traits and Placeholders lists look and work as before, and a drag still scrolls to any row.
+  - **Opening and typing in the World Editor stay responsive on large worlds.** The Test Bench checks the world in the background, and its badge shows a count once the first check ends.
+  - **On the Mascot tab of Formaquestion Settings, a dragged overlay stays inside its layer and drops in place.** It no longer jumps back to its old slot and slides to the new one.
+  - **The Test Bench checks pin conflicts quickly on placeholders pinned from hundreds of sources.** The check and the conflict note under each pin read a placeholder's pins once. They report the same conflicts and winners.
 
 ---
 

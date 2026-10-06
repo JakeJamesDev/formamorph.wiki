@@ -51,7 +51,7 @@ Cards use `card` rather than inventing a second panel color. Destructive, succes
 | Display tab body | `DisplaySettingsSection` in [`DisplaySettingsSection.tsx`](../src/components/modals/DisplaySettingsSection.tsx) |
 | Output tab body | `OutputSettingsSection` in [`OutputSettingsSection.tsx`](../src/components/modals/OutputSettingsSection.tsx) |
 | What a section reads and writes | `SettingsSource` in [`settingsSource.ts`](../src/components/modals/settingsSource.ts) |
-| Simple/Advanced switch | `SettingsModeSwitch` in [`SettingsModeSwitch.tsx`](../src/components/modals/SettingsModeSwitch.tsx) |
+| Simple/Advanced picker | `ModeSelect` in [`mode-select.tsx`](../src/components/ui/mode-select.tsx); see [Pattern: Mode Select](#pattern-mode-select) |
 
 ### State reference
 
@@ -64,13 +64,45 @@ Cards use `card` rather than inventing a second panel color. Destructive, succes
 | Validation | Set `aria-invalid`, connect the message with `aria-describedby`, and use `FieldError`. |
 | Overflow | Constrain the control column and preserve the full value through its menu, title, or detail view. |
 
-The live Settings reference renders the production Display and Output sections and the Simple/Advanced switch. A local source built from the settings defaults backs them, so a change writes no settings and no theme. Where Settings would save a theme or load the embedding model, the reference writes a status line. The Live Sample shows the reference theme, palette, and font in its own block. The Control States card shows all six states.
+The live Settings reference renders the production Display and Output sections and the Mode Select. A local source built from the settings defaults backs them, so a change writes no settings and no theme. Where Settings would save a theme or load the embedding model, the reference writes a status line. The Live Sample shows the reference theme, palette, and font in its own block. The Control States card shows all six states.
 Open `#dev?modal=designSystem&tab=settings`.
 
 ### Writing review
 
-- Section, row, hint, and switch copy comes from the production components, so the reference and Settings cannot drift. Reuse does not certify that copy as fully ASD-STE100 compliant.
+- Section, row, hint, and mode copy comes from the production components, so the reference and Settings cannot drift. Reuse does not certify that copy as fully ASD-STE100 compliant.
 - **Unverified:** the card descriptions, the Live Sample description, and the three status lines have terminology review only; vocabulary and grammar evidence is not recorded.
+
+## Pattern: Mode Select
+
+**Purpose:** Let a screen switch between Simple and Advanced, and say what each mode shows before the choice.
+
+Use [`ModeSelect`](../src/components/ui/mode-select.tsx). Settings uses it, and so does the World Editor's desktop app bar with its own wording.
+
+### Composition
+
+- Keep the trigger 7.5rem wide in both modes. It shows the mode's name only, so the controls beside it never shift.
+- Give each mode a second line in the list. The caller supplies the lines: Settings says "Just the essentials" and "Every setting".
+- Show a small primary dot on the trigger's corner while Simple hides a setting that is off its default. The dot has an accessible name and a tooltip. The caller supplies both through `hiddenNotice`, and passes nothing when nothing is hidden.
+- Forward the ref and every extra attribute to the trigger. Tutorial notes, tour anchors and Take Me There targets land on it.
+- Keep the trigger in the same place in the tree when the dot appears. A remount drops keyboard focus.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The picker | `ModeSelect` in [`mode-select.tsx`](../src/components/ui/mode-select.tsx) |
+| Settings copy and dot text | `SETTINGS_MODE_DESCRIPTIONS` and `SETTINGS_HIDDEN_NOTICE` in [`settingsMode.ts`](../src/lib/settingsMode.ts) |
+| World Editor copy and dot text | `EDITOR_MODE_DESCRIPTIONS` and `EDITOR_HIDDEN_NOTICE` in [`editorMode.ts`](../src/lib/editorMode.ts) |
+| Live reference | The mode select in the Settings reference at `#dev?modal=designSystem&tab=settings` |
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Default | The trigger shows the current mode. |
+| Open | The list shows both modes with their lines and a check on the current one. |
+| Hidden settings | The dot shows on the trigger while Simple hides a setting that is off its default. |
+| Focus | The shared inset ring. |
 
 ## Pattern: Focused Markdown Authoring
 
@@ -767,7 +799,7 @@ The live reference renders four of the five production strips against their own 
 
 - The bar is full width, under the header. It shows a tree icon, the label **Sections**, the current tab's name at the right, and a chevron that turns when open.
 - Opening it expands the tab list below the bar with a grid-rows reveal. The body is `inert` while closed.
-- The landing tab is a lone row above the first caption. Each group has a caption. A group with no visible tab draws nothing.
+- The landing tab is a lone row at the top. A plain line splits each group from the one before it, with no caption, so the order and splits match the Nav Rail. A group with no visible tab draws nothing.
 - A pick closes the bar and returns focus to it.
 - The list is a real tab list in a vertical tab root with manual activation, so the arrow keys move through the open list without picking.
 
@@ -777,16 +809,18 @@ The live reference renders four of the five production strips against their own 
 
 - One registry holds the tabs in order, each with its value, name, icon and group, and the groups in order. The landing tab has no group. A helper returns the landing slot first, then the groups one mode shows, and drops the empty ones.
 - The disclosure is shared with the Enter World **Categories** bar, so both screens open and close the same way.
-- Desktop keeps the horizontal tab strip in the list card. The bar is mobile-only.
+- Desktop uses the Nav Rail in the list card, fed the same groups. The bar is mobile-only.
 
 The World Editor groups its tabs this way:
 
 | Group | Tabs |
 | --- | --- |
-| None (landing tab) | Overview |
+| Landing tab | Overview |
 | Content | Stats · Entities · Locations · Traits |
 | Vocabulary | Dictionary · Placeholders (Advanced only) |
 | Logic | None yet, so it draws nothing |
+
+The group names are registry ids. The bar and the rail draw none of them.
 
 ### Production mapping
 
@@ -806,14 +840,131 @@ The World Editor groups its tabs this way:
 | Open | The chevron turns and the list shows below the bar. |
 | Selected | The active row takes the muted background and the semibold foreground. |
 | Focus | The shared inset focus ring. Arrow keys move through the open list. |
-| Empty group | Nothing draws, so no caption is left without tabs under it. |
+| Empty group | Nothing draws, so no line is left without tabs under it. |
 
 The live reference draws the production registry as the Sections bar, with a Simple and Advanced switch. It holds its tab and mode in mounted React state and never reads or writes authored worlds, saves, library data, or preferences.
 
 ### Writing review
 
-- Tab and group names come from the production registry, so the reference and the editor cannot drift.
+- Tab names come from the production registry, so the reference and the editor cannot drift.
 - **Unverified:** the reference's tab bodies and description have terminology review only; vocabulary and grammar evidence is not recorded.
+
+## Pattern: Nav Rail
+
+**Purpose:** Navigate a surface's top-level sections from a rail inside the surface, so navigation reads as part of the panel and the section count can grow.
+
+**Rule:**
+
+- The rail is the first column inside the surface it drives, below the surface's full-width header. It spans that column's full height.
+- It is a real vertical tab list. Each row is a tab named by its label, and the arrow keys move along the rail. The host's panels stay where they are.
+- Groups draw in order, split by a plain line. A group with no tab draws nothing, not even its line. No group has a caption.
+- The active tab carries a primary accent bar on the rail's edge, the accent background and the foreground color. The others are muted.
+- A toggle at the bottom collapses the rail to icons and expands it to icons with labels. The rail starts expanded. Each surface remembers its choice on this device. A failed read or write falls back to expanded with no error.
+- When the host has no room, the rail draws collapsed and the toggle is disabled. The stored choice does not change, so the rail expands again when room returns.
+- A collapsed row names its tab in a flyout on hover or keyboard focus. The flyout is the shared tooltip, with its delay. Focus that a click brings and a tap show no flyout. The disabled toggle still names itself on hover.
+- When something replaces the panels, the rail stays drawn with every tab disabled. The selection is kept.
+
+**Density:** Compact. The rail is 52px collapsed and 192px expanded, and each row is 36px tall.
+
+### Composition
+
+- One row layout serves both states. The 18px icon sits 11px in, which centers it in the collapsed rail. The label clips in its own box as the rail narrows; no row changes layout.
+- The width animates over 200 ms on `cubic-bezier(0.2, 0, 0, 1)`. Labels stay mounted and fade on the same duration and curve. With reduced motion, both change at once.
+- Each tab's accessible name is its label, which stays mounted in both states. The flyout does not name the tab again, and the icon is hidden from assistive technology. The toggle is named **Collapse** or **Expand** and reports its expanded state.
+- The host's tab root wraps the rail and the panels with vertical orientation. The root owns the selection; the rail takes the active value only for its accent bar.
+- The rail takes the same groups as the mobile **Sections** bar, so the two draw the same order and splits.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The rail | `NavRail` in [`NavRail.tsx`](../src/components/NavRail.tsx) |
+| The flyout | `Tip` in [`tooltip.tsx`](../src/components/ui/tooltip.tsx), turned off while the rail is expanded |
+| Stored state | `readStorageJson` and `writeStorageJson` in [`keyedStorage.ts`](../src/lib/keyedStorage.ts) |
+| Reduced motion | `usePrefersReducedMotion` in [`usePrefersReducedMotion.ts`](../src/lib/usePrefersReducedMotion.ts) |
+| Isolated reference | [`NavRailReference.tsx`](../src/components/design-system/NavRailReference.tsx) |
+
+### Responsive behavior
+
+The rail is desktop-only. On mobile the Sections bar takes its place under the header. Below a host's width threshold the rail draws collapsed without a change to the stored choice. The World Editor's threshold is a 544px list card, the room its widest list toolbar needs beside the expanded rail.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Expanded | 192px. Icons with labels. The toggle reads **Collapse**. |
+| Collapsed | 52px. Icons only. Hover or keyboard focus shows the tab's name in a flyout. |
+| No room | Drawn collapsed. The toggle is disabled and its flyout reads **Expand**. |
+| Selected | Accent bar, accent background, and foreground color. |
+| Hover | The accent background and the foreground color. |
+| Focus | The shared inset focus ring. Arrow keys move along the rail. |
+| Disabled | Every tab is disabled at half opacity. The selection is kept. |
+| Empty group | Nothing draws, so no line stands without tabs under it. |
+
+The live reference draws the World Editor's registry as the rail beside sample panels, with **No Room** and **Disabled** options. It remembers its expanded state under its own key, `formamorph.designSystem.navRail`, and never reads or writes authored worlds, saves, library data, or a real surface's choice.
+
+### Writing review
+
+- Tab names come from the production registry, so the reference and the editor cannot drift.
+- **Collapse** and **Expand** are labels in Title Case.
+- **Unverified:** the reference's tab bodies, description, and option labels have terminology review only; vocabulary and grammar evidence is not recorded.
+
+## Pattern: Surface App Bar
+
+**Purpose:** Put a surface's identity, its everyday tools and its whole-surface actions in one row above everything they act on.
+
+**Rule:**
+
+- The bar spans the window above the surface's panels. Anything that belongs to the bar, such as the Authoring Tour bar, sits under it.
+- Left to right: back, the title, then a short status; the tools; the mode; the surface actions; the primary action last.
+- The tools sit on the window's center line. The two side columns share the leftover width equally, so the center group stays centered whatever the sides hold.
+- A plain line splits the mode from the actions after it.
+- A status says only what is true. The World Editor shows "Saved" or "Unsaved changes", and nothing for a world that has never been stored.
+- A list card's footer under the bar holds only the open tab's own actions, and draws nothing on a tab with none.
+
+**Density:** Compact. The row uses the shared surface-header geometry: 12px sides, centered in 56px.
+
+### Composition
+
+- The World Editor reads: back, **World Editor**, the save state; Find and the Test Bench; the Mode Select; Export World as an icon in Simple, or a **More world actions** menu with Export World and Optimize Images in Advanced; Save.
+- The title is the surface's name, never the open item's name.
+- Optimize Images shows its progress in its own menu row while it runs.
+- Tour anchors, tutorial notes and Take Me There targets ride the controls they always named.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The row and its three columns | `SurfaceAppBar` in [`SurfaceAppBar.tsx`](../src/components/SurfaceAppBar.tsx) |
+| The line between groups | `Separator` with `orientation="vertical"` in [`separator.tsx`](../src/components/ui/separator.tsx) |
+| Back | `BackButton` in [`BackButton.tsx`](../src/components/BackButton.tsx) |
+| The mode | `ModeSelect` in [`mode-select.tsx`](../src/components/ui/mode-select.tsx) |
+| Whether the world is stored | `isWorldStored` from `useGameData` in [`GameDataContext.tsx`](../src/contexts/GameDataContext.tsx) |
+| The World Editor's bar | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
+| Isolated reference | [`SurfaceAppBarReference.tsx`](../src/components/design-system/SurfaceAppBarReference.tsx) |
+
+### Responsive behavior
+
+The bar is desktop-only. On mobile the surface keeps its card header, and its footer keeps the world actions within thumb reach.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Never stored | No save state. |
+| Saved | "Saved" in the meta role, muted. Save is disabled. |
+| Unsaved changes | "Unsaved changes" in the meta role, muted. Save is enabled. |
+| Simple | Export World as one icon button. |
+| Advanced | **More world actions** opens a menu with Export World and Optimize Images. |
+| Optimizing | The Optimize Images row shows a spinner and the count, and is disabled. |
+| Tour running | The Mode Select is disabled; its tooltip says to end the tour. |
+
+The live reference draws the World Editor's bar over sample controls, with a **Never Stored**, **Saved** and **Unsaved Changes** choice. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
+
+### Writing review
+
+- **Saved** and **Unsaved changes** are status text in sentence case, not labels.
+- **Unverified:** the reference's description and option labels have terminology review only; vocabulary and grammar evidence is not recorded.
 
 ## Pattern: Narration Turn
 
