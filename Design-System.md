@@ -264,17 +264,26 @@ The live Community cards reference uses the production card and shell with neutr
 
 **Purpose:** Search and replace across a structured editor without taking over the editing workspace.
 
-**Density:** Compact. The floating bar keeps its search, options, counter, navigation, and close actions on one row. Replace expands beneath search without changing the surrounding editor layout.
+**Density:** Compact. The bar has two layouts. The floating bar keeps its search, options, counter, navigation, and close actions on one row, and replace expands beneath search. The docked field holds search, counter, navigation, and an expand button in one 32px row in an app bar. Neither layout changes the surrounding editor layout.
 
 ### Composition
 
 - Place the bar over the upper-left of a bounded editor workspace. Keep enough document context visible to show which field receives the current match.
 - Join Match Case and Match Whole Word to the search input. Their pressed fills show option state without adding separate labels to the row.
+- While a box holds text, show its clear X after any cell whose width changes with the text, and before fixed cells. In the floating bar it sits before the match toggles and the mode swap; in the docked field it follows the badge and the counter and precedes the match navigation. Find's X is **Clear Search**; the text Replace box's X is **Clear Replace**. Clearing keeps the bar open and its layout as it is.
 - Keep Previous Match, Next Match, and Close Find as separate actions. Do not combine navigation into one split control.
 - Put replacement in an expandable second row. Align its input with search and keep Replace and Replace All together at the row end.
 - Show the match position and total beside navigation at desktop widths. Move the counter below the controls on narrow screens so the search input keeps useful width.
 - Show the current tab, item, and field as a compact breadcrumb when room permits. The editor itself remains the visible source of truth for replacement results.
 - Confirm Replace All before changing text. Keep the result notice factual and based on the completed action.
+
+**Docked layout** (the World Editor's desktop app bar):
+
+- The field holds a search icon, the input, the counter, Previous Match and Next Match as cells, and **Show options and replace** as the last cell. It searches as you type.
+- An option that is on shows as its icon in the field, in a tinted button before the counter. Selecting it expands the bar.
+- Expanding grows the full bar over the header from the field's position: 36rem wide, centered on the field, with its search input where the field was. The field's slot keeps its width and height, so the header never reflows.
+- The expanded bar always shows the replace row and the current-field breadcrumb. Its disclosure is **Collapse to search**, and its close action is **Close Search**.
+- The query and the options carry across expand and collapse.
 
 ### Production mapping
 
@@ -283,16 +292,24 @@ The live Community cards reference uses the production card and shell with neutr
 | Search, options, navigation, replacement, and confirmation | `EditorFindBar` in [`EditorFindBar.tsx`](../src/components/editor/EditorFindBar.tsx) |
 | Search targets, matching, text splices, and grouped writes | [`worldSearch.ts`](../src/lib/worldSearch.ts) |
 | Field and Chip reveal in the authored editor | [`editorFieldFocus.ts`](../src/lib/editorFieldFocus.ts) |
-| Production host and keyboard shortcuts | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
+| Production host, keyboard shortcuts, and expanded state | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
+| The docked field's app bar | `SurfaceAppBar` in [`SurfaceAppBar.tsx`](../src/components/SurfaceAppBar.tsx) |
 | Isolated interactive reference | `FindBarReference` in [`FindBarReference.tsx`](../src/components/design-system/FindBarReference.tsx) |
 
 ### Keyboard and focus behavior
 
-The production editor opens Find with Ctrl+F and Find and Replace with Ctrl+H. The search input receives focus when the bar opens. Enter moves to the next match, Shift+Enter moves to the previous match, and Escape closes the bar. Expanding Replace and selecting navigation actions leave focus on the action that ran. A host must return focus to a stable opener when the bar closes; the live reference demonstrates that behavior.
+On mobile, the production editor opens Find with Ctrl+F and Find and Replace with Ctrl+H. The search input receives focus when the floating bar opens. Enter moves to the next match, Shift+Enter moves to the previous match, and Escape closes the bar. Expanding Replace and selecting navigation actions leave focus on the action that ran. A host must return focus to a stable opener when the bar closes; the live reference demonstrates that behavior.
+
+On desktop, the World Editor's app bar holds the docked **Search World** field (see Surface App Bar). It never takes focus when it mounts.
+
+- Ctrl+F focuses the field. Ctrl+H focuses it and expands it. Ctrl+F while expanded focuses the expanded field and leaves it expanded.
+- Expanding and collapsing move focus to the field of the layout now shown.
+- Escape and **Close Search** clear the search, collapse the bar, and drop the match marker. Focus returns to the control the author was in before Ctrl+F or Ctrl+H. When the author clicked or tabbed into the search instead, focus stays in the cleared field.
+- The recorded control is dropped when focus leaves the search. The Replace All confirmation and the placeholder picker count as part of the search.
 
 ### Responsive behavior
 
-At desktop widths, the bar shows the counter and current-field breadcrumb in the floating surface. At mobile widths, it uses the same controls and grouping, moves the counter beneath the main row, hides the breadcrumb, and stays inside the editor width. The editor context stacks its section list above the local fields without horizontal page overflow. Long queries and document values remain constrained by their inputs.
+At desktop widths, the floating bar shows the counter and current-field breadcrumb; the World Editor uses it only on mobile. The docked layout is desktop only. The expanded bar never grows wider than the window, less 2rem. At mobile widths, it uses the same controls and grouping, moves the counter beneath the main row, hides the breadcrumb, and stays inside the editor width. The editor context stacks its section list above the local fields without horizontal page overflow. Long queries and document values remain constrained by their inputs.
 
 ### State reference
 
@@ -305,12 +322,65 @@ At desktop widths, the bar shows the counter and current-field breadcrumb in the
 | Boundary | Previous from the first match wraps to the last; Next from the last wraps to the first. |
 | Replace | The disclosure adds the joined replacement row; Replace changes one result and Replace All requires confirmation. |
 | Focus | Search receives opening focus; disclosure and navigation retain action focus; closing returns focus to the reference opener. |
+| Docked | The field sits in the app bar with its counter, step cells, and expand cell. |
+| Docked, options on | The field shows an icon for each option that is on; selecting it expands the bar. |
+| Docked, expanded | The full bar covers the header from the field's slot, with the replace row and breadcrumb showing. |
 
-The live Find reference uses the production bar and matching code against local component state. Search, navigation, option changes, and replacements update a realistic sample document without using authored-world storage or the clipboard.
+The live Find reference uses the production bar and matching code against local component state. Search, navigation, option changes, and replacements update a realistic sample document without using authored-world storage or the clipboard. Its **Reference Layout** control switches between the floating bar and the docked field in a sample app bar. In the docked layout, **Find** acts as Ctrl+F and **Find and Replace** acts as Ctrl+H.
 
 ### Writing review
 
 The new description states the reference purpose. Action labels use the production Find and Replace terminology, and dynamic status text reports the selected field or the completed local action. Sample names and prose are authored content and keep their own voice. Accessible names receive the same role review as visible controls. Standalone label-fragment grammar remains unverified under the Writing Guide, and reuse here does not certify the existing production Find, replacement, confirmation, or notice copy as fully ASD-STE100 compliant.
+
+## Pattern: Search Field
+
+**Purpose:** Give every search, find, and filter box the same look and the same one-step clear.
+
+**Density:** Matches the input it replaces. The default field is 40px high. The `sm` field is 32px high, for compact rows.
+
+### Composition
+
+- 🔎 **Icon first.** A search icon sits at the start of every search field. It tells a search box from a text field.
+- ✖️ **Clear Search X.** The X shows only while the box holds text. An empty box keeps no slot for it, so a narrow field keeps its width for text.
+- ↩️ **Clear.** Selecting the X empties the box, applies the empty search at once, and returns the cursor to the box.
+- ⌨️ **Escape.** Escape never clears the field. The field blocks the browser's own Escape clear, so only the host acts: a dialog still closes, and a host that collapses on Escape still does.
+- 🚫 **Native cancel.** The browser's own cancel button never shows, so a box never has two X's.
+- 🧱 **Other trailing cells.** When a host adds its own controls along the right edge, the X follows any cell whose width changes with the text, such as a match counter, and precedes fixed cells. The X then keeps one position while the author types.
+- ♿ **Accessible name.** The X is **Clear Search** everywhere. The input keeps the `searchbox` role. A picker's command input keeps its `combobox` role.
+- 🖱️ **Pickers.** In a command picker the X is mouse-only and stays out of the Tab order. The picker selects the highlighted item on Enter, so a focused X would pick instead of clear. Backspace clears from the keyboard.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Icon, input, X, and clear behavior | `SearchField` in [`search-field.tsx`](../src/components/ui/search-field.tsx) |
+| The X alone, for hosts with their own trailing cells | `ClearSearchButton` in [`search-field.tsx`](../src/components/ui/search-field.tsx) |
+| A field frame with one focus ring around its trailing cells. Give its input `focus-visible:ring-0`. | `FieldWithTrailing` in [`field-with-trailing.tsx`](../src/components/ui/field-with-trailing.tsx) |
+| Production host | `FeedbackSearchInput` in [`FeedbackSearchInput.tsx`](../src/components/menu/FeedbackSearchInput.tsx) |
+| The search in a command picker (multi-select, Breadcrumb Picker) | `CommandInput` in [`command.tsx`](../src/components/ui/command.tsx) |
+| Isolated reference | `SearchFieldReference` in [`SearchFieldReference.tsx`](../src/components/design-system/SearchFieldReference.tsx) |
+
+| Prop | Use |
+| --- | --- |
+| `className` | Styles the wrapper: width, flex, and placement. |
+| `inputClassName` | Styles the input itself. |
+| `size` | `default` or `sm`. Sets the field height and scales the icon and the X. |
+| `onClear` | Replaces the default `onChange('')`. Use it when a clear must also reset side state, such as a selected row. |
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Empty | The icon and the placeholder show. No X. |
+| Text | The X shows at the right edge. The input's right padding grows by one cell. |
+| Cleared | The box is empty, the list is unfiltered, and focus is in the box. |
+| Compact | The `sm` height, with a smaller icon and X. |
+
+Open `#dev?modal=designSystem&tab=search-field` for both heights in both themes.
+
+### Writing review
+
+**Clear Search** follows AP title case. The placeholder repeats the field's accessible name, such as **Search Places**.
 
 ## Pattern: Code Template Selection and Detail
 
@@ -922,18 +992,20 @@ The live reference draws the World Editor's registry as the rail beside sample p
 **Rule:**
 
 - The bar spans the window above the surface's panels. Anything that belongs to the bar, such as the Authoring Tour bar, sits under it.
-- Left to right: back, the title, then a short status; the tools; the mode; the surface actions; the primary action last.
-- The tools sit on the window's center line. The two side columns share the leftover width equally, so the center group stays centered whatever the sides hold.
+- Left to right: back, the title, then the surface's subject; the search field; the mode; the surface actions; the primary action last.
+- The search field sits on the window's center line when space allows, and never overlaps the side columns. The bar splits into three equal columns, and the field is at most 26rem wide.
+- The end column always fits its controls. When it needs more than a third of the bar, the field narrows to a floor of 10rem and moves off center.
 - A plain line splits the mode from the actions after it.
-- A status says only what is true. The World Editor shows "Saved" or "Unsaved changes", and nothing for a world that has never been stored.
+- The bar shows no save-state text. The primary action's enabled state is the only save signal.
+- The subject follows the title after a 12px muted chevron, in the body role, muted. A blank subject shows the title alone, with no chevron. A long subject truncates with "…" before the center group, and a cut-off one shows its full text in the shared tooltip.
 - A list card's footer under the bar holds only the open tab's own actions, and draws nothing on a tab with none.
 
 **Density:** Compact. The row uses the shared surface-header geometry: 12px sides, centered in 56px.
 
 ### Composition
 
-- The World Editor reads: back, **World Editor**, the save state; Find and the Test Bench; the Mode Select; Export World as an icon in Simple, or a **More world actions** menu with Export World and Optimize Images in Advanced; Save.
-- The title is the surface's name, never the open item's name.
+- The World Editor reads: back, **World Editor**, a chevron, the world's name; the **Search World** field; the Mode Select; Export World as an icon in Simple, or a **More world actions** menu with Export World and Optimize Images in Advanced; the Test Bench; Save.
+- The title is the surface's name. The world is the surface's subject, so its name follows the title. No tab's open item ever does.
 - Optimize Images shows its progress in its own menu row while it runs.
 - Tour anchors, tutorial notes and Take Me There targets ride the controls they always named.
 
@@ -941,11 +1013,12 @@ The live reference draws the World Editor's registry as the rail beside sample p
 
 | Need | Component |
 | --- | --- |
-| The row and its three columns | `SurfaceAppBar` in [`SurfaceAppBar.tsx`](../src/components/SurfaceAppBar.tsx) |
+| The row and its three grid columns | `SurfaceAppBar` in [`SurfaceAppBar.tsx`](../src/components/SurfaceAppBar.tsx) |
 | The line between groups | `Separator` with `orientation="vertical"` in [`separator.tsx`](../src/components/ui/separator.tsx) |
 | Back | `BackButton` in [`BackButton.tsx`](../src/components/BackButton.tsx) |
 | The mode | `ModeSelect` in [`mode-select.tsx`](../src/components/ui/mode-select.tsx) |
-| Whether the world is stored | `isWorldStored` from `useGameData` in [`GameDataContext.tsx`](../src/contexts/GameDataContext.tsx) |
+| The cut-off tooltip on the subject | `TruncatedText` in [`TruncatedText.tsx`](../src/components/TruncatedText.tsx) |
+| The search field | `EditorFindBar` with `layout="docked"` in [`EditorFindBar.tsx`](../src/components/editor/EditorFindBar.tsx) |
 | The World Editor's bar | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
 | Isolated reference | [`SurfaceAppBarReference.tsx`](../src/components/design-system/SurfaceAppBarReference.tsx) |
 
@@ -957,20 +1030,25 @@ The bar is desktop-only. On mobile the surface keeps its card header, and its fo
 
 | State | Treatment |
 | --- | --- |
-| Never stored | No save state. |
-| Saved | "Saved" in the meta role, muted. Save is disabled. |
-| Unsaved changes | "Unsaved changes" in the meta role, muted. Save is enabled. |
+| Named world | A chevron and the trimmed name in the body role, muted. |
+| Blank name | The title alone, with no chevron. |
+| Long name | The name truncates with "…" before the center group. Hover shows the full name. |
+| Narrow window | When the end column needs more than a third of the bar, the field narrows and moves off center. It never overlaps the controls beside it. |
+| Searching | The field shows the match count, and the arrows step through the matches. Escape clears it. |
+| Search expanded | The full Find and Replace bar covers the row from the field's slot. The other controls do not move. |
+| Unsaved changes | Save is enabled. No text says so. |
+| Saved | Save is disabled. No text says so. |
 | Simple | Export World as one icon button. |
 | Advanced | **More world actions** opens a menu with Export World and Optimize Images. |
 | Optimizing | The Optimize Images row shows a spinner and the count, and is disabled. |
 | Tour running | The Mode Select is disabled; its tooltip says to end the tour. |
 
-The live reference draws the World Editor's bar over sample controls, with a **Never Stored**, **Saved** and **Unsaved Changes** choice. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
+The live reference draws the World Editor's bar over sample controls and a sample world name. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
 
 ### Writing review
 
-- **Saved** and **Unsaved changes** are status text in sentence case, not labels.
-- **Unverified:** the reference's description and option labels have terminology review only; vocabulary and grammar evidence is not recorded.
+- The world's name is the author's text, shown as typed after trimming.
+- **Unverified:** the reference's description has terminology review only; vocabulary and grammar evidence is not recorded.
 
 ## Pattern: Narration Turn
 
@@ -1315,7 +1393,7 @@ A pattern that is not built gets its composition and its reference here when its
 | Rows, Filters button, popover, Reset | `StaffFilterRow` and `UserFilterRow` in [`FeedbackFilterRow.tsx`](../src/components/menu/FeedbackFilterRow.tsx) |
 | Filter state, badge count, Reset | `useFeedbackFilters` in [`useFeedbackFilters.ts`](../src/components/menu/useFeedbackFilters.ts) |
 | Defaults per viewer and branch | `staffFilterDefaults` and `userFilterDefaults` in [`feedbackPresentation.ts`](../src/lib/feedbackPresentation.ts) |
-| Search bar | [`FeedbackSearchInput.tsx`](../src/components/menu/FeedbackSearchInput.tsx) |
+| Search bar | [`FeedbackSearchInput.tsx`](../src/components/menu/FeedbackSearchInput.tsx), on the shared Search Field |
 | Production hosts | [`FeedbackQueueTab.tsx`](../src/components/menu/FeedbackQueueTab.tsx) and [`MyFeedbackTab.tsx`](../src/components/menu/MyFeedbackTab.tsx) |
 | Isolated reference | [`FeedbackFilterRowReference.tsx`](../src/components/design-system/FeedbackFilterRowReference.tsx) |
 
