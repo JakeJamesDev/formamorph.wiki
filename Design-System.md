@@ -447,7 +447,7 @@ New reference instructions name the visible “Open Code Templates” action and
 | Floating tool groups | `CanvasToolbar` in the canvas: arrangement, alignment/distribution, grid/snap, Connection Style, then undo/redo, separated by hairlines. |
 | Search and reveal | `LocationSearch`: names plus ancestry, keyboard result selection, and viewport reveal of deeply nested locations. |
 | Zoom and orientation | [`CanvasControls.tsx`](../src/components/CanvasControls.tsx): zoom in, zoom out, and fit; the canvas supplies the fullscreen button. The fullscreen minimap also pans and navigates. |
-| Manual arrangement and history | [`locationArrange.ts`](../src/lib/locationArrange.ts), [`locationAlign.ts`](../src/lib/locationAlign.ts), and [`canvasHistory.ts`](../src/lib/canvasHistory.ts): explicit edits, with a whole arrangement restored in one undo step. |
+| Manual arrangement and history | [`locationArrange.ts`](../src/lib/locationArrange.ts), [`locationAlign.ts`](../src/lib/locationAlign.ts), and the editor's history, [`editorHistory.ts`](../src/lib/editorHistory.ts) with its recorder [`worldRecorder.ts`](../src/contexts/worldRecorder.ts): explicit edits, with a whole arrangement restored in one undo step. |
 | Isolated reference | [`LocationsCanvasReference.tsx`](../src/components/design-system/LocationsCanvasReference.tsx): the production workspace with local locations, Connections, history, and preferences. |
 
 Opening, zooming, or fitting the canvas never rewrites manual positions. Auto Arrange acts on the selected Group, or a selected child's Group; Auto Arrange All acts recursively when nothing is selected. Preserve these scopes and the existing drag/nesting and touch gestures. These are authoring commands, not background layout behavior.
@@ -996,7 +996,7 @@ The live reference draws the World Editor's registry as the rail beside sample p
 - The search field sits on the window's center line when space allows, and never overlaps the side columns. The bar splits into three equal columns, and the field is at most 26rem wide.
 - The end column always fits its controls. When it needs more than a third of the bar, the field narrows to a floor of 10rem and moves off center.
 - A plain line splits the mode from the actions after it.
-- The bar shows no save-state text. The primary action's enabled state is the only save signal.
+- The bar shows no save-state text beside Save. The Save face is the only save signal: it shows Save, Saving…, Saved or Failed.
 - The subject follows the title after a 12px muted chevron, in the body role, muted. A blank subject shows the title alone, with no chevron. A long subject truncates with "…" before the center group, and a cut-off one shows its full text in the shared tooltip.
 - A list card's footer under the bar holds only the open tab's own actions, and draws nothing on a tab with none.
 
@@ -1004,9 +1004,12 @@ The live reference draws the World Editor's registry as the rail beside sample p
 
 ### Composition
 
-- The World Editor reads: back, **World Editor**, a chevron, the world's name; the **Search World** field; the Mode Select; Export World as an icon in Simple, or a **More world actions** menu with Export World and Optimize Images in Advanced; the Test Bench; Save.
+- The World Editor reads: back, **World Editor**, a chevron, the world's name; the **Search World** field; the History pill; the Mode Select; Optimize Images as an icon button in Advanced; the Test Bench; Save with its menu.
 - The title is the surface's name. The world is the surface's subject, so its name follows the title. No tab's open item ever does.
-- Optimize Images shows its progress in its own menu row while it runs.
+- Save is a split button. The face saves, and the chevron opens a menu that holds Export World in both modes.
+- Every Save label stacks in one grid cell, so the face is as wide as **Saving…** in every state. Saved uses `success` at 20% with the normal text color. After about 2 s it eases over 700ms to the muted Save. Failed uses the destructive fill and does not fade.
+- A polite live region beside Save announces Saving, Saved and Save failed. Mobile's icon-only face swaps its icon the same way.
+- Optimize Images shows a spinner while it runs, and its tooltip shows the progress.
 - Tour anchors, tutorial notes and Take Me There targets ride the controls they always named.
 
 ### Production mapping
@@ -1019,6 +1022,8 @@ The live reference draws the World Editor's registry as the rail beside sample p
 | The mode | `ModeSelect` in [`mode-select.tsx`](../src/components/ui/mode-select.tsx) |
 | The cut-off tooltip on the subject | `TruncatedText` in [`TruncatedText.tsx`](../src/components/TruncatedText.tsx) |
 | The search field | `EditorFindBar` with `layout="docked"` in [`EditorFindBar.tsx`](../src/components/editor/EditorFindBar.tsx) |
+| Save, its states and its menu | `SaveSplitButton` in [`SaveSplitButton.tsx`](../src/components/editor/SaveSplitButton.tsx), on `SplitButton` in [`split-button.tsx`](../src/components/ui/split-button.tsx) |
+| The save state | `useSaveStatus` in [`useSaveStatus.ts`](../src/components/editor/useSaveStatus.ts) |
 | The World Editor's bar | `WorldEditor` in [`WorldEditor.tsx`](../src/views/WorldEditor.tsx) |
 | Isolated reference | [`SurfaceAppBarReference.tsx`](../src/components/design-system/SurfaceAppBarReference.tsx) |
 
@@ -1036,19 +1041,82 @@ The bar is desktop-only. On mobile the surface keeps its card header, and its fo
 | Narrow window | When the end column needs more than a third of the bar, the field narrows and moves off center. It never overlaps the controls beside it. |
 | Searching | The field shows the match count, and the arrows step through the matches. Escape clears it. |
 | Search expanded | The full Find and Replace bar covers the row from the field's slot. The other controls do not move. |
-| Unsaved changes | Save is enabled. No text says so. |
-| Saved | Save is disabled. No text says so. |
-| Simple | Export World as one icon button. |
-| Advanced | **More world actions** opens a menu with Export World and Optimize Images. |
-| Optimizing | The Optimize Images row shows a spinner and the count, and is disabled. |
+| Unsaved changes | The Save face is enabled. No text says so. |
+| Saving | A spinner and **Saving…**. A click does nothing. |
+| Just saved | A check and **Saved** on the success tint. An edit returns the face to Save. |
+| Saved | After the hold the face fades to the muted, disabled Save. The chevron stays enabled. |
+| Save failed | An alert icon and **Failed** on the destructive fill, enabled. Its tooltip says the save failed and a click tries again. It stays until a save succeeds. |
+| Simple | The Save menu holds Export World. No other world action shows. |
+| Advanced | The Save menu holds Export World. Optimize Images is an icon button before the Test Bench. |
+| Optimizing | The Optimize Images icon turns into a spinner, and its tooltip shows the count. A second click does nothing. |
 | Tour running | The Mode Select is disabled; its tooltip says to end the tour. |
 
-The live reference draws the World Editor's bar over sample controls and a sample world name. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
+The live reference draws the World Editor's bar over sample controls and a sample world name. Its Save runs a short sample save through every state; **Make a Change** gives it something to save, and **Fail Saves** makes the next save fail. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
 
 ### Writing review
 
 - The world's name is the author's text, shown as typed after trimming.
 - **Unverified:** the reference's description has terminology review only; vocabulary and grammar evidence is not recorded.
+
+## Pattern: History Controls
+
+**Purpose:** Let an author step back and forward through the edits to the open document, and jump to any earlier point, from the surface's app bar.
+
+> ✅ **Approved** on the editor history bar prototype (variant B on desktop, variant A's header on mobile), 2026-10-07. The two-line row was approved on the history labels prototype, 2026-10-08.
+
+**Density:** Compact. Each face is 32px tall.
+
+**Rule:**
+
+- **Desktop: one split pill.** Three faces joined edge to edge: **Undo**, **Redo**, and a chevron that opens **History**. The faces are ghost buttons that share one outline and one set of rounded outer corners.
+- Undo and Redo disable at the ends of the history. Their tooltips name the chord: **Undo (Ctrl+Z)** and **Redo (Ctrl+Y or Ctrl+Shift+Z)**. The chevron's tooltip is **History**.
+- While the list is open the chevron reads pressed: the secondary fill, with `aria-pressed`.
+- **Mobile: one History icon** in the header, between the mode select and the Test Bench. Its popover head holds Undo and Redo as icon buttons, so the header keeps its room.
+- The popover opens under the control, aligned to its end. It is not portaled, so the list scrolls inside a dialog host.
+- Set the list in the menu row style. It holds the fixed head row **World opened**, one row per Step with its label, the **Saved** marker after the Step that was saved, and the undone Steps dimmed below the current one.
+- **A row with a record name has two lines.** Line one is the name in italics, then the field as a small bordered chip. Line two is the verb and type at the meta size.
+- Only the name truncates. The verb, the type and the chip always show in full.
+- Mute the verb and type with opacity, not a gray color. Opacity stacks with an undone row's dimming, so a muted part never looks brighter than its row.
+- **A row with no name has one line:** the verb, the type and the field chip, not muted. A labeled batch shows its label.
+- The row's accessible name is the whole label in its natural order, such as "Edit Entity Mara: Player Description".
+- **A cut-off row has its own tip,** not the shared `Tip`. It opens on the left on hover and on keyboard focus, and shows the same parts in the same order. The name wraps and the chip wraps under it, 18rem wide at most. A row that shows in full opens none. The tip adds nothing to the accessible name.
+- The popover is 20rem wide, at most 90% of the window.
+- Mark the current row with the accent fill and a **Now** tag. Mark the head with the fill only.
+- A click on a row moves the document to that point and keeps the list open. The click handler does nothing else.
+- The list scrolls in its own box, at most half the window tall, and brings the current row into view.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The pill, the icon, the popover and the list | `HistoryControls` and `HistoryList` in [`HistoryControls.tsx`](../src/components/editor/HistoryControls.tsx) |
+| The row tip | `StepRowTip` in [`HistoryControls.tsx`](../src/components/editor/HistoryControls.tsx), on `createTooltipHandle` from [`tooltip.tsx`](../src/components/ui/tooltip.tsx) |
+| The World Editor's binding to the open world | `HistoryPill` in [`HistoryPill.tsx`](../src/components/editor/HistoryPill.tsx) |
+| Step labels | `stepLabelParts` and `stepLabel` in [`editorHistoryLabels.ts`](../src/lib/editorHistoryLabels.ts) |
+| Row style | `MENU_ROW` in [`menuRow.ts`](../src/components/menuRow.ts) |
+| Isolated reference | [`HistoryControlsReference.tsx`](../src/components/design-system/HistoryControlsReference.tsx) |
+
+### Responsive behavior
+
+Desktop shows the pill at the head of the app bar's end slot, before the mode select. Mobile shows the icon in the header row. Both read the same history. Open `#dev?modal=worldEditor&history=open` for the list in the editor, or `#dev?modal=designSystem&tab=history-controls` for the isolated reference.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Nothing to undo | Undo is disabled. The list shows only **World opened**, marked current. |
+| Nothing to redo | Redo is disabled. |
+| After an undo | The current row sits above the dimmed Steps. Redo and a click on a dimmed row bring them back. |
+| Saved | A **Saved** line with a save icon and a rule follows the saved Step, or the head row when nothing was done since the open. |
+| Long history | The list scrolls inside the popover. |
+| Authoring Tour running | Every face is disabled. |
+
+The live reference draws both layouts over one sample history, with buttons to add a Step, mark the cursor as saved, and reset. It never reads or writes a world, a save, or storage.
+
+### Writing review
+
+- Step labels are the editor's text: the action, the type, the record's name and the field when one changed.
+- **Unverified:** the reference's description and button labels have terminology review only; vocabulary and grammar evidence is not recorded.
 
 ## Pattern: Narration Turn
 

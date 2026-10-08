@@ -147,6 +147,7 @@ A script does not have to return anything. One that only writes `self`, a placeh
 
 ### Accessing Other Stats
 <!-- keywords: reference another, dot notation, square brackets, misspelled name, undefined, get hp, missing gives zero, randomized names -->
+<!-- route: codeRename -->
 
 Read another stat by its name:
 
@@ -157,6 +158,8 @@ return health;
 ```
 
 A name with a space needs brackets: `stats["Hit Points"].value`. A name the world does not have reads as a blank entry with every number `0`, so a typo never throws.
+
+Rename a stat, a trait or a placeholder that code names, and **Update Code References** asks whether to change the name in that code too. **Leave Code** keeps the code as it is.
 
 > ℹ️ **A stat name with a placeholder chip in it reads in code as the placeholder's own name.** A stat named `{{Beast}} Power` is `stats["Beast Power"]` in every playthrough, whatever the chip rolled. The player still sees the rolled name.
 
@@ -339,7 +342,7 @@ A write to an unknown placeholder name is ignored. **Test Code** and the Test Be
 
 `enabled` and `acquired` read the player's state only. An entity that holds the same trait does not change them. Use `mode`, `available` and `group` to see why a switch had no effect.
 
-Writing `enabled` switches the trait after the run, with the same effect as the player's checkbox. Switching on disables its siblings in an Up to One group. Code never switches an Always On or Hidden trait, and it ignores pick counts. Switching on a trait the player never took acquires it. The switch persists until the player, the AI, or a later run switches it again. Code ignores **Player Can Toggle In Game**, so a script can switch a trait the player cannot toggle.
+Writing `enabled` switches the trait after the run, with the same effect as the player's checkbox. Switching on disables its siblings in an Up to One group. Code never switches an Automatic or Hidden trait, and it ignores pick counts. Switching on a trait the player never took acquires it. The switch persists until the player, the AI, or a later run switches it again. Code ignores **In Game**, so a script can switch a trait the player cannot toggle.
 
 ```javascript
 // Cursed while Sanity is on the floor.
