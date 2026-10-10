@@ -26,8 +26,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Leaving the World Editor now waits for a save that is still running.** A failed **Save & Exit** in the in-game editor keeps it open with your changes. The prompt says **Auto Save** kept your changes only after an auto save ran.
   - **History:**
     - **Undo in the World Editor returns you to the tab where you made the edit.** An edit made on another tab's record, such as a location's entities, opens that tab with the same record selected.
+    - **Undo in the World Editor returns you to the sub-tab or view where you made the edit.** An edit on the Openings sub-tab, an entity tab, or the Locations list or canvas opens that same sub-tab or view. An Overview edit with no prompt panel open closes the panel.
     - **Undo and redo in the World Editor restore every location you had selected on the canvas.** Locations that no longer exist drop out of the selection.
     - **Undo and redo in the World Editor scroll to the text field you edited and pulse it.** It pulses on every press, even when you're already on the field. Keyboard focus stays where it was. With reduced motion, the field shows a still ring.
+    - **Typing in a different field, tab or selection starts a new undo step in the World Editor.** Undo then takes you back to the field you edited. Typing in one field still joins into one step.
+    - **Undo and redo in the World Editor pulse the checkbox, select or option group you changed.** A chip's pop-out edit pulses the prompt field that holds the chip.
   - **Ctrl+S saves the world in the World Editor.** On a Mac, use Cmd+S. It works while you type in a field, and the **Save** tooltip shows it.
   - **Ctrl+B and Ctrl+I make text bold or italic in fields with a formatting toolbar.** On a Mac, use Cmd+B and Cmd+I. Press the key again to remove the formatting. The **Bold** and **Italic** tooltips show the shortcut.
   - **The World Editor now has undo, redo and a History list for your world's edits.** Press Ctrl+Z, or open History in the app bar to jump to any earlier point.
@@ -48,6 +51,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Every trailer shot now floats as a tilted glass card over one glowing stage, with word-by-word headlines and pill captions.** `npm run sheet` writes a contact sheet per cut. Cards hold their crop except the stats and Morphie shots. Joins are plain overlaps.
     - **The trailer plays the real narration reveal, adds travel and desktop engine shots, and ends on "Play free at formamorph.ai".** No card zooms. The render check fails a shot whose subject leaves its card or sits under a caption. `npm run check` runs the checks without a render.
     - **The trailer opens on the title card alone and adds traits and help title cards before their shots.** Morphie's shot plays a clip from thinking to idle. The chat shot uses the Authoring Tour's world. The reveal clip capture now fails on a jump in motion.
+    - **The trailer's end card wordmark now forms from goo blobs, and the contest shot holds 5 seconds.** The wordmark moves as the app's first-run intro does. The render check fails a dense card that holds under 5 seconds. The community shot shows a different author on each world.
+    - **The trailer now opens on the goo wordmark, and the end card's wordmark pops letter by letter.** The blobs dissolve into crisp letters inside the 6 s loop. The typed panel enters on the clip's first narration word, which the capture records. Three captions changed.
+    - **The trailer no longer has an avatar shot.** The wide cut is 81 seconds. The avatar clip capture stays in the list as deferred.
   - **Slash Commands:**
     - **Typing `/choices test` in the action box plays a scripted turn with one paragraph and 4 choices.** It plays in the Pages or Chat turn layout, with a live turn's timing. Add a profile name such as `slow` or `burst` to change the narration's pace.
     - **Typing `/` in the action box lists the commands, and each later word lists its own options.** The list opens under the word you're typing. Arrow keys move through it; Enter or Tab picks.
@@ -64,14 +70,20 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The narration card now grows with the words as they fade in.** It no longer shows blank lines ahead of the text.
   - **Auto Save:**
     - **Exit Without Saving in the in-game World Editor now drops the edits you made since the last save.** After Auto Save saved the world, the prompt says so.
-  - **History:**
-    - **Undo in the World Editor returns you to the sub-tab or view where you made the edit.** An edit on the Openings sub-tab, an entity tab, or the Locations list or canvas opens that same sub-tab or view. An Overview edit with no prompt panel open closes the panel.
+  - **Tooltips:**
+    - **A tooltip now closes when you scroll.** It no longer stays on screen after its control moves. Scrolling a page, list, panel or scrollbar, or scrolling by keyboard, closes it. It opens again on the next hover or focus.
+    - **A tooltip now closes when you press, right-click or start a drag.** None opens while you hold a mouse button, so dragging across the library board or the Trait Tree opens none.
+    - **A tooltip now closes when focus moves elsewhere, the window loses focus or the tab is hidden.** Tabbing to another control still opens that control's tooltip.
+    - **The Copied bubble on a help code block now closes when you scroll, press, right-click or start a drag.** It no longer floats in place when its button scrolls away. Each copy shows it again.
   - **The app and the wiki now say In Game for the time after a game starts.** The trait toggle, the Authoring Tour pane and the Entities page use the same term.
   - **Test Bench now names the right requirements when a linked trait's default starts unselected.** The message names the entity, quotes the link's rows and opens the link.
   - **The markdown Preview now shows every edit inside a list, a quote or a multi-line paragraph.** Formatting and text changes in a list item, for example, now show at once instead of keeping the old text.
   - **Player Name and Character Name chips line up with other chips, and the Values tab shows what they become.** Values shows each one locked, as Preview reads it, instead of an empty box that broke the line. The chips carry a pencil icon, so they no longer look like AI generate buttons.
   - **A supporter's profile image sits centered in its ring in comments and notifications.** The image no longer covers the bottom of the ring. Supporter and staff badges are the same height on every screen.
   - **A toast's close button and View Details link now work while a dialog is open.** Before, a click went through the toast to the dialog behind it.
+  - **The ring that undo and Take Me There draw around a field shows in full at a scroll area's edge.** The first field of a World Editor panel lost the ring's top edge after an undo. The ring follows the field as it scrolls.
+- **🛠️ Developer tooling**
+  - **The dev held-updates bar shows the full file paths in a themed tip, not a native tooltip.** The bar now runs in its own React root, so it still works after the app crashes.
 
 ---
 
