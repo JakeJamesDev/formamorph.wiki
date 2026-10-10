@@ -24,6 +24,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Test Bench flags requirements that loop through Not and rows that can never hold.** A loop such as "A requires B, B requires not A" is an error. "Paladin and not Paladin" is a warning. Two traits that exclude each other still pass.
   - **Auto Save:**
     - **Leaving the World Editor now waits for a save that is still running.** A failed **Save & Exit** in the in-game editor keeps it open with your changes. The prompt says **Auto Save** kept your changes only after an auto save ran.
+  - **History:**
+    - **Undo in the World Editor returns you to the tab where you made the edit.** An edit made on another tab's record, such as a location's entities, opens that tab with the same record selected.
+    - **Undo and redo in the World Editor restore every location you had selected on the canvas.** Locations that no longer exist drop out of the selection.
+    - **Undo and redo in the World Editor scroll to the text field you edited and pulse it.** It pulses on every press, even when you're already on the field. Keyboard focus stays where it was. With reduced motion, the field shows a still ring.
   - **Ctrl+S saves the world in the World Editor.** On a Mac, use Cmd+S. It works while you type in a field, and the **Save** tooltip shows it.
   - **Ctrl+B and Ctrl+I make text bold or italic in fields with a formatting toolbar.** On a Mac, use Cmd+B and Cmd+I. Press the key again to remove the formatting. The **Bold** and **Italic** tooltips show the shortcut.
   - **The World Editor now has undo, redo and a History list for your world's edits.** Press Ctrl+Z, or open History in the app bar to jump to any earlier point.
@@ -33,6 +37,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Settings now has Auto Save and Auto Save Pause for the World Editor.** Under **Authoring**, turn Auto Save on or off and set the pause from 10 seconds to 5 minutes.
   - **The World Editor asks which copy to keep when another tab saves or deletes the same world.** Auto save stops until you answer. After a save, **Reload** opens the other copy and **Keep Mine** keeps yours. After a delete, **Keep Mine** saves it back.
   - **The World Editor asks before you close or reload the tab with unsaved changes.** It works in the menu and in the in-game editor, and in the desktop app's window close.
+  - **Choices now stream in word by word, one choice after another, once the narration finishes.** They use your narration reveal effects and pace. A choice's row appears with its first word. Choices you page back to show at once.
 - **🛠️ Developer tooling**
   - **Trailer:**
     - **`marketing/trailer/` renders a 20-second proof trailer to wide and tall MP4s with one command.** It is a Remotion package with its own dependencies and scripts. `npm run render` checks each file's size, frame rate and length.
@@ -42,14 +47,25 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The trailer camera moves at a constant rate, text enters and leaves calmly, and the avatar shot plays a clip.** Only the stats and Morphie shots zoom; the rest hold their crop. The render check fails text under 0.5 s and nonlinear camera moves.
     - **Every trailer shot now floats as a tilted glass card over one glowing stage, with word-by-word headlines and pill captions.** `npm run sheet` writes a contact sheet per cut. Cards hold their crop except the stats and Morphie shots. Joins are plain overlaps.
     - **The trailer plays the real narration reveal, adds travel and desktop engine shots, and ends on "Play free at formamorph.ai".** No card zooms. The render check fails a shot whose subject leaves its card or sits under a caption. `npm run check` runs the checks without a render.
+    - **The trailer opens on the title card alone and adds traits and help title cards before their shots.** Morphie's shot plays a clip from thinking to idle. The chat shot uses the Authoring Tour's world. The reveal clip capture now fails on a jump in motion.
+  - **Slash Commands:**
+    - **Typing `/choices test` in the action box plays a scripted turn with one paragraph and 4 choices.** It plays in the Pages or Chat turn layout, with a live turn's timing. Add a profile name such as `slow` or `burst` to change the narration's pace.
+    - **Typing `/` in the action box lists the commands, and each later word lists its own options.** The list opens under the word you're typing. Arrow keys move through it; Enter or Tab picks.
   - **The ticket test gate reruns files that failed only by timeout, alone, once.** A run starved by another session's gates is not a verdict. Any other failure stops the gate as before.
   - **The changelog lint lets a feature group hold one entry under In Progress.** The first ticket of an effort names the group. The release lint still needs two entries, and close-spec drops a header that stayed alone.
 
 #### 🔧 Fixed
 
 - **👤 User-facing**
+  - **Narration:**
+    - **Paging away from narration that is still fading in, then back, now shows all the text that has arrived.** It no longer fades in again from the start. Text the AI writes after you return fades in as usual.
+    - **Choices now wait until the narration has finished fading in.** They no longer stream in over text that is still fading in.
+    - **Fade-in narration now keeps an even pace with slow models.** The first sentence is timed from the stream, so no long pause follows it, and the last sentences no longer speed up.
+    - **The narration card now grows with the words as they fade in.** It no longer shows blank lines ahead of the text.
   - **Auto Save:**
     - **Exit Without Saving in the in-game World Editor now drops the edits you made since the last save.** After Auto Save saved the world, the prompt says so.
+  - **History:**
+    - **Undo in the World Editor returns you to the sub-tab or view where you made the edit.** An edit on the Openings sub-tab, an entity tab, or the Locations list or canvas opens that same sub-tab or view. An Overview edit with no prompt panel open closes the panel.
   - **The app and the wiki now say In Game for the time after a game starts.** The trait toggle, the Authoring Tour pane and the Entities page use the same term.
   - **Test Bench now names the right requirements when a linked trait's default starts unselected.** The message names the entity, quotes the link's rows and opens the link.
   - **The markdown Preview now shows every edit inside a list, a quote or a multi-line paragraph.** Formatting and text changes in a list item, for example, now show at once instead of keeping the old text.
