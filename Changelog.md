@@ -12,6 +12,49 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.2.3** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Entity Stats:**
+    - **Entities can own stats, set on a new Stats tab in the entity panel in Advanced mode.** The tab works like the Stats tab, with the same search, **+** menu and stat fields. Stats save and export with the world. They don't change play yet.
+    - **Entity stats change during play: regen and both code boxes run each turn for every entity, present or not.** A save keeps the values. Stat code reads any entity's stats through `entities.Bram.stats`, read-only, and an entity stat's own code reads its owner's stats as `stats`.
+    - **The Stats tab shows the selected entity's stats under yours, with a picker at the top.** Pick an entity, or **(None)** to hide the section. The entity view and the picker share one pick. Entities whose names you haven't learned show as you know them. Hidden stats stay hidden.
+    - **The Entities chip sends the stats of each present entity to the AI.** The **Stats** checkbox in the chip's pop-out turns it off. It covers the Here and In Scene scopes with Full or Summary content.
+    - **Stats now go in groups on the Stats tab and on each entity's Stats tab.** Groups nest, reorder and take a description. The stat panel shows each group as a collapsible heading and leaves out a group with no visible stat.
+    - **The AI now updates the stats of every entity in the scene, in the same request as yours.** Entities who aren't present stay out. The stat panel shows each entity stat's change this turn. On an endpoint that can't take the format, only your stats update, and the AI Context viewer lists the skipped entities.
+    - **An entity's own traits and trait links now change its own stats, in the World Editor and in play.** They never change the player's stats. A persona's traits still change the player's stats while you play as it. The Issues tab warns about a change to a stat the entity doesn't own.
+    - **An entity stat's Body Sliders now shape that entity's own 3D model in play.** The picker lists the entity model's sliders. The entity view, its model window and the entity card show the stats of the turn on screen.
+    - **Stats tab Blueprints let you define a stat once and give it to many entities.** On an entity's Stats tab, **Link Stat** follows the Blueprint live, and **Detach** turns a link into the entity's own stat. A link can change any field but the name, with **Reset** per field. Each entity keeps its own value.
+    - **Entity stat rows now show a turn's change with the same timing as yours.** The change fades after 10 seconds, the bar keeps its color until your next action, and then it drains away.
+    - **The AI now reads stats under their group headings in the Stats chips, the Entities chip and the stat request.** The AI also reads each group's name and description. Stats outside a group come first, as before.
+    - **Library characters keep their stats on a character card and play with them in any world.** The card carries the stats, stat groups and stat links. A library character or persona then acts like an authored entity.
+    - **Trait and stat groups in the World Editor now have a Show Heading to AI checkbox, on by default.** Clear it to group only for yourself. The AI then reads the group's members as if ungrouped, and a group inside it moves up one level.
+    - **On the Stats tab, Link To… links a Blueprint stat or a whole stat group onto the entities you pick.** A linked group follows the Blueprint live: a stat you add to it reaches every linked entity, and each entity can change each stat.
+    - **The stats of the entity you play now join yours in the stat panel and the AI's stat updates.** A stat that shares a world stat's name stays separate. Each entity keeps its values when you switch persona. A persona's trait can pick either stat.
+    - **The Test Bench's Opening tab now lists each entity's own stats as a new game starts them.** Rows show start, range, regen and band after the entity's own traits and Links, and follow the persona you pick. Blueprint stats no longer show as yours.
+    - **Link To… and Link Stat tell you why a Blueprint row can't be linked.** A checked row shows a tip on hover and focus, such as "Bram already owns Trust". Screen readers read it too.
+    - **The narrator, choice writer and planner now see your persona's stats in the Stats chip, after your world's stats.** Each persona stat sits in that persona's own groups. A stat whose name matches an earlier stat reads with a number, such as "Trust (2)".
+    - **The library character editor now has a Stats tab, and its stats, groups and links travel with the card.** The tab works like the entity panel's Stats tab, side by side. A link stays dormant until a world has its Blueprint.
+    - **The AI's default Stat Updates prompt now explains what stats are and how headings and groups arrange them.** Grouped stats get fewer made-up changes. A custom Stat Updates prompt stays as you wrote it.
+    - **The Stats tab now shows a node for each entity that owns stats, as the Traits tab does.** Drag a node into your groups, and drag stats and groups between owners. Drop a Blueprint on an entity to link it. A note explains a refused move.
+  - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
+  - **The World Editor's Content group now lists Entities first and Stats last.** The order is Entities, Locations, Traits, Stats on the side rail and the mobile Sections list.
+- **🛠️ Developer tooling**
+  - **Entity Stats:**
+    - **`entity-stats-chip-probe.cli.ts` compares the Entities chip with its stats piece on and off.** It runs narration, planner and choices cases on Sedge Landing and reports uptake, leaks, choice contract and dialogue share.
+    - **`entity-stats-probe.cli.ts` names each missed and invented change, and tests stat prompts from any git ref.** The `S0` arm sends the stat prompts as committed at `--s0-ref`. A cell table lists each case's missed and invented changes per arm.
+    - **`persona-stats-chip-probe.cli.ts` compares the Stats chip with and without the played persona's stats.** It runs narration, storyboard and choices cases on Sedge Landing, with a name clash, and reports uptake, leaks and numbered names.
+  - **`entity-stats-probe.cli.ts` compares three request shapes for entity stats against today's stat pass.** One call with text lines, one call per entity, and one call with a JSON schema run on Sedge Landing cases with shared stat names. It reports exact replies, misses, invented and misattributed changes, latency and tokens.
+
+#### 🔧 Fixed
+
+- **👤 User-facing**
+  - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
+  - **Loading a save in game no longer shows stat changes from the turn before the load.** Your stats and every entity's stats start with no change shown.
+  - **A dictionary entry's Whole Words checkbox now works with Regex keywords.** `wands?` no longer matches inside *wander*. Letters with accents now count as part of a word, so *caf* no longer matches inside *café*. Imported SillyTavern regex entries with whole words on now match whole words only.
+
 ---
 
 <details>

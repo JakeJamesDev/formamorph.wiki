@@ -276,6 +276,7 @@ A group holds traits and other groups. Both the world and each entity have a `tr
 | `name` | ✓ | String | The heading on the setup screen |
 | `playerDescription` | | String | Text the player reads under the heading |
 | `aiDescription` | | String | A header the AI reads above the group's active traits |
+| `aiVisible` | | Boolean | `false` keeps the group's name and description from the AI. Its traits and subgroups move up one level. Absent = `true` |
 | `parentId` | ✓ | String \| `null` | The parent group's `id`. `null` = the top level |
 | `order` | | Number | The order among items with the same parent |
 | `minPicks` | | Number | The fewest traits placed directly in the group that must be active. Absent = 0 |
@@ -541,7 +542,7 @@ Book order sets the order in the prompt.
 | `secondaryAll` | | Boolean | Needs all second keywords, not one |
 | `secondaryExclude` | | Boolean | Inverts the second test: the entry is active only when the second keywords are absent |
 | `useRegex` | | Boolean | Keywords are regular expressions |
-| `matchWholeWords` | | Boolean | Keywords match whole words only. Ignored with `useRegex` |
+| `matchWholeWords` | | Boolean | Keywords match whole words only, regex keywords included |
 | `caseSensitive` | | Boolean | Keywords match case. Absent = any case |
 | `recursive` | | Boolean | Text from other active entries can activate this entry |
 | `position` | | `"before"` \| `"after"` | `"before"` = Background Lore, early in the prompt. `"after"` = Foreground Lore, late. Absent = `"after"` |

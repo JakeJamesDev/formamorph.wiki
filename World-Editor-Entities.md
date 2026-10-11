@@ -58,7 +58,7 @@ See [SillyTavern cards](#sillytavern-cards) for what each part of the card becom
 The world's **Openings** checkbox turns on by itself once an opening has text, unless you unchecked it. See [Entity Openings](World-Editor-Openings#entity-openings).
 
 ## The panel
-<!-- keywords: pronouns, gender, profile tab, cast or playable, category, can player be them, five tabs -->
+<!-- keywords: pronouns, gender, profile tab, cast or playable, category, can player be them, six tabs -->
 <!-- route: worldEditorEntity.profile -->
 
 Select an entity to open its panel.
@@ -68,6 +68,7 @@ Select an entity to open its panel.
 | **Profile** | **Name**, **Pronouns**, **Locations** and the **Image**. In Advanced mode, also **Aliases**, the **Persona** control, **Type**, **Image Tags** and the **3D Model**. | Simple and Advanced |
 | **Descriptions** | **Player-Facing Description** and **AI-Facing Description**. In Advanced mode, also **AI-Facing Summary**. | Simple and Advanced |
 | **Traits** | The entity's own [traits](World-Editor-Traits#entity-traits) | Advanced only |
+| **Stats** | The entity's own [stats](#entity-stats) | Advanced only |
 | **Placeholders** | The entity's own [placeholders](World-Editor-Placeholders#placeholders-that-belong-to-an-entity-or-a-dictionary) | Advanced only |
 | **Openings** | The entity's own openings, including Self openings for a playable entity | Advanced only |
 
@@ -146,6 +147,39 @@ The default prompt sends entities from three places, as separate blocks: the pla
 
 > ⚠️ **Each entity at the player's location is sent on every turn.** A crowded location uses context all the time. Two or three entities that matter to the scene are better than a full village.
 
+## Entity Stats
+<!-- keywords: npc stat, ally health, trust stat, give an entity a stat, entity owns stats, stats tab on entity -->
+<!-- route: worldEditorEntity.stats -->
+
+**Advanced mode only.** The **Stats** tab holds the stats this entity owns. It works like the world's [Stats](World-Editor-Stats) tab: the same search box, the same **+** menu, and every field a world stat has.
+
+1. Select the entity and open its **Stats** tab.
+2. Click **+**, then **Add Stat**. Text in the search box names the new stat.
+3. Select the stat to edit it. The panel is the same one the **Stats** tab uses.
+
+The stats stay on the entity, in the order you set. Dragging a stat reorders it inside this entity only.
+
+### Entity nodes on the Stats tab
+<!-- keywords: move stat to npc, move stat between entities, entity in stat group, drag stat to character, why can't i move this stat -->
+
+Each entity with stats shows as a node in the world's **Stats** tab, below the world's stats.
+
+- **Drag the node** into one of your stat groups to place it there. It can't go in **Blueprints**.
+- **Drag a stat or a group** onto another entity's node, or out to the world's stats, to move it. It keeps its id.
+- **Drag a Blueprint stat** onto a node to link it, in Advanced mode. The Blueprint stays where it is.
+
+> ⚠️ **A move is refused when something reads the stat where it is now.** That is a trait that changes it, or stat code that reads it by name. A note names it. A move is also refused when the other side already has the stat.
+
+### What the AI sees
+<!-- keywords: ai sees entity stats, npc stats in prompt, send stats to ai, turn off entity stats, hidden stat ai -->
+
+The **Entities** chip lists each entity's stats under its entry. Each stat shows its range, its [Descriptor](World-Editor-Stats#stat-descriptors) and its **Description**.
+
+- **Only entities in the scene get stats.** That means the **Here** and **In Scene** scopes, in **Full** or **Summary** content. **Name** content sends names only.
+- **Hidden stats are sent.** **Hidden** hides a stat from the player, and the AI still reads it.
+- **A stat that is switched off isn't sent.**
+- **The chip's Stats checkbox turns them off.** It's on by default.
+
 ## Openings
 
 An entity can have its own openings, so it can start the scene in its own voice. A playable entity can also have [Self Openings](World-Editor-Openings#self-openings), which start the game for a player who plays it. See [Entity Openings](World-Editor-Openings#entity-openings).
@@ -184,15 +218,16 @@ When these openings are in the draw, **Re-generate** on page one shows another g
 > 💡 **`{{user}}` stays in the stored text, as the Player Name chip.** The shown page says the persona's name, or "you" with no persona. The entity's descriptions and the card's lorebook keep the chip too, and there it reads "the player" with no persona.
 
 ## In the library
-<!-- keywords: standalone character, edit outside world, reusable npc, my characters list, saved character editor, credit and labels -->
+<!-- keywords: standalone character, edit outside world, reusable npc, my characters list, saved character editor, credit and labels, library character stats -->
 <!-- route: entityEditor -->
 
-Open an entity in the library's **Entities** tab, and its editor has three tabs.
+Open an entity in the library's **Entities** tab, and its editor has four tabs.
 
 | Tab | What it holds |
 |---|---|
 | **Entity** | **Author** and **Tags** in a column on the left. On the right, the **Profile**, **Descriptions** and **Openings** tabs, with the same fields as the World Editor. |
 | **Traits** | The entity's own [traits](World-Editor-Traits#entity-traits), across the full width. |
+| **Stats** | The entity's own [stats](#entity-stats), across the full width. The stats, groups and links save with the entity's card. A link brings nothing until the world you add the entity to has its Blueprint. |
 | **Placeholders** | The entity's own [placeholders](World-Editor-Placeholders), across the full width. |
 
 The editor opens on **Entity** at **Profile**. The author and tags stay in view on all three of its tabs. On mobile, they show at the top of **Profile** only.
