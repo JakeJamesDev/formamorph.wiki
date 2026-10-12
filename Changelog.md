@@ -18,27 +18,31 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **Entity Stats:**
-    - **Entities can own stats, set on a new Stats tab in the entity panel in Advanced mode.** The tab works like the Stats tab, with the same search, **+** menu and stat fields. Stats save and export with the world. They don't change play yet.
+    - **Entities can own stats, set on a Stats tab in the entity panel in Advanced mode.** The tab works like the Stats tab, with the same search, **+** menu and stat fields. Stats save and export with the world.
+    - **Stats now go in groups on the Stats tab and on each entity's Stats tab.** Groups nest, reorder and take a description. The stat panel shows each group as a collapsible heading. Clear **Show Heading to AI** on a trait or stat group to group only for yourself.
     - **Entity stats change during play: regen and both code boxes run each turn for every entity, present or not.** A save keeps the values. Stat code reads any entity's stats through `entities.Bram.stats`, read-only, and an entity stat's own code reads its owner's stats as `stats`.
-    - **The Stats tab shows the selected entity's stats under yours, with a picker at the top.** Pick an entity, or **(None)** to hide the section. The entity view and the picker share one pick. Entities whose names you haven't learned show as you know them. Hidden stats stay hidden.
-    - **The Entities chip sends the stats of each present entity to the AI.** The **Stats** checkbox in the chip's pop-out turns it off. It covers the Here and In Scene scopes with Full or Summary content.
-    - **Stats now go in groups on the Stats tab and on each entity's Stats tab.** Groups nest, reorder and take a description. The stat panel shows each group as a collapsible heading and leaves out a group with no visible stat.
-    - **The AI now updates the stats of every entity in the scene, in the same request as yours.** Entities who aren't present stay out. The stat panel shows each entity stat's change this turn. On an endpoint that can't take the format, only your stats update, and the AI Context viewer lists the skipped entities.
-    - **An entity's own traits and trait links now change its own stats, in the World Editor and in play.** They never change the player's stats. A persona's traits still change the player's stats while you play as it. The Issues tab warns about a change to a stat the entity doesn't own.
+    - **The AI now updates the stats of every entity in the scene, in the same request as yours.** It reads stats under their group headings, and the default Stat Updates prompt explains what stats are. On an endpoint that can't take the format, only your stats update.
+    - **The Stats tab shows the selected entity's stats under yours, with a picker at the top.** Pick an entity, or **(None)** to hide the section. Each entity stat shows its change this turn with the same timing as yours. Hidden stats stay hidden.
+    - **The Entities chip sends each present entity's stats, in their groups, to the AI.** The **Stats** checkbox in the chip's pop-out turns it off. It covers the Here and In Scene scopes with Full or Summary content.
+    - **An entity's own traits and trait links now change its own stats, in the World Editor and in play.** They never change the player's stats. The Issues tab warns about a change to a stat the entity doesn't own, and the Test Bench lists each entity's starting stats.
     - **An entity stat's Body Sliders now shape that entity's own 3D model in play.** The picker lists the entity model's sliders. The entity view, its model window and the entity card show the stats of the turn on screen.
-    - **Stats tab Blueprints let you define a stat once and give it to many entities.** On an entity's Stats tab, **Link Stat** follows the Blueprint live, and **Detach** turns a link into the entity's own stat. A link can change any field but the name, with **Reset** per field. Each entity keeps its own value.
-    - **Entity stat rows now show a turn's change with the same timing as yours.** The change fades after 10 seconds, the bar keeps its color until your next action, and then it drains away.
-    - **The AI now reads stats under their group headings in the Stats chips, the Entities chip and the stat request.** The AI also reads each group's name and description. Stats outside a group come first, as before.
-    - **Library characters keep their stats on a character card and play with them in any world.** The card carries the stats, stat groups and stat links. A library character or persona then acts like an authored entity.
-    - **Trait and stat groups in the World Editor now have a Show Heading to AI checkbox, on by default.** Clear it to group only for yourself. The AI then reads the group's members as if ungrouped, and a group inside it moves up one level.
-    - **On the Stats tab, Link To… links a Blueprint stat or a whole stat group onto the entities you pick.** A linked group follows the Blueprint live: a stat you add to it reaches every linked entity, and each entity can change each stat.
-    - **The stats of the entity you play now join yours in the stat panel and the AI's stat updates.** A stat that shares a world stat's name stays separate. Each entity keeps its values when you switch persona. A persona's trait can pick either stat.
-    - **The Test Bench's Opening tab now lists each entity's own stats as a new game starts them.** Rows show start, range, regen and band after the entity's own traits and Links, and follow the persona you pick. Blueprint stats no longer show as yours.
-    - **Link To… and Link Stat tell you why a Blueprint row can't be linked.** A checked row shows a tip on hover and focus, such as "Bram already owns Trust". Screen readers read it too.
-    - **The narrator, choice writer and planner now see your persona's stats in the Stats chip, after your world's stats.** Each persona stat sits in that persona's own groups. A stat whose name matches an earlier stat reads with a number, such as "Trust (2)".
-    - **The library character editor now has a Stats tab, and its stats, groups and links travel with the card.** The tab works like the entity panel's Stats tab, side by side. A link stays dormant until a world has its Blueprint.
-    - **The AI's default Stat Updates prompt now explains what stats are and how headings and groups arrange them.** Grouped stats get fewer made-up changes. A custom Stat Updates prompt stays as you wrote it.
-    - **The Stats tab now shows a node for each entity that owns stats, as the Traits tab does.** Drag a node into your groups, and drag stats and groups between owners. Drop a Blueprint on an entity to link it. A note explains a refused move.
+    - **Stats tab Blueprints let you define a stat or stat group once and give it to many entities.** **Link Stat** and **Link To…** follow the Blueprint live, and **Detach** turns a link into the entity's own stat. A link can change any field but the name. A refused row tells you why.
+    - **The Stats tab now shows a node for each entity that owns stats, as the Traits tab does.** Drag nodes into your groups, and drag stats and groups between owners. Drop a Blueprint on an entity to link it. A note explains a refused move, such as a move into Blueprints while a trait or code reads it.
+    - **Your played entity's stats now join yours in the stat panel, the AI's stat updates and the Stats chip.** A stat that shares an earlier stat's name stays separate and reads with a number, such as "Trust (2)". Each entity keeps its values when you switch persona.
+    - **Library characters keep their stats on a character card, and the library editor has a Stats tab.** The card carries stats, stat groups and stat links, and a library character then acts like an authored entity. A link stays dormant until a world has its Blueprint.
+  - **Formaquestion:**
+    - **A card on the first open of Formaquestion offers Semantic Search, with Turn On and No Thanks.** Turn On downloads a small model once and shows its progress. A model already on your device turns Semantic Search on with no card.
+    - **The Formaquestion Search tab finds guide sections by meaning while Semantic Search is on.** Word matches show at once, and meaning matches join them when you stop typing. Until the model is on your device, the tab uses words alone.
+    - **Formaquestion's search now finds partial words and words with typos, on the Search tab and in Ask.** Type the first letters of a word, or the word with one letter wrong, to find its sections. A word spelled as you typed it still ranks first.
+    - **You can now read the Guide full screen from the help window.** Select **Open Guide** in the **⋮** menu, or the button beside it in the title bar. The window and the full screen show the same section, and Esc closes it.
+    - **You can now open the wiki from the help window, on the page and heading you're reading.** Select **Open Wiki** in the **⋮** menu or the full-screen Guide. Check **Don't Ask Again** to skip the confirm, and turn it back on in General settings.
+    - **The Guide reader has Back and Forward buttons in Wide View and the full-screen Guide.** They step through the sections you opened, and restore your scroll place. Alt+Left, Alt+Right and the mouse side buttons do the same.
+  - **Stat Code:**
+    - **A stat code bound write sets the number, and traits and the AI move it from there.** A code bound no longer hides trait changes. Deleting the code keeps the bounds. Saves keep the bounds they show.
+    - **Stat code can now change the value, min, max, and regen of its owner's other stats.** Write `stats.Health.value`, for example. Writes land in stat order, and the last one wins. A write to an unknown or switched-off stat is dropped.
+    - **The stat code editor accepts writes to other stats, and Test Code lists them.** `stats.Health.value = 1` no longer warns, and a misspelled stat name is underlined. Test Code shows each write with its stat name, field, and number.
+    - **A new Dice Roll With Consequences template rolls a d20, pins a placeholder, and changes two other stats.** Find it in the **Templates** menu of the **After the AI** box. A 1 halves one stat and a 20 adds 1 to another.
+    - **The Test Bench warns when two boxes of stat code write the same field of one stat.** The warning names the field and each box. It checks each owner on its own, so every entity's copy of a Blueprint stat counts on its own.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
   - **The World Editor's Content group now lists Entities first and Stats last.** The order is Entities, Locations, Traits, Stats on the side rail and the mobile Sections list.
 - **🛠️ Developer tooling**
@@ -54,6 +58,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
   - **Loading a save in game no longer shows stat changes from the turn before the load.** Your stats and every entity's stats start with no change shown.
   - **A dictionary entry's Whole Words checkbox now works with Regex keywords.** `wands?` no longer matches inside *wander*. Letters with accents now count as part of a word, so *caf* no longer matches inside *café*. Imported SillyTavern regex entries with whole words on now match whole words only.
+  - **The World Editor refuses a drag into Blueprints while something still reads the trait or stat.** That is a requirement, a stat change or toggle, or stat code. A note names the reader.
+  - **A click or Escape in the help window no longer closes a menu, popover, list or dialog below it.** A menu inside the help window still closes when you click elsewhere in it.
 
 ---
 
@@ -121,6 +127,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Player Name and Character Name chips line up with other chips, and the Values tab shows what they become.** Values shows each one locked, as Preview reads it, instead of an empty box that broke the line. The chips carry a pencil icon, so they no longer look like AI generate buttons.
   - **A supporter's profile image sits centered in its ring in comments and notifications.** The image no longer covers the bottom of the ring. Supporter and staff badges are the same height on every screen.
   - **A toast's close button and View Details link now work while a dialog is open.** Before, a click went through the toast to the dialog behind it.
+  - **The Open External Link confirm on a markdown link now works over a dialog.** Its buttons take your click, Esc closes only the confirm, and focus goes back to the link. It now matches the app's other confirms.
   - **The ring that undo and Take Me There draw around a field shows in full at a scroll area's edge.** The ring follows the field as it scrolls.
 - **🛠️ Developer tooling**
   - **The dev held-updates bar shows the full file paths in a themed tip, not a native tooltip.** The bar now runs in its own React root, so it still works after the app crashes.
