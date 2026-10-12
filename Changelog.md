@@ -37,12 +37,25 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **You can now read the Guide full screen from the help window.** Select **Open Guide** in the **⋮** menu, or the button beside it in the title bar. The window and the full screen show the same section, and Esc closes it.
     - **You can now open the wiki from the help window, on the page and heading you're reading.** Select **Open Wiki** in the **⋮** menu or the full-screen Guide. Check **Don't Ask Again** to skip the confirm, and turn it back on in General settings.
     - **The Guide reader has Back and Forward buttons in Wide View and the full-screen Guide.** They step through the sections you opened, and restore your scroll place. Alt+Left, Alt+Right and the mouse side buttons do the same.
+    - **The Formaquestion wiki page now covers Open Guide, Open Wiki, Back and Forward, and the Semantic Search card.** It adds steps for each, a title-bar row, a **General** settings row and a section on the card.
   - **Stat Code:**
     - **A stat code bound write sets the number, and traits and the AI move it from there.** A code bound no longer hides trait changes. Deleting the code keeps the bounds. Saves keep the bounds they show.
     - **Stat code can now change the value, min, max, and regen of its owner's other stats.** Write `stats.Health.value`, for example. Writes land in stat order, and the last one wins. A write to an unknown or switched-off stat is dropped.
     - **The stat code editor accepts writes to other stats, and Test Code lists them.** `stats.Health.value = 1` no longer warns, and a misspelled stat name is underlined. Test Code shows each write with its stat name, field, and number.
     - **A new Dice Roll With Consequences template rolls a d20, pins a placeholder, and changes two other stats.** Find it in the **Templates** menu of the **After the AI** box. A 1 halves one stat and a 20 adds 1 to another.
     - **The Test Bench warns when two boxes of stat code write the same field of one stat.** The warning names the field and each box. It checks each owner on its own, so every entity's copy of a Blueprint stat counts on its own.
+    - **A stat's code now keeps a value above its old max when other code or a trait raises that max.** A code min no longer drops below the authored min. The Test Bench warning skips writes inside strings and stats switched off, and reads a duplicate stat name as stat code does.
+  - **Persona:**
+    - **A chip's Header can now hold the Player Name built-in, in every format.** It reads your persona's name, or "the player" with no persona. The default prompts keep the plain "Player Character" heading, since the block opens with the name.
+    - **The AI's notes now list your world's player traits under Other Traits, after your persona.** A world with no player traits drops the section. Saved custom prompts keep their own headers and order.
+    - **The AI's notes now list your persona's own stats inside its block, and your world's player stats under Other Stats.** The **Persona** chip gains a **Stats** toggle. The choices prompt now reads your persona's summary, with its traits and stats.
+    - **Under Staged thinking, each character now plans its turn with its own stats in view.** Its planning request lists its stats after its background, as the narration sees them. It still never sees your stats.
+    - **The Test Bench's AI Context tab now lists a Persona block, before Stats and Traits.** It shows your Custom Persona entity's traits and stats as the AI reads them. A world with no Custom Persona entity shows it empty.
+  - **Chip Options:**
+    - **Selecting a placed chip now opens Chip Options, a centered dialog, in place of the small pop-out.** Prompt chips get a second pane, What the AI Reads. Long option lists are dropdowns, and help lines show as tooltips.
+  - **Stat Conditions:**
+    - **Test Bench warns when a trait requires a stat it changes, or a percent of a stat with no range.** A Condition on a stat its bearer lacks shows as an unresolved requirement.
+    - **The Availability tab can gate a trait on a stat, such as Rage >= 80.** Pick a stat from the **Requires** picker, then set the operator, the number and Raw or %. **Not** flips it.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
   - **The World Editor's Content group now lists Entities first and Stats last.** The order is Entities, Locations, Traits, Stats on the side rail and the mobile Sections list.
 - **🛠️ Developer tooling**
@@ -50,16 +63,36 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **`entity-stats-chip-probe.cli.ts` compares the Entities chip with its stats piece on and off.** It runs narration, planner and choices cases on Sedge Landing and reports uptake, leaks, choice contract and dialogue share.
     - **`entity-stats-probe.cli.ts` names each missed and invented change, and tests stat prompts from any git ref.** The `S0` arm sends the stat prompts as committed at `--s0-ref`. A cell table lists each case's missed and invented changes per arm.
     - **`persona-stats-chip-probe.cli.ts` compares the Stats chip with and without the played persona's stats.** It runs narration, storyboard and choices cases on Sedge Landing, with a name clash, and reports uptake, leaks and numbered names.
+  - **Stat Conditions:**
+    - **Trait Availability rules can compare a stat to a number in world and card JSON.** Six operators, raw or percent of the span, any bearer. Setup reads each stat's authored start; the editor comes later.
+    - **Stat-gated traits now turn off and return in play as their stat crosses the threshold.** Every settle in a turn reads one stat snapshot, taken after AI changes, regen, starvation and stat code. A trait's own effects never flip it back that turn. Hand switch-offs stay off.
+  - **Visibility Rules:**
+    - **Gallery images in world and card JSON are now objects that can carry a Visibility rule.** Each `images` element is `{ data, requires? }`, and string galleries migrate on load. A card's `extraImages` follow, and `primaryImageRequires` holds slot 0's rule. Nothing evaluates the rule yet.
   - **`entity-stats-probe.cli.ts` compares three request shapes for entity stats against today's stat pass.** One call with text lines, one call per entity, and one call with a JSON schema run on Sedge Landing cases with shared stat names. It reports exact replies, misses, invented and misattributed changes, latency and tokens.
+  - **The player name header probe compares the narration prompt with and without the player's name in its persona heading.** It scores name leaks and stat tabulation on the default endpoint.
+- **⚙️ Backend**
+  - **Request Anatomy:**
+    - **Digests and diaries now show their Request Anatomy in the AI-context viewer.** The Background Pass Queue builds them from the same pass records as a live turn, so each request is labeled.
+    - **Re-rolled choices and stats now show their Request Anatomy in the AI-context viewer.** A re-roll builds its request from the same pass record as a live turn, so it sends the same prompt and cap.
 
 #### 🔧 Fixed
 
 - **👤 User-facing**
+  - **Formaquestion:**
+    - **With Semantic Search on, Formaquestion's Ask now leaves out weak meaning matches, so answers stay on topic.** A weak match took the place of a better section and could send Take Me There to the wrong screen.
+    - **The placeholder and tag suggestion lists of an editor field no longer cover the help window.** A click where a list and the help window overlap now reaches the help window.
   - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
   - **Loading a save in game no longer shows stat changes from the turn before the load.** Your stats and every entity's stats start with no change shown.
   - **A dictionary entry's Whole Words checkbox now works with Regex keywords.** `wands?` no longer matches inside *wander*. Letters with accents now count as part of a word, so *caf* no longer matches inside *café*. Imported SillyTavern regex entries with whole words on now match whole words only.
   - **The World Editor refuses a drag into Blueprints while something still reads the trait or stat.** That is a requirement, a stat change or toggle, or stat code. A note names the reader.
   - **A click or Escape in the help window no longer closes a menu, popover, list or dialog below it.** A menu inside the help window still closes when you click elsewhere in it.
+  - **Regenerate Memory and a character's Regenerate wait for background passes, with a spinner you can cancel.** Each button waits its turn instead of staying unavailable or racing a pass. Leaving the game or loading a save also stops them.
+- **⚙️ Backend**
+  - **Background Pass Queue:**
+    - **Backfilled digests and character descriptions now run oldest turn first.** The oldest turn leaves the context window first. In serial mode, a new character can wait behind older unknown names.
+    - **Background passes now wait while a scene render runs.** A pass no longer competes with the image server for one graphics card. It starts again when the render ends.
+    - **Background passes between turns follow Concurrent Requests, and a failing pass no longer stalls the ones behind it.** With the setting off they run one at a time, and with it on they run together. Leaving the game or loading a save stops a running pass.
+    - **A new character's diary now carries its description, and a name that never becomes a character gets no diary.** Descriptions and diaries run in the background queue, and the status bar shows "Describing character…". A short name like "Aldric" now finds "Sergeant Aldric" for its diary.
 
 ---
 
