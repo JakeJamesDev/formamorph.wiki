@@ -195,7 +195,7 @@ Turn on **Show Reasoning** to read what a mode wrote.
 |---|---|
 | **Time in Memory** | Shows when **Memory Summaries** is on. Marks each memory with when it happened, such as day and time of day. Without it, the AI guesses how long ago things were. |
 | **Measured Clock** | Lets the events of each turn set how much story time passes. Without it, each action takes the **Time Per Turn**. Adds one small request per turn. |
-| **Time Per Turn** | Shows when **Measured Clock** is off. The story time each turn adds: `1h` by default, or `0`, `5m`, `2h`, `1d`. `0` holds the clock still. |
+| **Time Per Turn** | Shows when **Measured Clock** is off. The story time each turn adds, as an amount and a unit (minutes, hours, days or weeks). The default is 1 hour. Enter 0 to hold the clock still. |
 
 See [When Each Memory Happened](Memory#when-each-memory-happened).
 
@@ -306,7 +306,7 @@ Saves, the Authoring Tour, and stored data. To back up your worlds, saves, libra
 
 ### Saves
 
-**Autosave** saves after every turn, named by turn. It never changes your own saves. **Autosaves Kept** sets how many autosaves each world keeps; it starts at one, and a new turn replaces the oldest. Lowering it shows a red warning while Settings is open: each world's oldest extras are deleted on its next autosave. Autosaves show under **Load Game** with an **Auto** tag. Autosave starts after the opening scene.
+**Autosave** saves after every turn, named by turn. It never changes your own saves. **Autosaves Kept** sets how many autosaves each world keeps; it starts at one, and a new turn replaces the oldest, and **Re-generate** replaces its turn's autosave. Lowering it shows a red warning while Settings is open: each world's oldest extras are deleted on its next autosave. Autosaves show under **Load Game** with an **Auto** tag. Autosave starts after the opening scene.
 
 ### Authoring
 

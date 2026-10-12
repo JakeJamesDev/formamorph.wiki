@@ -53,13 +53,22 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Test Bench's AI Context tab now lists a Persona block, before Stats and Traits.** It shows your Custom Persona entity's traits and stats as the AI reads them. A world with no Custom Persona entity shows it empty.
   - **Chip Options:**
     - **Selecting a placed chip now opens Chip Options, a centered dialog, in place of the small pop-out.** Prompt chips get a second pane, What the AI Reads. Long option lists are dropdowns, and help lines show as tooltips.
+    - **The Entities and Persona chips' Chip Options now have Only With, Include and Stat Detail rows.** Only With keeps entities that own stats or traits. Include turns each entity's traits and stats on or off. Stat Detail picks Range, Descriptor and Description.
+    - **A filter icon now shows after the label of an Entities or Persona chip that uses Only With.** Hover the icon to read the picks, such as "Only With Stats or Traits". The label does not change.
+    - **The What the AI Reads pane in Chip Options now shows the chip's value as the prompt sends it.** It updates on every pick. The Header, Prepend and Append show dimmed.
   - **Stat Conditions:**
     - **Test Bench warns when a trait requires a stat it changes, or a percent of a stat with no range.** A Condition on a stat its bearer lacks shows as an unresolved requirement.
     - **The Availability tab can gate a trait on a stat, such as Rage >= 80.** Pick a stat from the **Requires** picker, then set the operator, the number and Raw or %. **Not** flips it.
+  - **Visibility Rules:**
+    - **Test Bench warns when an image's Visibility rule names something missing, or when every image of an entity can hide.** The message names the entity and the image position. A pair of images that are a Condition and its Not never hides.
+    - **Each gallery image now has a cog that sets its Visibility rule.** A badge marks an image with a rule, and a "Shown while" line reads it under the framed image. The primary image warns that it ignores its rule outside play.
+    - **An entity's image in play now follows its Visibility rules as the story changes.** The panel, zoom viewer and persona row show the first visible image and page through visible images only. A past turn shows that turn's images.
+    - **The wiki and help window now explain Visibility rules and stat Conditions.** Ask how to show a portrait only when hurt. Take Me There opens the entity's Profile tab and a trait's Availability tab.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
   - **The World Editor's Content group now lists Entities first and Stats last.** The order is Entities, Locations, Traits, Stats on the side rail and the mobile Sections list.
-  - **A new Time Per Turn setting sets the story time each turn adds while Measured Clock is off.** It's under **Output** → **Time**. The default stays one hour. Type `0` to hold the clock still, or a span such as `5m`, `2h` or `1d`. The Time section now shows without Memory Summaries; only Time in Memory needs them.
-  - **A new Autosaves Kept setting keeps the last few autosaves for each world, named by turn.** It's under **Data** → **Saves**, and starts at one, as before. Each turn adds an autosave until the world has that many, then replaces the oldest. Lowering it removes the oldest extras on the next autosave.
+  - **A new Time Per Turn setting sets the story time each turn adds while Measured Clock is off.** It's under **Output** → **Time**, one hour by default. Enter an amount and pick a unit, or enter 0 to hold the clock still. The Time section now shows without Memory Summaries; only Time in Memory needs them.
+  - **The stat panel's Regen field now takes a unit, so a stat can regen 1 per day.** Pick **Minute**, **Hour**, **Day** or **Week** beside the number. Hour is the default, so existing stats don't change. Initial Value is now **Base Value** and comes first in the row, since traits can still change where a stat starts.
+  - **A new Autosaves Kept setting keeps the last few autosaves for each world, named by turn.** It's under **Data** → **Saves**, and starts at one, as before. Each turn adds an autosave until the world has that many, then replaces the oldest. A re-generate replaces its turn's autosave.
 - **🛠️ Developer tooling**
   - **Entity Stats:**
     - **`entity-stats-chip-probe.cli.ts` compares the Entities chip with its stats piece on and off.** It runs narration, planner and choices cases on Sedge Landing and reports uptake, leaks, choice contract and dialogue share.
