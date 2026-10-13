@@ -20,7 +20,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Entity Stats:**
     - **Entities can own stats, set on a Stats tab in the entity panel in Advanced mode.** The tab works like the Stats tab, with the same search, **+** menu and stat fields. Stats save and export with the world.
     - **Stats now go in groups on the Stats tab and on each entity's Stats tab.** Groups nest, reorder and take a description. The stat panel shows each group as a collapsible heading. Clear **Show Heading to AI** on a trait or stat group to group only for yourself.
-    - **Entity stats change during play: regen and both code boxes run each turn for every entity, present or not.** A save keeps the values. Stat code reads any entity's stats through `entities.Bram.stats`, read-only, and an entity stat's own code reads its owner's stats as `stats`.
+    - **Entity stats change during play: regen and both code boxes run each turn for every entity, present or not.** A save keeps the values.
     - **The AI now updates every entity's stats with yours, in blocks for your persona, each entity and loose world stats.** Bundled worlds give their player stats and traits to a Custom Persona. An older save of a bundled world shows both stat sets and loses its trait picks until a new game.
     - **The Stats tab shows the selected entity's stats under yours, with a picker at the top.** Pick an entity, or **(None)** to hide the section. Each entity stat shows its change this turn with the same timing as yours. Hidden stats stay hidden.
     - **The Entities chip sends each present entity's stats, in their groups, to the AI.** The **Include** row in the chip's Chip Options turns it off. Stats are on for the Here and In Scene scopes and off for Sub-Locations and Reachable until you turn them on, with Full or Summary content.
@@ -30,12 +30,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Your played entity's stats now join yours in the stat panel, the AI's stat updates and the Stats chip.** A stat that shares an earlier stat's name stays separate and reads with a number, such as "Trust (2)". Each entity keeps its values when you switch persona.
     - **Library characters keep their stats on a character card, and the library editor has a Stats tab.** The card carries stats, stat groups and stat links, and a library character then acts like an authored entity. A link stays dormant until a world has its Blueprint.
     - **A refused stat request falls back to stat-change lines in your preset's style, updating your persona's and loose stats only.** Simple and XML presets used to send the JSON prompt there. Custom prompts and a world's own Stats prompt go as written.
-    - **The Variable menu and Templates in an entity stat's code pick from the entity's stats and the world's stats.** An **Owner** group holds `owner`. A template's stat slot picks either list and inserts `owner.stats[...]` or `stats[...]`.
-    - **Stat code can now write the value, min, max and regen of any stat, whoever owns it.** Use `stats`, `owner.stats`, `entities.Bram.stats` or `persona.stats`. All code reads the stats from before any code ran. Writes apply in owner order: loose world stats, world entities, library entities. The last write wins. Writes to missing or switched-off stats do nothing.
-    - **Test Code lists a stat code write to any owner's stat and names every write it dropped.** An entity stat's box runs with its entity as `owner`, and a Blueprint stat's with its group's stats. Formaquestion's code test finds both.
-    - **The Issues tab checks stat code on every owner: world stats, entity stats and Blueprints.** It warns when two boxes write one field of a stat, whoever owns them, and it checks each stat name against the stats of its owner.
-    - **The stat code editor now completes and checks `owner.stats` and the world's `stats`.** A write to value, min, max or regen raises no warning on any stat. The editor underlines a stat name that doesn't exist.
-    - **The Stat Code Guide and Formaquestion now explain `owner`, the world's `stats` and writes to any stat.** The guide gains an Owner section, the owner order and a Blueprint write note. The Code tab help matches.
+    - **Stat code now reads and writes any stat, and `owner` holds the entity that owns the stat.** `stats` is the world's stats in every box. Reach the others through `owner.stats`, `entities.Bram.stats` or `persona.stats`. Writes apply in owner order, and the last one wins. A dropped write is reported.
+    - **Stat code tools now follow `owner` and writes to any stat: the editor, Test Code, Issues, renames and the guide.** The Variable menu and templates pick owner or world stats. Test Code lists every write and drop. Renaming a stat updates the code in every box. The Stat Code Guide has an Owner section.
   - **Formaquestion:**
     - **A card on the first open of Formaquestion offers Semantic Search, with Turn On and No Thanks.** Turn On downloads a small model once and shows its progress. A model already on your device turns Semantic Search on with no card.
     - **The Formaquestion Search tab finds guide sections by meaning while Semantic Search is on.** Word matches show at once, and meaning matches join them when you stop typing. Until the model is on your device, the tab uses words alone.
@@ -46,10 +42,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Formaquestion wiki page now covers Open Guide, Open Wiki, Back and Forward, and the Semantic Search card.** It adds steps for each, a title-bar row, a **General** settings row and a section on the card.
   - **Stat Code:**
     - **A stat code bound write sets the number, and traits and the AI move it from there.** A code bound no longer hides trait changes. Deleting the code keeps the bounds. Saves keep the bounds they show.
-    - **Stat code can now change the value, min, max, and regen of its owner's other stats.** Write `stats.Health.value`, for example. Writes land in stat order, and the last one wins. A write to an unknown or switched-off stat is dropped.
-    - **The stat code editor accepts writes to other stats, and Test Code lists them.** `stats.Health.value = 1` no longer warns, and a misspelled stat name is underlined. Test Code shows each write with its stat name, field, and number.
     - **A new Dice Roll With Consequences template rolls a d20, pins a placeholder, and changes two other stats.** Find it in the **Templates** menu of the **After the AI** box. A 1 halves one stat and a 20 adds 1 to another.
-    - **The Test Bench warns when two boxes of stat code write the same field of one stat.** The warning names the field and each box. It checks each owner on its own, so every entity's copy of a Blueprint stat counts on its own.
     - **A stat's code now keeps a value above its old max when other code or a trait raises that max.** A code min no longer drops below the authored min. The Test Bench warning skips writes inside strings and stats switched off, and reads a duplicate stat name as stat code does.
   - **Persona:**
     - **A chip's Header can now hold the Player Name built-in, in every format.** It reads your persona's name, or "the player" with no persona. The default prompts keep the plain "Player Character" heading, since the block opens with the name.
@@ -66,6 +59,17 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Each gallery image now has a cog that sets its Visibility rule.** A badge marks an image with a rule, and a "Shown while" line reads it under the framed image. The primary image warns that it ignores its rule outside play.
     - **An entity's image in play now follows its Visibility rules as the story changes.** The panel, zoom viewer and persona row show the first visible image and page through visible images only. A past turn shows that turn's images.
     - **The wiki and help window now explain Visibility rules and stat Conditions.** Ask how to show a portrait only when hurt. Take Me There opens the entity's Profile tab and a trait's Availability tab.
+  - **Code Hover Cards:**
+    - **Hovering a name in stat code, a Tool script or the template editor now shows a card that explains it.** The card shows the name's kind, path and type, a Writable, Read-Only or Writable After This Run badge, and its description. The first Escape closes the card, and the next one leaves full screen.
+    - **The Variable menu and the Tool script reference now state whether each field is writable or read-only.** Help lines for stat code, Tool script and completion names also follow one writing style.
+    - **The code editor's completion list now shows the same card as hover beside the selected option.** The card shows the name's kind, path, type, access badge and description. Options with no card keep their info line.
+    - **Press Ctrl+K Ctrl+I in a code box to open the card for the name at the caret.** Tapping a name on a touch screen opens it after a short pause. Typing closes it, and a screen reader announces a card opened from the keyboard.
+    - **A stat's hover card in stat code now shows its range, start value, regen, owner and who sees it.** A Link's card shows its own Overrides. Cards on `self` and `owner` name this box's stat and owner, and a Blueprint stat's card lists its bearers.
+    - **Hovering a declared name or template slot in the code editor now shows a card.** A declared name shows its kind and a Go to Line link. A slot shows its type and default.
+    - **Hover cards in stat code now show a trait's requirements and effects, and a placeholder's values and weights.** Entity, dictionary and `persona` cards list what they hold. Faded values never roll. Completion offers the owner's traits and placeholders after `owner`.
+    - **A hover card in a stat's code now has Open, which jumps to the item in the World Editor.** An entity's own stat or trait opens on that entity's Stats or Traits tab with its row selected. Open leaves full screen first. The template dialog, the Tool editor and the library editor show no Open.
+    - **A code error with a near name now offers a fix, such as Change to Health for `stats.Helth`.** Click it in the error card or press Ctrl+. at the caret. In full screen, a lightbulb beside the line lists the fixes.
+    - **A hover card on `self`, `stats`, `clock` and the other code globals now has Read in the Guide.** It opens the global's section. Tool script globals link to new headings in the Tools doc.
   - **Selecting a placed chip now opens Chip Options, a dialog that shows what the AI reads as you pick.** Entities and Persona chips gain **Only With**, **Include** and **Stat Detail** rows, and a filter icon when Only With is on. Those picks show as raw text in older versions.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
   - **The World Editor's Content group now lists Entities first and Stats last.** The order is Entities, Locations, Traits, Stats on the side rail and the mobile Sections list.
@@ -101,6 +105,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Regenerate Memory and a character's Regenerate wait for background passes, with a spinner you can cancel.** Each button waits its turn instead of staying unavailable or racing a pass. Leaving the game or loading a save also stops them.
   - **An image request that can't reach the image server now names the server and what to check.** The toast's Fix Connection link opens that server's setup guide. Before, it showed only "Failed to fetch". A dropped connection while ComfyUI draws no longer stops the image.
   - **The World Editor's Auto Save setting is now Autosave, the name the game's saves use.** The Save menu, Settings, the unsaved-changes prompt and the Guide all say **Autosave** and **Autosave Pause**.
+  - **Code completion now lists members after owner traits and after chains with spaces or `?.`, and nothing in comments.** `owner.traits.Brave.` lists the trait's fields. `stats . Health .` and `scene?.location.` list their members.
+  - **Escape in a code box inside a dialog now closes only the completion list.** The next Escape closes the dialog, as before.
+  - **A prompt routed to an endpoint now uses that endpoint's detected context window in game.** Before, it could fall back to 10,750 tokens while Settings showed the right size. A server you start after Formamorph is now found within two minutes.
+  - **Community Creations thumbnails now show in browsers that can't cache them, such as Safari.** When the thumbnail cache fails, the image loads straight from the server. Before, the card showed its placeholder.
 - **⚙️ Backend**
   - **Background Pass Queue:**
     - **Backfilled digests and character descriptions now run oldest turn first.** The oldest turn leaves the context window first. In serial mode, a new character can wait behind older unknown names.
@@ -176,6 +184,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **A toast's close button and View Details link now work while a dialog is open.** Before, a click went through the toast to the dialog behind it.
   - **The Open External Link confirm on a markdown link now works over a dialog.** Its buttons take your click, Esc closes only the confirm, and focus goes back to the link. It now matches the app's other confirms.
   - **The ring that undo and Take Me There draw around a field shows in full at a scroll area's edge.** The ring follows the field as it scrolls.
+  - **On Novita, GLM-5.3 and GLM-5.3 Flash now get room to think on prompts with Native Reasoning off.** These models always think and ignore Novita's off switch. Short passes such as Location Change no longer fail with "The model reached its token limit before it wrote an answer." They use the prompt's kept strength.
 - **🛠️ Developer tooling**
   - **The dev held-updates bar shows the full file paths in a themed tip, not a native tooltip.** The bar now runs in its own React root, so it still works after the app crashes.
 
