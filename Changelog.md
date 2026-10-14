@@ -76,6 +76,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Traits and Stats tabs now list global traits and stats under a Global heading.** Your persona's stats stay under its own name.
     - **A trait requirement that names a global trait, group or stat now checks global scope from any owner's trait.** **You** reads the played entity and is unmet with none. **Same Owner** on a global trait never reads the persona's traits, and the Test Bench warns on that row. The picker lists **Global Stats** with no owner.
     - **The AI now reads global traits and stats under Global headings, before your persona's block.** Your persona's block holds the stats and traits of every entity you play. Under a library persona, that includes the Custom Persona entity. Saved custom prompts keep their own headers and order.
+    - **The trait editor now lets any entity's trait change a global stat, played or not.** Stat rows have a **Global** group on every entity. A row acts once for each entity that holds the trait.
+    - **The wiki and help window now say global stats, global traits and persona stats.** The Glossary and the Traits, Stats, Persona, World Format and Stat Code pages explain the split and its gate change. Ask the help window about a city stat.
   - **The World Editor now says Owner, not Bearer, for the entity or dictionary that holds a trait, stat or placeholder.** The picker says **Same Owner**, and hover cards show one Owners row. World files save a requirement's owner under `owner`; files with `bearer` still load. Apps from v3.1 and v3.2 misread these requirements until they update.
   - **Selecting a placed chip now opens Chip Options, a dialog that shows what the AI reads as you pick.** Entities and Persona chips gain **Only With**, **Include** and **Stat Detail** rows, and a filter icon when Only With is on. Those picks show as raw text in older versions.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
@@ -103,6 +105,12 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Global Scope:**
     - **Saves now write global stats and global traits under their own names.** Older saves load with the same values. Apps on v3.1 to v3.2 load a new save without them.
 
+#### ➖ Removed
+
+- **🛠️ Developer tooling**
+  - **Global Scope Split:**
+    - **Code now holds global stats and traits in their own `global` slot, with no player owner key standing in.** Gates, the trait runtime, stat requests and stat change chips read the slot beside the entity owners. Code names say global where they said player.
+
 #### 🔧 Fixed
 
 - **👤 User-facing**
@@ -111,6 +119,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The placeholder and tag suggestion lists of an editor field no longer cover the help window.** A click where a list and the help window overlap now reaches the help window.
   - **Global Scope Split:**
     - **Stat code hover cards and the Stat Code Guide now say global stats.** A global trait's card reads `(global trait)` and drops its Owners row.
+    - **The Test Bench, Enter World preview, card import and hover cards no longer treat global scope as your persona's.** A persona trait picked as the Test Bench PC moves the persona's stats. Entity stats that share an id with a global stat keep their own rows. A card's **You** Condition binds to the played entity's stats.
   - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
   - **Loading a save in game no longer shows stat changes from the turn before the load.** Your stats and every entity's stats start with no change shown.
   - **A dictionary entry's Whole Words checkbox now works with Regex keywords.** `wands?` no longer matches inside *wander*. Letters with accents now count as part of a word, so *caf* no longer matches inside *café*. Imported SillyTavern regex entries with whole words on now match whole words only.
