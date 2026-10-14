@@ -24,7 +24,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The AI now updates every entity's stats with yours, in blocks for your persona, each entity and loose world stats.** Bundled worlds give their player stats and traits to a Custom Persona. An older save of a bundled world shows both stat sets and loses its trait picks until a new game.
     - **The Stats tab shows the selected entity's stats under yours, with a picker at the top.** Pick an entity, or **(None)** to hide the section. Each entity stat shows its change this turn with the same timing as yours. Hidden stats stay hidden.
     - **The Entities chip sends each present entity's stats, in their groups, to the AI.** The **Include** row in the chip's Chip Options turns it off. Stats are on for the Here and In Scene scopes and off for Sub-Locations and Reachable until you turn them on, with Full or Summary content.
-    - **An entity's own traits and trait links now change its own stats, in the World Editor and in play.** They never change the player's stats. The Issues tab warns about a change to a stat the entity doesn't own, and the Test Bench lists each entity's starting stats.
+    - **An entity's own traits and trait links now change its own stats, in the World Editor and in play.** They never change the player's stats. The Issues tab warns about a change to a stat the entity doesn't own. The Test Bench lists each entity's starting stats, and world setup lists each trait's stat changes.
     - **An entity stat's Body Sliders now shape that entity's own 3D model in play.** The picker lists the entity model's sliders. The entity view, its model window and the entity card show the stats of the turn on screen.
     - **The Stats tab shows a node for each entity that owns stats, and Blueprints give one stat to many entities.** Drag stats and groups between owners, or drop a Blueprint on an entity to link it. **Link Stat** and **Link To…** follow the Blueprint live; **Detach** makes it the entity's own. A note explains a refused move.
     - **Your played entity's stats now join yours in the stat panel, the AI's stat updates and the Stats chip.** A stat that shares an earlier stat's name stays separate and reads with a number, such as "Trust (2)". Each entity keeps its values when you switch persona.
@@ -71,6 +71,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A hover card on `self`, `stats`, `clock` and the other code globals now has Read in the Guide.** It opens the global's section. Tool script globals link to new headings in the Tools doc.
     - **Hover cards in stat code now have Find All Uses, listing every line that uses that exact item.** It works for stats, traits, placeholders, entities and dictionaries. Each row names the box and line, and a click opens that box at the line. Same-named items on other owners stay out.
     - **Hover cards on `persona` and Blueprint `owner` names now show the item each reached entity holds.** Where those entities hold different items, the card lists only the entities. With one playable entity, a `persona.stats` card shows that entity's own values.
+  - **Global Scope Split:**
+    - **World, character and library files now store a trait stat row's target as `global`.** Files with `player` load as `global`. A requirement that names a global item drops its stored owner. New exports write `global`, so apps older than this change misread those rows.
+    - **The Traits and Stats tabs now list global traits and stats under a Global heading.** Your persona's stats stay under its own name.
+    - **A trait requirement that names a global trait, group or stat now checks global scope from any owner's trait.** **You** reads the played entity and is unmet with none. **Same Owner** on a global trait never reads the persona's traits, and the Test Bench warns on that row. The picker lists **Global Stats** with no owner.
+    - **The AI now reads global traits and stats under Global headings, before your persona's block.** Your persona's block holds the stats and traits of every entity you play. Under a library persona, that includes the Custom Persona entity. Saved custom prompts keep their own headers and order.
   - **The World Editor now says Owner, not Bearer, for the entity or dictionary that holds a trait, stat or placeholder.** The picker says **Same Owner**, and hover cards show one Owners row. World files save a requirement's owner under `owner`; files with `bearer` still load. Apps from v3.1 and v3.2 misread these requirements until they update.
   - **Selecting a placed chip now opens Chip Options, a dialog that shows what the AI reads as you pick.** Entities and Persona chips gain **Only With**, **Include** and **Stat Detail** rows, and a filter icon when Only With is on. Those picks show as raw text in older versions.
   - **The AI now updates your stats with fewer wrong-direction and made-up changes.** It answers with a change for every stat, 0 included. An endpoint that can't take that format gets the old reply style, and the AI context viewer notes it.
@@ -95,6 +100,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Request Anatomy:**
     - **Digests and diaries now show their Request Anatomy in the AI-context viewer.** The Background Pass Queue builds them from the same pass records as a live turn, so each request is labeled.
     - **Re-rolled choices and stats now show their Request Anatomy in the AI-context viewer.** A re-roll builds its request from the same pass record as a live turn, so it sends the same prompt and cap.
+  - **Global Scope:**
+    - **Saves now write global stats and global traits under their own names.** Older saves load with the same values. Apps on v3.1 to v3.2 load a new save without them.
 
 #### 🔧 Fixed
 
@@ -102,6 +109,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Formaquestion:**
     - **With Semantic Search on, Formaquestion's Ask now leaves out weak meaning matches, so answers stay on topic.** A weak match took the place of a better section and could send Take Me There to the wrong screen.
     - **The placeholder and tag suggestion lists of an editor field no longer cover the help window.** A click where a list and the help window overlap now reaches the help window.
+  - **Global Scope Split:**
+    - **Stat code hover cards and the Stat Code Guide now say global stats.** A global trait's card reads `(global trait)` and drops its Owners row.
   - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
   - **Loading a save in game no longer shows stat changes from the turn before the load.** Your stats and every entity's stats start with no change shown.
   - **A dictionary entry's Whole Words checkbox now works with Regex keywords.** `wands?` no longer matches inside *wander*. Letters with accents now count as part of a word, so *caf* no longer matches inside *café*. Imported SillyTavern regex entries with whole words on now match whole words only.
