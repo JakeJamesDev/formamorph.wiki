@@ -19,10 +19,17 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **👤 User-facing**
   - **Scripts:**
     - **A world option, Strip Links And Images, sends past narration without markdown links and images.** A link becomes its text and an image goes. It covers the last story, memory digests, diary entries and recall results, never your authored text. New worlds start with it on; older worlds keep it off.
-  - **ComfyUI's Model row shows the model a workflow loads itself.** A workflow without `%ckpt%` ignores the Model setting, so the row shows its own model file, grayed out.
-  - **ComfyUI's File Name setting saves images under folders by world and subject.** The pattern takes `{world}`, `{subject}`, `{turn}` and `{preset}`, and defaults to `formamorph/{world}/{subject}`. A custom workflow takes it where its save node's prefix is `%prefix%`.
-  - **Buttons that send an AI request now say in their tooltip where it goes.** **Send**, **Re-generate**, the turn's More items, **Re-generate Choices** and the World Editor's generate buttons add a line such as *Sends to GLM 5.3 · glm-5.3*. A prompt set to another endpoint names that one.
-  - **Each text endpoint has Extra Parameters: a JSON object added to every request sent to it.** It sits under **Advanced** in the endpoint editor and wins over the app's own fields, so you can send a vendor's reasoning switch, `top_a` or `chat_template_kwargs`. It can't replace `model`, `messages` or `stream`.
+    - **A script with the At Game Start timing runs once before a new game's opening.** Its writes shape the opening prompt. Loading a save never runs it, and a regenerated page one on a save skips it.
+    - **A During AI Output script rewrites each narration sentence as it completes.** Assign `narration.sentence` or return a string. The reveal, read-aloud, save and next request all carry the rewrite. Stat writes sum across sentences and land with the After batch.
+    - **A script can now ask the player a question with `player.ask`, `player.confirm` or `player.askText`.** The script waits for the answer with no `await`. Closing the prompt fails that script and drops its writes. `player.tell` and `player.toast` show the player a message. During AI Output refuses every `player` call.
+    - **A During AI Output script now reads `narration.sent` and `narration.buffered`.** `sent` lists the sentences already on screen, and `buffered` the ones waiting to show. With such a script in the world, the narration reveal shows only complete sentences.
+    - **Test Code and the Test Bench now run every script timing and show its prompts in the editor.** A During AI Output box takes a Sample Sentence and shows the rewrite. Findings name each script by its name, or owner and timing. The two-writer warning counts one timing only.
+    - **Script prompts now show as a line under the narration, in play and in the editor.** Pick a pill, the dropdown or the text field, then OK where shown. Cancel or Escape closes it. A `player.tell` stays with its turn, survives save and load, and never reaches the AI.
+  - **Image Generation:**
+    - **ComfyUI's Model row shows the model a workflow loads itself.** A workflow without `%ckpt%` ignores the Model setting, so the row shows its own model file, grayed out.
+    - **ComfyUI's File Name setting sets the folders and name for each saved image.** By default, images go in `formamorph/<world>/`, named for their entity, location or turn. A `/` in the pattern makes a folder. A custom workflow needs `%prefix%` in its save node.
+  - **Buttons and menu items that send an AI request now show which endpoint gets it.** **Send** and the World Editor's generate buttons show it in their tooltip. **Re-generate Narration**, **Re-generate Stats**, **Re-generate Choices** and **Write Scene Tags** show it as a second line in the More and right-click menus.
+  - **Each text endpoint has Extra Parameters: a JSON object added to every request sent to it.** A field the app sets for a request wins. You can't set `model`, `messages`, `stream`, `tools`, `tool_choice`, `response_format`, `n` or `stop`. If the text has an error, requests go out without it.
 
 #### 🔧 Fixed
 
@@ -30,8 +37,15 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **ComfyUI with an empty Model now uses the first checkpoint the server lists.** It used to send an empty checkpoint name, which ComfyUI rejects. The Model placeholder says which one is used.
   - **Drifted Copies:**
     - **Duplicating a location from the filtered list now gives the copy its own Unique chip rolls.** The copy no longer shares the source's values, the same as in the tree.
+    - **Signed out, the app no longer sends a login token with community requests.** Every community service now shows the server's own error text. The world list and comment list used to hide it.
   - **Deleting an entity, trait, location or placeholder group keeps your item order.** The group's items take its place in the list.
   - **Arrange on the location canvas no longer freezes on a world whose locations hold each other in a loop.** Every walk up the location, group and placeholder trees now stops at a loop.
+  - **World music or ambient sound your browser can't play now stays silent instead of showing an error.** This covers a new game, a loaded save and a move to a new location.
+  - **The world library now opens when one stored world can't be read.** An unreadable world stopped the library's one-time update, with the error "Cannot read properties of null", on every launch. The update now skips that world.
+  - **Models that always reason now have room to answer small prompts like Location Change.** Each strength gives a fixed thinking room, from Minimal at 128 tokens to Max at 16,384. Max Output limits only the answer, so turning it off no longer shrinks the room.
+  - **With Max Output off, models that take a thinking budget now get the strength's thinking room as that budget.** Before, no budget went out, so the model could think without a limit. Minimal, Low and High give 128, 1,024 and 4,096 tokens.
+  - **On a llama.cpp server, a model whose thought loops now stops thinking and writes its answer.** Each request sends the strength's thinking room as the server's reasoning budget. Switching Native Reasoning off now stops thinking for every model.
+  - **A cut thought now says the model used all its thinking room before it wrote an answer.** Error Details list the Thinking Room and its strength beside `max_tokens`, for a call that had a room.
 
 ---
 

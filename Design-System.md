@@ -534,6 +534,42 @@ The live reference uses the production menu against the production entity card f
 
 Tile Size, Add To Group, Create New Group, Remove From Group, Check for Updates, Set as Default Persona, Clear Default Persona, Default, Delete, Delete Character, Cancel, and Confirm reuse production copy so the reference and Main Menu cannot drift. The confirmation says “character” where the terminology rule says “entity”; the reference keeps it for parity. Reuse does not certify those labels or the confirmation as fully ASD-STE100 compliant. In particular, the existing Delete label remains unchanged for production parity; this ticket does not perform the app-wide terminology decision that would be required before replacing it.
 
+### Item detail line
+
+**Use it when** an item's action goes somewhere the player may not expect. Today that is an AI request: the line names the endpoint that gets it.
+
+**Composition:**
+
+- The label comes first. A muted line in the meta size sits under it: "Sends to Default · default".
+- The line truncates on one row. The menu keeps its width.
+- Items with nothing to add keep one line. Do not add a blank second line to line them up.
+- The line is described, not named. The item's `aria-label` is the label alone, and `aria-description` carries the line.
+- A button has no room for the line, so its tooltip shows it under the label instead. Send and the World Editor's generate buttons do this.
+
+**Production mapping:**
+
+| Need | Component |
+| --- | --- |
+| The two-line item, its accessible name and description, and the tooltip on the row buttons | `BubbleMenu` and `BubbleActionButton` in [`BubbleMenu.tsx`](../src/components/game/BubbleMenu.tsx) |
+| Which actions send a request, and the line on each | `request` and `withEndpoints` in [`bubbleActions.ts`](../src/lib/bubbleActions.ts) |
+| The line's text | `endpointTipLine` in [`endpointTip.ts`](../src/lib/endpointTip.ts) |
+| The endpoint each request kind resolves to | `useEndpointTip` in [`useEndpointTip.ts`](../src/lib/useEndpointTip.ts) |
+| Isolated reference, on the Context Menu tab's Item Detail Line view | [`MenuDetailLineReference.tsx`](../src/components/design-system/MenuDetailLineReference.tsx) |
+
+Re-generate Narration, Re-generate Stats, Re-generate Choices, and Write Scene Tags carry the line, in the turn's More menu and its right-click menu.
+
+**States:**
+
+| State | Treatment |
+| --- | --- |
+| Long preset or model name | The line truncates with an ellipsis. The full text stays in `aria-description`. |
+| Model same as the preset name | The line names the preset once: "Sends to GLM 5.3". |
+| Demo AI | The preset is Default and the model is default, so the line is "Sends to Default · default". |
+| Disabled | The line dims with its label. |
+| Destructive | No destructive item sends a request today, so none carries a line. |
+
+**Writing review:** the line follows STE. It is one fixed form, "Sends to <preset> · <model>", with the preset and model names in their own spelling. It never explains the request or repeats the label.
+
 ## Pattern: Compact Selection Lists
 
 **Purpose:** Choose one destination from a simple list without reserving room for absent controls.
@@ -1193,6 +1229,67 @@ The live reference renders the production card, plate, action line, rows, and St
 - **Unverified:** the headings "Latest Page" and "Past Page", their two `Meta` lines, the status line, and **Restore Images** have terminology review only; vocabulary and grammar evidence is not recorded.
 - The pair's labels and tooltips come from `StatsActions`, and the action line's menu from `playerBubbleActions`, so the reference and the game cannot drift.
 - **Unverified:** the description's "Right-click a card or the action line for its menu", the past page's "The Stats panel actions are disabled", and the "Stats Panel" label have terminology review only; vocabulary and grammar evidence is not recorded. The sample action text is creative prose and exempt.
+
+## Pattern: Inline Prompt Line
+
+**Purpose:** Show a script's question or message as part of the turn, not as a window over it.
+
+**Rule:**
+
+- A prompt is a line in the turn column under the narration. It has the action line's left rule in the primary color and italic text.
+- The control sits under the question. The actions are text links: **Cancel** on every prompt, and **OK** where the answer takes more than one press.
+- A confirm, and a single ask with up to four options, are pill buttons. One press answers.
+- A single ask with five or more options is the production dropdown. **OK** sends the pick and stays disabled until there is one.
+- A multiple ask is pill buttons that toggle, then **OK**. An empty pick is an answer.
+- An ask for text is the production text field, then **OK**. Enter submits, an empty field included.
+- The prompt takes focus when it opens. Escape cancels while focus is inside it. There is no global Escape.
+- A tell is the same line with the text alone. It stays with its turn and pages with it. After an answer, a prompt leaves the column.
+- A toast is the app toast. The line is never a dialog.
+
+**Density:** Compact. The line uses `text-label`. The field and the dropdown are 2rem tall.
+
+### Composition
+
+| Part | Holds | Notes |
+| --- | --- | --- |
+| **Rule** | `border-l-2 border-primary pl-3` | The same rule as the Pages action line, so the prompt reads as part of the turn. |
+| **Question** | The script's text, italic, in the foreground color | A tell shows this part alone. |
+| **Control** | Pills, the dropdown, or the text field | It fills the row. The actions sit at its right. |
+| **Actions** | **Cancel** in the muted color, then **OK** in the primary color | Cancel comes first in keyboard order. |
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The prompt line and the tell lines | `ScriptPromptLine` and `ScriptTellLines` in [`ScriptPromptLine.tsx`](../src/components/game/ScriptPromptLine.tsx) |
+| Tells and toasts out of the store, asks into it | `noticeHost` in [`scriptPrompts.ts`](../src/lib/scriptPrompts.ts) |
+| The listener that keeps asks open, and cancels them at unmount | `useScriptPromptListener` in [`useScriptPromptListener.ts`](../src/lib/useScriptPromptListener.ts) |
+| Each turn's tells, with their script's timing, kept in the save | [`scriptTells.ts`](../src/lib/scriptTells.ts) |
+| Pages host | [`GamePanels.tsx`](../src/components/game/GamePanels.tsx) |
+| Chat host | [`ChatNarration.tsx`](../src/components/game/ChatNarration.tsx) |
+| Editor hosts: Test Code and the Test Bench | [`ScriptBox.tsx`](../src/managers/ScriptBox.tsx) and [`IssuesInstrument.tsx`](../src/components/editor/IssuesInstrument.tsx) |
+| Isolated reference | [`ScriptPromptLineReference.tsx`](../src/components/design-system/ScriptPromptLineReference.tsx) |
+
+### Responsive behavior
+
+Pages spans the narration column. Chat centers the line at bubble width, 85% of the column. Pills wrap onto more rows. A long question wraps; it never truncates.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Default | Pills on the panel with a border. Text links without an underline. |
+| Hover | A pill takes a light primary tint. A text link takes an underline. |
+| Selected | A toggled pill takes the primary fill and a check icon. |
+| Disabled | **OK** is dimmed until the dropdown has a pick. |
+| Focus | Pills, links, the field and the dropdown use the shared inset focus ring. The line itself takes focus with no ring. |
+| Canceled | Cancel or Escape removes the line. The script stops as canceled, and its writes drop. |
+
+The live reference opens the production line in a store of its own under a sample turn, in either layout. Its status line shows what the sample script read. It never reaches play or a save.
+
+### Writing review
+
+- **Unverified:** "Choose One", the reference description, its sample labels, and its status lines have terminology review only; vocabulary and grammar evidence is not recorded. The sample questions are creative prose and exempt.
 
 ## Pattern: Nested Prompt Navigation
 
