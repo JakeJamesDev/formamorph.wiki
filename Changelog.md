@@ -12,6 +12,13 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.3.0** (just released below)._
 
+### Major Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **The eight bundled worlds now have new writing and show scripts, trait gates, trait modes, pick limits and weighted openings.** Each world keeps its title, hook and core cast. Each file is stored the way the World Editor saves it. A save of an older bundled world still loads and plays.
+
 ### Minor Changes
 
 #### ➕ Added
@@ -20,8 +27,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Scripts:**
     - **Stats, traits and the world now hold Scripts: code boxes with a timing, replacing a stat's two code tabs.** Add Script adds a box; its dropdown picks Before the AI, After the AI, During AI Output, At Game Start or When a Trait Switches. A trait's scripts run only while it is active. Old code loads as scripts.
     - **The World Editor's Scripts tab lists every script by timing in run order and edits it in place.** Drag a script within its timing to set the order. Add Script there makes a world script that belongs to no stat or trait. A link jumps to the script's owner.
+    - **The Scripts tab now describes a timing when you select it, and the Scripts help splits into four tabs.** A timing's panel says when it runs and what it is for. The help tabs are Overview, Timings, Variables and Stat Writes.
     - **A script with the When a Trait Switches timing runs when a trait turns on or off in play.** A trait's own script sees its switches, its switch-off included. A stat or world script runs on every switch and reads `trait`, with `enabled` as the new state. Setup picks and loading a save fire nothing.
-    - **A world option, Strip Links And Images, sends past narration without markdown links and images.** A link becomes its text and an image goes. It covers the last story, memory digests, diary entries and recall results, never your authored text. New worlds start with it on; older worlds keep it off.
+    - **A setting, Strip Links And Images, sends past narration without markdown links and images.** It's under Settings → Display → Narration in Advanced mode, and on by default. A link becomes its text and an image goes. It covers the last story, memory summaries, diary entries and recall results.
     - **A script with the At Game Start timing runs once before a new game's opening.** Its writes shape the opening prompt. Loading a save never runs it, and a regenerated page one on a save skips it.
     - **A During AI Output script rewrites each narration sentence as it completes.** Assign `narration.sentence` or return a string, and read `narration.sent` and `narration.buffered` for the sentences around it. The reveal, read-aloud, save and next request carry the rewrite.
     - **A script can now ask the player a question with `player.ask`, `player.confirm` or `player.askText`.** The script waits for the answer with no `await`. Closing the prompt fails that script and drops its writes. `player.tell` and `player.toast` show the player a message. During AI Output refuses every `player` call.
@@ -30,7 +38,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The help window, Scripts Guide and hover cards now explain each script timing, `narration`, `player` and `trait`.** The Stat Code Guide is now the Scripts Guide, and searching "stat code" finds it. The Variable menu lists each name for its timing, and the editor no longer flags them. A world script's `self` card reads empty.
     - **The Test Bench and stat moves now check trait and world scripts, not only stat scripts.** The bench flags unknown stat names and reading delta before the AI. A Blueprint trait's `owner` lookups use each entity that links it. Moving a stat stops when any script reads it.
     - **When a Trait Switches scripts now keep your own trait switches and read the new cast after a persona change.** A trait you switch while a script waits on a prompt keeps your setting. After a persona change, `persona` and `entities` show the new cast; the left persona's traits switch off. A library persona's scripts wait for it to load.
-    - **Help Insert writes scripts for all five timings.** A code block tagged `start`, `output` or `switch` adds a script to the open stat, and an untagged block offers all five timings in the Insert menu.
+    - **The help window writes scripts for every timing, and Insert adds them to the open stat, trait or world.** On a trait's or the world's Scripts tab, every question is a code question, and the code test runs there. Naming a timing also counts. A block's tag, such as `start`, picks the timing.
   - **Image Generation:**
     - **ComfyUI's Model row shows the model a workflow loads itself.** A workflow without `%ckpt%` ignores the Model setting, so the row shows its own model file, grayed out.
     - **ComfyUI's File Name setting sets the folders and name for each saved image.** By default, images go in `formamorph/<world>/`, named for their entity, location or turn. A `/` in the pattern makes a folder. A custom workflow needs `%prefix%` in its save node.
@@ -44,6 +52,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **`applyOwnerTreeDrop` in `src/lib/ownerTree.ts` runs drops in a tree with entity nodes, and the Traits tab's tree runs on it.** An owner adapter gives the item lists, the entity rows, the refusals and the write-back. Trait drops give the same result as before.
   - **The Stats tab's tree now runs its drops on `applyOwnerTreeDrop` in `src/lib/ownerTree.ts`.** A source can name entity rows its own way, so stat rows keep their `entity/id` ids. Stat drops give the same result as before.
   - **The trait and stat trees now share one copy of each owner-tree helper in `src/lib/ownerTree.ts`.** This covers Blueprints groups, node placement, links in tree order, picker rows and list writes. The stat-only copies are gone.
+  - **`world-probe.cli.ts` plays a bundled world against an older revision of itself in the real app.** It interleaves the arms on the cloud endpoint, scripts included, and reports leaks, choices, stat passes and placeholders per arm. Blind transcripts feed the baseline rubric. It replaces `world-narration-probe.mjs`.
 
 #### 🔧 Fixed
 
@@ -70,7 +79,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Pressing Enter while a keyboard suggestion is open no longer saves a chip you are still editing.** Editing a chip on Android now finishes the word first, like the tag field.
   - **Stat code templates load again after a failed first open.** The template list now retries the database on the next use instead of staying empty until you reload.
   - **Load World in the editor now accepts the same file twice.** Player avatar uploads, event images and profile images reset the same way.
-  - **Editing narration now updates which entities are in the turn and discovers new ones.** A name that only appears in dialogue no longer counts as present. A new name you write in becomes an entity.
+  - **Editing narration now updates the turn's entities and the Entities tab, and discovers new ones.** A name that only appears in dialogue no longer counts as present. A new name you write in becomes an entity.
 - **🛠️ Developer tooling**
   - **Tests run on half the hardware threads, and the ticket test gate retries a `findBy` or `waitFor` that gave up.** One fork per thread ran the 5-second tests at 4.6 s idle, so a peer's load timed them out. The retry alone still fails on a real miss.
 
