@@ -30,6 +30,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The help window, Scripts Guide and hover cards now explain each script timing, `narration`, `player` and `trait`.** The Stat Code Guide is now the Scripts Guide, and searching "stat code" finds it. The Variable menu lists each name for its timing, and the editor no longer flags them. A world script's `self` card reads empty.
     - **The Test Bench and stat moves now check trait and world scripts, not only stat scripts.** The bench flags unknown stat names and reading delta before the AI. A Blueprint trait's `owner` lookups use each entity that links it. Moving a stat stops when any script reads it.
     - **When a Trait Switches scripts now keep your own trait switches and read the new cast after a persona change.** A trait you switch while a script waits on a prompt keeps your setting. After a persona change, `persona` and `entities` show the new cast; the left persona's traits switch off. A library persona's scripts wait for it to load.
+    - **Help Insert writes scripts for all five timings.** A code block tagged `start`, `output` or `switch` adds a script to the open stat, and an untagged block offers all five timings in the Insert menu.
   - **Image Generation:**
     - **ComfyUI's Model row shows the model a workflow loads itself.** A workflow without `%ckpt%` ignores the Model setting, so the row shows its own model file, grayed out.
     - **ComfyUI's File Name setting sets the folders and name for each saved image.** By default, images go in `formamorph/<world>/`, named for their entity, location or turn. A `/` in the pattern makes a folder. A custom workflow needs `%prefix%` in its save node.
@@ -69,6 +70,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Pressing Enter while a keyboard suggestion is open no longer saves a chip you are still editing.** Editing a chip on Android now finishes the word first, like the tag field.
   - **Stat code templates load again after a failed first open.** The template list now retries the database on the next use instead of staying empty until you reload.
   - **Load World in the editor now accepts the same file twice.** Player avatar uploads, event images and profile images reset the same way.
+  - **Editing narration now updates which entities are in the turn and discovers new ones.** A name that only appears in dialogue no longer counts as present. A new name you write in becomes an entity.
 - **🛠️ Developer tooling**
   - **Tests run on half the hardware threads, and the ticket test gate retries a `findBy` or `waitFor` that gave up.** One fork per thread ran the 5-second tests at 4.6 s idle, so a peer's load timed them out. The retry alone still fails on a real miss.
 
@@ -176,7 +178,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 #### 🔧 Fixed
 
 - **👤 User-facing**
-  - **A new turn no longer shows the previous turn's thought while it waits for its own.** The thought panel clears when you send an action, re-generate or rewind, and fills again as the new reasoning streams. Each saved turn keeps its own thought.
+  - **A new turn no longer shows the previous turn's thought while it waits for its own.** The thought panel clears when you send an action, re-generate or rewind, and fills again as the new reasoning streams. Each saved turn keeps its own thought. A loaded save or a new game starts with none.
   - **The placeholder and tag suggestion lists of an editor field no longer cover the help window.** A click where a list and the help window overlap now reaches the help window.
   - **Compare shows a changed line as the old line over the new one, marking only the words that differ.** Both lines are faintly tinted and the reworded words are solid. A line rewritten from scratch is tinted whole, and its replacement starts on a line of its own.
   - **The in-game Map no longer shows Connection travel hints, only the lines.** Hints often hold clues or spoilers about a route. The World Editor canvas still shows them.
