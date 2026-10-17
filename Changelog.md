@@ -14,6 +14,23 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 ### Minor Changes
 
+#### ➕ Added
+
+- **👤 User-facing**
+  - **World Tools:**
+    - **Worlds can now hold Tools, which every playthrough of the world offers to the AI.** Add them in the World Editor's new Tools tab, in Advanced mode. A World Tool replaces a same-name Tool in its world. The Tool status line now names the Tools the AI calls.
+    - **Scripts can now move the location, advance the story clock and discover a new entity.** Call `location.move`, `clock.advance` or `discover` from any script. Each write beats the AI's answer for that turn and drops with a regenerate. Test Code lists them.
+    - **Scripts can now add a memory line, a pinned memory or a diary line for the turn.** Call `memory.add`, `memory.pin` or `diary`. Lines join the AI's summary and diary, a pin is sent with every request, and a regenerate drops all three.
+    - **A World Tool's script can now run when the AI calls it, or after the AI, and change the game.** An On Call Tool returns its script's value. An After the AI Tool sends its Reply, and its script runs with the After the AI scripts. A regenerate drops the changes.
+    - **A During AI Output World Tool now rewrites every narration sentence after the AI calls it.** Called Tools run in Tools-tab order, before the world's output scripts. The rewrite is what the screen, the save and read-aloud get.
+    - **You can now test a World Tool in the editor, and renames and Find All Uses cover its script.** Try It lists the reply and each staged write, and applies none. Renaming a location also updates its `location.move` calls. Test Code warns on a diary name the world lacks.
+    - **A stat re-roll now keeps the changes a World Tool made during the turn.** An After the AI Tool runs again with the AI's call. An On Call Tool's changes come back as they were, so a random result still matches the story.
+    - **A script's clock advance now shows in the prompts the turn builds after it.** A Tool the planner calls now changes the place, time and stats that turn's narration reads. The turn still charges its time, regen and starvation once.
+    - **The drone world now ships lock_target, a World Tool that marks the enemy the AI locks onto.** For the rest of that reply, the target shows in bold with a reticle. The Tools page and the Scripts Guide now explain World Tools.
+    - **Staged planning now reads the changes a Tool made earlier in the turn.** A Tool the director or a character pass calls changes the place, time and stats that the later planning passes read.
+- **🛠️ Developer tooling**
+  - **The During AI Output run takes a Narration Stream listener that drops a retracted round's writes.** A sentence run still in progress at the retract leaves no write either. Output triggers build on this seam.
+
 #### 🔧 Fixed
 
 - **👤 User-facing**

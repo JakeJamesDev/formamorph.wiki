@@ -82,6 +82,18 @@ See [During AI Output](#during-ai-output) for what the rewrite changes.
 
 See [Player](#player) for every call and for what closing a prompt does.
 
+## How to Let the AI Run a Script
+<!-- keywords: world tool, tool script, ai decides, ai calls my code, trigger, arm a script, on demand, filter on request, narration filter tool, reply, stack calls, timing, function calling script -->
+<!-- route: worldEditor.tools -->
+
+1. In the World Editor, select **Advanced** in the mode switch and open the **Tools** tab in the **Logic** group.
+2. Select **Add Tool**. Write a **Description** that names the scene that calls for it.
+3. On the **Handler** tab, pick **Script**, then a **Timing**: **On Call**, **During AI Output** or **After the AI**.
+4. Write the script. It reads the AI's values from `args`.
+5. Select **Save Tool**.
+
+See [World Tools](#world-tools) for what each timing does.
+
 ## How to Review Every Script in One Place
 <!-- keywords: scripts tab, all scripts, list of scripts, run order, order of scripts, drag script, reorder scripts, which script runs first, world script, add a world script, find a script, scripts by timing -->
 <!-- route: worldEditor.scripts -->
@@ -120,6 +132,7 @@ A script runs in a sandbox at its own point in the turn (see [The Five Timings](
 - **Rewrite a narration sentence** as it completes (see [Narration](#narration))
 - **Tell or ask the player** (see [Player](#player))
 - **React when a trait switches** (see [Trait](#trait))
+- **Run when the AI decides**, from a World Tool (see [World Tools](#world-tools))
 
 ## How It Works
 <!-- keywords: which box to use, lifecycle, sequence of steps, pre and post, how often it executes, hooks, script crashes, reads zero early, older single box worlds, where scripts live, home of a script, stat script, trait script, world script -->
@@ -215,6 +228,42 @@ Within one timing, scripts run in this order:
 
 A later write to a field wins. So the order decides who wins: a world script ordered before a stat script loses the field to the stat script. Swap their orders and the world script wins. See [Writing to Other Stats](#writing-to-other-stats).
 
+A [World Tool](#world-tools) the AI called runs before all of these, in its timing.
+
+### World Tools
+<!-- keywords: world tool, tool script, trigger, armed, args, reply, stack calls, on call, during ai output, after the ai, ai calls a tool, one turn, filter tool, tool order, tool error -->
+
+A **World Tool** is a Tool that the world holds, on the **Tools** tab in the **Logic** group. When the AI calls a World Tool with a **Script** handler, the call **arms** the script for that turn. The script then runs at the Tool's **Timing**, with the values the AI sent in `args`. See [How to Make a Tool That Changes the Story](Tools#how-to-make-a-tool-that-changes-the-story).
+
+| Timing | When the script runs | What the AI gets back | Writes apply |
+| --- | --- | --- | --- |
+| **On Call** | At once, when the AI calls | The script's return value. Text goes as is and any other value as JSON. A blank or missing value sends the Tool's **Empty Result** | At once. Later Tool calls and later prompts in the turn read them |
+| **During AI Output** | On each narration sentence after the call, for the rest of the turn | The **Reply**, or "Done." when it's blank | The sentence, then the stats with the After the AI scripts |
+| **After the AI** | With the After the AI scripts | The **Reply**, or "Done." when it's blank | When the turn ends |
+
+The script reads and writes everything a world script does: stats, traits, placeholders, the [location](#location), the [clock](#passing-time), [discover](#discover), [memory](#memory) and the [diary](#diary). A During AI Output Tool also reads `narration` and rewrites the sentence, as a [During AI Output](#during-ai-output) script does.
+
+- **`args` holds one member for each parameter the AI sent.** An optional parameter the AI left out is missing. `args` is read-only.
+- **A call lasts one turn.** Nothing armed carries into the next turn or the save.
+- **Stack Calls decides repeat calls.** Clear, a later call in the turn replaces the earlier one. Selected, every call runs once, in call order.
+- **Called Tools run first in their timing**, in the **Tools** tab's order, then the world's scripts of that timing. A During AI Output Tool passes its sentence on to the next one, then to the scripts.
+- **A Planning call covers the narration.** A During AI Output Tool that the AI calls from the Planning prompt rewrites that turn's whole narration.
+- **Errors follow the script rules.** A During AI Output Tool that throws passes its sentence unchanged. On Call and After the AI drop the script's writes, as a failed script does. An On Call error goes back to the AI as the Tool's answer.
+- **`player` works in On Call and After the AI only**, as in the script timings.
+- **A regenerate or a cancel drops everything a Tool did that turn**, On Call writes too. A stop that keeps its narration keeps the On Call writes, because the kept text was written with them.
+- **A stat re-roll keeps a Tool's effects.** An After the AI Tool runs again with the AI's call. An On Call Tool's writes come back as they were, so a random result still matches the story. A During AI Output Tool doesn't run again, as a During AI Output script doesn't.
+- **With a During AI Output Tool in the world, the reveal shows only complete sentences**, on every turn the Tool is offered.
+
+World Tools need a text endpoint that supports Tools, and **Tools** on in Settings → **Output**. Without them, the AI gets no World Tools and the world plays on. Write the world so it still works without its Tools. See [Endpoints Without Tool Support](Tools#endpoints-without-tool-support).
+
+```js
+// A short sketch of a During AI Output Tool: bold the enemy the AI locked onto.
+const targetName = String(args.name).trim();
+if (targetName) narration.sentence = narration.sentence.split(targetName).join("**⌖ " + targetName + "**");
+```
+
+The sketch matches the exact name only. The drone world ships the full **lock_target** Tool, which also matches any letter case and the name's last word, and leaves bold the AI wrote intact. Open it on that world's **Tools** tab.
+
 ### Strip Links And Images
 
 **Strip Links And Images** is a setting, not a script. It sends past narration to the AI with each markdown link as its text and every image removed. A script can still add a link or an image to a sentence, and the player sees it. The setting is on by default. See [Settings](Settings).
@@ -229,7 +278,11 @@ A script can use only these objects. A word in angle brackets stands for a name 
 | `self` | `id`, `name`, `type`, `description`, `enabled`, `min`, `max`, `value`, `regen`, `previous`, `delta` | `self.value` | `self.value = <n>` |
 | `stats` | `id`, `name`, `type`, `description`, `enabled`, `min`, `max`, `value`, `regen`, `previous`, `delta` | `stats.<Stat>.value` | `stats.<Stat>.value = <n>` |
 | `owner` | `id`, `name`, `type`, `pronouns`, `inScene`, `traits`, `placeholders`, `stats` | `owner.stats.<Stat>.value` | `owner.stats.<Stat>.value = <n>` |
-| `clock` | `day`, `daypart`, `deltaHours`, `elapsedHours`, `previous` | `clock.day` | Read-only |
+| `clock` | `day`, `daypart`, `deltaHours`, `elapsedHours`, `previous`, `advance()` | `clock.day` | `clock.advance(<n>)` |
+| `location` | `id`, `name`, `move()` | `location.name` | `location.move("<Location>")` |
+| `discover` | — | — | `discover(<text>)` |
+| `memory` | `add()`, `pin()` | — | `memory.pin(<text>)` |
+| `diary` | — | — | `diary("<Entity>", <text>)` |
 | `traits` | `enabled`, `acquired`, `id`, `name`, `mode`, `available`, `group`, `playerToggle` | `traits.<Trait>.enabled` | `traits.<Trait>.enabled = true` |
 | `persona` | `id`, `name`, `type`, `pronouns`, `inScene`, `traits`, `placeholders`, `stats` | `persona.traits.<Trait>.enabled` | `persona.traits.<Trait>.enabled = true` |
 | `entities` | `id`, `name`, `type`, `pronouns`, `inScene`, `traits`, `placeholders`, `stats` | `entities.<Entity>.stats.<Stat>.value` | `entities.<Entity>.traits.<Trait>.enabled = true` |
@@ -244,6 +297,8 @@ A timing adds one name to those objects. A script reads only the name its own ti
 | **`narration`** | During AI Output only | `sentence`, `sent`, `buffered`, `full`, `index` | `narration.sentence` | `narration.sentence = <text>` |
 | **`player`** | Every timing but During AI Output | `tell()`, `toast()`, `confirm()`, `ask()`, `askText()` | `player.confirm(<text>)` | Calls, not writes |
 | **`trait`** | When a Trait Switches only | `enabled`, `acquired`, `id`, `name`, `mode`, `available`, `group`, `playerToggle`, `owner` | `trait.enabled` | Read-only |
+
+A [World Tool](#world-tools)'s script also reads `args`, the values the AI sent, such as `args.<Parameter>`. It is read-only.
 
 Follow these rules:
 
@@ -785,7 +840,7 @@ The timings are ordered against each other, though: everything a Before the AI s
 ### The Story Clock
 <!-- keywords: calendar, date, day night cycle, duration, time passed, timer, how long slept, always one hour, in game time -->
 
-`clock` is a read-only object that describes the story time. A write to any of its fields is ignored and reported.
+`clock` describes the story time. Its fields are read-only: a write to one is ignored and reported. To pass time, call `clock.advance`.
 
 | Field | What it is |
 | --- | --- |
@@ -801,6 +856,78 @@ The timings are ordered against each other, though: everything a Before the AI s
 **Why start and end are both given.** A turn spans time. An eight-hour sleep that begins at 15:00 has `clock.previous.daypart === 'afternoon'` and `clock.daypart === 'night'`. Neither reading alone describes the turn.
 
 > ⚠️ **With the clock off, `clock.deltaHours` is always the Time Per Turn setting** (`1` unless the player changes it), and every turn advances the story by that much. Your code works either way; it just gets a flat number instead of a measured one. The setting is **Measured Clock**, under [Settings](Settings#time) → **Output** → **Time**, in **Advanced** mode.
+
+#### Passing Time
+
+`clock.advance(<n>)` sets how long the turn takes, in story minutes. It replaces what the AI measured, or the Time Per Turn when the clock is off.
+
+- **Calls add up.** Two scripts that each call `clock.advance(30)` make the turn take one hour.
+- **The clock reads the same for the rest of the run.** A call changes the turn, not the `clock` your script reads.
+- **The number must be 0 or more.** A negative or non-finite number stops the script with an error, and its writes are dropped.
+
+```js
+// A long rest takes eight hours, whatever the AI measured.
+if (traits.Resting.enabled) clock.advance(8 * 60);
+```
+
+### Location
+<!-- keywords: move player, teleport, change scene, travel, where am i, current place, go to -->
+
+`location` is the place the turn is at. `location.name` is its code name and `location.id` its id. Both are empty in a world with no location.
+
+`location.move("<Location>")` moves the turn to a location of your world, by name or id. It replaces the AI's move for that turn, and it needs no path from where the turn is.
+
+- **A Before the AI move lands before the AI writes.** The narration is written at the new place.
+- **A During AI Output or After the AI move lands with the turn.**
+- **The last move wins.** When several scripts move the turn, the last one in run order decides.
+- **A name your world has no location for stops the script with an error.** Its other writes are dropped too, so a typo shows up in Test Code and the Test Bench.
+
+```js
+// Falling asleep in the woods wakes you at camp.
+if (stats.Energy.value <= 0) location.move("Camp");
+```
+
+### Discover
+<!-- keywords: new character, add npc, spawn, introduce someone, meet, create entity -->
+
+`discover(<text>)` adds a new entity to the turn, as if the AI had introduced them.
+
+- **`discover("<Name>")`** adds the name to the turn's cast. The AI then describes them, as it does for an entity the narration invents. With **Describe New Characters** off, nothing more happens. See [How to Get Descriptions for New Entities](Entities#how-to-get-descriptions-for-new-entities).
+- **`discover("<Name>", "<Description>")`** creates the entity at once with that description, with no AI call.
+- **A name that an entity already has does nothing.**
+- **The entity goes away when the turn does.** A regenerate or a stopped turn drops it.
+
+### Memory
+<!-- keywords: remember, add memory, pin memory, recall, story so far, long-term memory, note -->
+
+`memory` adds to the story's memory. Each call takes one line of text.
+
+- **`memory.add(<text>)`** adds a line to this turn's memory, after the AI's summary of the turn. The AI still writes its summary. Recall finds both on later turns when they fit. The line isn't sent with every request.
+- **`memory.pin(<text>)`** adds a memory that is sent with every request, as one you write in the Memory Manager is. It shows there under **Custom**, where the player can edit or delete it.
+- **Both go away when the turn does.** A regenerate or a stopped turn drops them.
+
+```js
+// The vault opened, so the story keeps the fact for good.
+if (stats.Keys.value >= 3) memory.pin("The vault under the chapel is open.");
+```
+
+### Diary
+<!-- keywords: character diary, journal, entity memory, what they remember, first person -->
+
+`diary("<Entity>", <text>)` adds a line to an entity's diary for this turn, by name or id, after the AI's entry. The AI still writes its entry. A diary line reads in the entity's own voice.
+
+- **Any entity in play is a target**, from your world or discovered during play.
+- **A name the game has no entity for stops the script with an error.** The persona has no diary, so its name stops the script too.
+- **The line goes away when the turn does.** A regenerate or a stopped turn drops it.
+
+```js
+if (traits.Betrayed.enabled) diary("Mira", "I trusted them, and they sold me out.");
+```
+
+### Code Beats the AI
+<!-- keywords: who wins, ai overrides, script vs ai, precedence location clock -->
+
+A script's move, advance or discovery wins over the AI's answer for the same turn. Memory and diary lines are the exception: they join the AI's summary and diary entries instead. With no script write, the AI's answer stands as before. Like every script write, each one belongs to its turn: a regenerate or a stopped turn drops it. A stat re-roll keeps the turn's place, time, cast, memories and diary lines.
 
 ### Examples
 <!-- keywords: sample scripts, cookbook, survival needs, decay over time, combat math, rng, randomness same number, soft cap, copy paste ideas -->
