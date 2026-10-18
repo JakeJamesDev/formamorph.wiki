@@ -21,9 +21,38 @@ A trait has its own **Scripts** tab. It runs its scripts only while the trait is
 
 1. Open the stat's **Scripts** tab.
 2. Select **Templates** beside the box's **Test Code** button.
-3. Pick a template. Each box lists only the templates written for its timing.
+3. Pick a template. Each box lists the templates that work at its timing. The detail under the name lists every timing the template runs in.
 4. Fill in the inputs the template asks for.
 5. Edit the inserted code as you like.
+
+| Timing | Built-in templates in its menu |
+|---|---|
+| ⏮️ **Before the AI** | The formulas, **Timer**, **Random Per-Turn Roll**, **Placeholder by Range**, **Trait by Threshold**, **Opening Turn Value** |
+| ⏭️ **After the AI** | The formulas, **Timer**, **Random Per-Turn Roll**, **Hourly Change**, **Regen Toward Target**, **Dice Roll With Consequences**, **Placeholder by Range**, **Trait by Threshold** |
+| 🎬 **At Game Start** | The formulas, **Placeholder by Range**, **Trait by Threshold**, **Random Starting Value**, **Start From Persona Trait** |
+| 🔀 **When a Trait Switches** | The formulas, **Change When a Trait Switches**, **Mirror a Trait** |
+| 💬 **During AI Output** | **Replace a Word**, **Count a Word**, **Bold a Word Past a Threshold** |
+
+The formulas are **Weighted Blend**, **Inverse of Another Stat**, **Threshold Flag**, **Daypart Modifier**, **Bound From Another Stat**, **Bonus From Persona Trait** and **Penalty From Entity Trait**.
+
+**Hourly Change** and **Regen Toward Target** read `clock.deltaHours`, which is `0` in every timing but **After the AI**.
+
+In an entity's stat, a stat or trait input lists the entity's own names first, under **Owner**. The global names follow. An **Owner** pick inserts `owner.stats` or `owner.traits`. A Blueprint stat's trait input lists the global traits only.
+
+To save your own template, select **New Template** or **Duplicate**. Pick each timing it works in under **Runs**. The template shows in the menu of each of those timings.
+
+In your own template, a stat or trait input can list the names of one entity. Put the entity input's name in brackets after the type:
+
+| Slot | What the input lists |
+|---|---|
+| `{{who:entity}}` | The world's entities |
+| `{{s:stat(who)}}` | The stats of the entity picked in `who`. Write it as `entities[{{who:entity}}].stats[{{s:stat(who)}}]` |
+| `{{t:trait(who)}}` | The traits of the entity picked in `who` |
+| `{{s:stat(persona)}}` | Each persona entity's stats. Write it as `persona.stats[{{s:stat(persona)}}]` |
+| `{{t:trait(persona)}}` | Each persona entity's traits |
+| `{{place:location}}` | The world's locations. Write it as `location.move({{place:location}})` |
+
+When you pick another entity, the stat and trait inputs that list its names clear.
 
 ## How to Insert a Name from Your World
 <!-- keywords: reference an entity's trait, trait of an entity, find a name, pick a name, insert a path, menu, variable button, drill down, dictionary placeholder, persona trait, stat value, don't type names, copy the right spelling -->
@@ -94,6 +123,49 @@ See [Player](#player) for every call and for what closing a prompt does.
 
 See [World Tools](#world-tools) for what each timing does.
 
+## How to Insert a World Tool Template
+<!-- keywords: world tool template, tool script example, starter tool code, args template, parameter slot, report a stat, roll dice, pass time, pin a memory, highlight a name -->
+<!-- route: worldEditor.tools -->
+
+1. On the **Handler** tab, pick **Script** and a **Timing**.
+2. Select **Templates** under the **Script** box. The menu lists the World Tool templates for that timing. When you change the timing, the menu changes too.
+3. Fill in the inputs. A parameter input lists the Tool's Parameters of the type the template needs. The code reads the one you pick from `args`.
+4. To add a new Parameter, pick the **New** row in a parameter input. **Insert Code** adds that Parameter to the Tool, so a Tool with no Parameters works too.
+5. Select **Insert Code**, then edit the code as you like.
+
+| Timing | Built-in templates in its menu |
+|---|---|
+| **On Call** | **Report a Stat**, **Roll Dice**, **Change a Stat**, **Move to Location**, **Pass Time**, **Discover an Entity**, **Pin a Memory** |
+| **During AI Output** | **Highlight a Name**, **Replace a Word** |
+| **After the AI** | **Change a Stat**, **Move to Location**, **Pass Time**, **Discover an Entity**, **Pin a Memory**, **Add a Diary Line** |
+
+At **On Call**, a template's return value is the reply the AI gets. At the other timings, the AI gets the Tool's **Reply**, and the return value does nothing.
+
+World Tool templates share the library and the pack file with stat templates, but each menu lists only its own kind. A stat's **Templates** menu never lists a World Tool template. Save your own with **New Template** or **Duplicate** in a World Tool's menu.
+
+In your own template, `{{name:param(number)=amount}}` is a parameter input. The type is `string`, `number` or `boolean`. The input lists the Tool's Parameters of that type, plus a **New** row named `amount`. A slot with no type adds a text Parameter. A slot with no `=amount` part names the new Parameter after the slot.
+
+## How to Insert a World Script Template
+<!-- keywords: world script template, world script example, starter world script code, opening location, advance time while a trait is on, leave when a stat runs out, placeholder by daypart, memory when a trait turns on, diary line when a trait turns on, entity stat follows a global stat, location input -->
+<!-- route: worldEditor.scripts -->
+
+1. Open the world's **Scripts** tab and add a world script, or open one that exists.
+2. Select **Templates** beside the box's **Test Code** button. The menu lists the world script templates for the box's timing.
+3. Fill in the inputs. A location input lists the world's locations and inserts the one you pick as a quoted name.
+4. Select **Insert Code**, then edit the code as you like.
+
+A world script has no stat or trait of its own, so its templates never read `self` and never return a value.
+
+| Timing | Built-in templates in its menu |
+|---|---|
+| ⏮️ **Before the AI** | **Advance Time While a Trait Is On**, **Placeholder by Daypart**, **Entity Stat Follows a Global Stat** |
+| ⏭️ **After the AI** | **Advance Time While a Trait Is On**, **Leave When a Stat Runs Out**, **Entity Stat Follows a Global Stat** |
+| 🎬 **At Game Start** | **Opening Location**, **Placeholder by Daypart** |
+| 🔀 **When a Trait Switches** | **Memory When a Trait Turns On**, **Diary Line When a Trait Turns On** |
+| 💬 **During AI Output** | **Replace a Word** |
+
+World script templates share the library and the pack file with the other templates, but each menu lists only its own kind. A stat's or World Tool's **Templates** menu never lists a world script template. A trait's **Scripts** tab has no **Templates** button. Save your own with **New Template** or **Duplicate** in a world script's menu.
+
 ## How to Review Every Script in One Place
 <!-- keywords: scripts tab, all scripts, list of scripts, run order, order of scripts, drag script, reorder scripts, which script runs first, world script, add a world script, find a script, scripts by timing -->
 <!-- route: worldEditor.scripts -->
@@ -101,7 +173,7 @@ See [World Tools](#world-tools) for what each timing does.
 1. In the World Editor, select **Advanced** in the mode switch and open the **Scripts** tab in the **Logic** group.
 2. Read the tree. It has one group for each timing, and each script is a row, in the order the scripts run.
 3. Select a row to edit its script in the same box its owner shows. **Open** followed by the owner's name jumps to the owner's **Scripts** tab. A world script has no owner to open.
-4. Drag a row to change its place in its timing. A drop sets the **order** of the scripts in that timing. A drag to another timing is refused. Change a script's timing in its **Timing** menu.
+4. Drag a row to change when it runs in its timing. A drop sets the **order** of the scripts in that timing. A drag to another timing is refused. Change a script's timing in its **Timing** menu.
 5. Select **Add Script** and pick a timing. The new script belongs to the world. The text typed in the search box becomes its name.
 
 ## How to Debug Scripts
@@ -245,7 +317,7 @@ The script reads and writes everything a world script does: stats, traits, place
 
 - **`args` holds one member for each parameter the AI sent.** An optional parameter the AI left out is missing. `args` is read-only.
 - **A call lasts one turn.** Nothing armed carries into the next turn or the save.
-- **Stack Calls decides repeat calls.** Clear, a later call in the turn replaces the earlier one. Selected, every call runs once, in call order.
+- **Stack Calls decides repeat calls.** With it clear, a later call in the turn replaces the earlier one. With it selected, every call runs once, in call order.
 - **Called Tools run first in their timing**, in the **Tools** tab's order, then the world's scripts of that timing. A During AI Output Tool passes its sentence on to the next one, then to the scripts.
 - **A Planning call covers the narration.** A During AI Output Tool that the AI calls from the Planning prompt rewrites that turn's whole narration.
 - **Errors follow the script rules.** A During AI Output Tool that throws passes its sentence unchanged. On Call and After the AI drop the script's writes, as a failed script does. An On Call error goes back to the AI as the Tool's answer.
@@ -1095,8 +1167,8 @@ return baseRate * activityMultiplier * sizeFactor;
 - The code runs in a sandboxed environment with limited JavaScript features
 - Code writes `value`, `min`, `max` and `regen` only. Every other field of a stat entry is read-only on every route
 - A write to an entity that isn't in the game, to an unknown stat, or to a stat a trait switched off is ignored and reported
-- **Test Code** runs one box with no player traits, so it cannot preview a long turn or a different daypart. Before the AI runs as the opening turn, where `clock.deltaHours` and `clock.elapsedHours` are both `0`; every other timing runs as a one-hour turn on day one. It shows a trait switch and never applies it to the world
-- Each box's **Templates** menu lists only the templates written for that box
+- **Test Code** runs one box with no player traits, so it cannot preview a long turn or a different daypart. After the AI runs as a one-hour turn on day one. Every other timing runs as the opening turn, where `clock.deltaHours` and `clock.elapsedHours` are both `0`. It shows a trait switch and never applies it to the world
+- Each box's **Templates** menu lists only the templates that work at that box's timing
 
 ### A Note on Accumulating Stats
 

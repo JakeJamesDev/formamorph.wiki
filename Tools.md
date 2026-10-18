@@ -34,7 +34,7 @@ The dot next to a Tool's name is filled while the Tool is on in that preset. A n
 5. On the **Parameters** tab, select **Add Parameter** for each value the AI passes.
 6. Set the **Name**, **Type** and **Description** of each parameter.
 7. On the **Handler** tab, pick the **Handler Type** and fill in its settings. See [Handler](#handler).
-8. Run the Tool in **Try It** next to the tabs. See [How to Try a Tool](#how-to-try-a-tool).
+8. Run the Tool in **Try It** next to the tabs, or on the **Try It** tab in a narrow editor. See [How to Try a Tool](#how-to-try-a-tool).
 9. Select **Save Tool**.
 
 A new Tool is on in the active preset. **Save Tool** is off while the Tool has a problem. The line next to it names each fix and its tab, such as "Name the Tool (Definition) to save".
@@ -81,7 +81,7 @@ A **World Tool** is a Tool that a world holds. It exports with the world, and ev
 | 🎚️ Switched by | **Tools** in Settings → **Output** only | That switch and the prompt preset |
 | 🌍 Offered in | That world only | Every world |
 
-A World Tool named like a built-in Tool or one of your Tools replaces it in that world, for every prompt. The **Tools** tab names the Tool it replaces. Two Tools in one world can't share a name. Drag a Tool in the list to change its place.
+A World Tool named like a built-in Tool or one of your Tools replaces it in that world, for every prompt. The **Tools** tab names the Tool it replaces. Two Tools in one world can't share a name. The list is the run order: Tools that fire at the same timing run top to bottom, before the world's scripts of that timing. Drag a Tool to change the order.
 
 ## How to Make a Tool That Changes the Story
 <!-- keywords: world tool script, trigger, arm, timing, on call, during ai output, after the ai, reply, stack calls, ai decides, narration filter, move location, pass time, change stats from a tool, ai calls my script -->
@@ -92,7 +92,7 @@ A World Tool named like a built-in Tool or one of your Tools replaces it in that
 3. On the **Handler** tab, pick **Script** in **Handler Type**.
 4. Pick a **Timing**. **On Call** runs the script at once and sends its return value to the AI. **During AI Output** runs it on each later narration sentence of the turn. **After the AI** runs it with the world's After the AI scripts.
 5. For **During AI Output** or **After the AI**, type a **Reply**: the text the AI gets back. Blank sends "Done."
-6. Select **Stack Calls** when each call should run. Leave it clear when a later call replaces the earlier one.
+6. Select **Stack Calls** to run the script once for each call. Leave it clear to let a later call replace the earlier one.
 7. Write the script and select **Save Tool**.
 
 A World Tool works only on a text endpoint that supports Tools. On other endpoints the world plays without it, so write the world to work without its Tools. See [Endpoints Without Tool Support](#endpoints-without-tool-support).
@@ -173,7 +173,7 @@ The lookup Tools return an empty `matches` list when nothing matches. Matching i
 <!-- keywords: naming rules, boolean, enum dropdown, string or integer, canned response, nothing found message, time limit, what code can access, three behavior kinds -->
 <!-- route: settings.tools -->
 
-**New Tool** and **Edit** open the editor. It has three tabs, with **Try It** next to them. **Cancel** closes it without a save.
+**New Tool** and **Edit** open the editor. It has three tabs, with **Try It** next to them. In a narrow editor, **Try It** is a fourth tab. **Cancel** closes it without a save.
 
 ### Definition
 
@@ -239,8 +239,12 @@ A script reads four values. Each one is frozen: a script reads it and cannot cha
 `placeholders` holds the resolved text of each shared placeholder, by name. A name with a space needs brackets: `placeholders["Place Name"]`.
 
 ## Try It
+<!-- keywords: try it tab, fourth tab, narrow editor, small window, side column -->
+<!-- route: settingsToolEdit.tryIt -->
 
 **Try It** shows on the selected Tool and next to the editor. See [How to Try a Tool](#how-to-try-a-tool). In the editor it runs the Tool as it would save, so you can test a change before **Save Tool**.
+
+When the editor is narrow, **Try It** leaves its column and becomes a fourth tab. Your values and the last result stay when you switch to another tab and back. When the editor widens, **Try It** returns to its column and the editor opens the tab you used last.
 
 ## Related
 
