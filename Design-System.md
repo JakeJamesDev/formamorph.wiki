@@ -169,7 +169,7 @@ Open `#dev?modal=designSystem&tab=prompt-chips` for the production-backed [Promp
 
 ### Built-in Placeholder chips
 
-Built-in Placeholders (**Player Name**, **Character Name**) keep the chip shape and accent. Each carries a leading `Sparkles` icon from [`BuiltinMark`](../src/components/prompt/BuiltinMark.tsx) in the palette, the `{` menu, and the field.
+Built-in Placeholders (**Persona Name**, **Character Name**) keep the chip shape and accent. Each carries a leading `Sparkles` icon from [`BuiltinMark`](../src/components/prompt/BuiltinMark.tsx) in the palette, the `{` menu, and the field.
 
 A blueprint chip keeps the chip shape and its placeholder's accent. It carries a leading `LayoutTemplate` icon, the Blueprint element icon, from [`BlueprintMark`](../src/components/prompt/BlueprintMark.tsx) in the same three places. `Link2` keeps the linked-copy meaning. The showcase's **Blueprint Chips** card shows it.
 
@@ -183,7 +183,7 @@ Preview reads each Built-in chip by one rule:
 | --- | --- |
 | **Character Name** | The owning entity's name |
 | **Character Name**, blank owner name or no owner | Its label |
-| **Player Name** | Its label |
+| **Persona Name** | Its label |
 
 The Prompt Chips reference's placeholder palette sits over a sample entity, Oren, so it lists both Built-in chips. Its Entity Description field belongs to Oren, and its Preview shows Character Name as Oren. Description and Notes are world text, so Character Name stays dimmed while one of them holds focus.
 
@@ -1944,7 +1944,7 @@ Open `#dev?modal=designSystem&tab=code-card` for a global, a stat, a trait, a pl
 
 **Purpose:** Mark the played persona, so the player finds their own entity at a glance.
 
-> ✅ **Approved.** The user approved the pill in the Persona Labels spec (rulings Q1, Q2 and Q3). Production: the **Entities** tab.
+> ✅ **Approved.** The user approved the pill in the Persona Labels spec (rulings Q1, Q2 and Q3). Production: the **Entities** tab, the persona row, the played owner's stat heading and the stats panel picker.
 
 **Density:** None of its own. The pill sits inside the host row's line box and adds no height.
 
@@ -1968,6 +1968,9 @@ Open `#dev?modal=designSystem&tab=code-card` for a global, a stat, a trait, a pl
 | --- | --- |
 | The pill | `YouMark` in [`YouMark.tsx`](../src/components/game/YouMark.tsx) |
 | The **Entities** tab row | `EntityListRow` in [`EntityListRow.tsx`](../src/components/game/EntityListRow.tsx), with `you` |
+| The persona row | `PersonaRow` in [`PersonaRow.tsx`](../src/components/game/PersonaRow.tsx) |
+| The played owner's stat heading and the picker item | `RightPanel` in [`GamePanels.tsx`](../src/components/game/GamePanels.tsx); the picker reads `you` on a `StatPanelOption` |
+| A requirement line in play | `GateLineText` in [`GateLineText.tsx`](../src/components/game/GateLineText.tsx), from `gateLineParts` |
 | Isolated reference | [`YouMarkReference.tsx`](../src/components/design-system/YouMarkReference.tsx) |
 
 Use `YouMark` for every new surface. Do not draw another mark.

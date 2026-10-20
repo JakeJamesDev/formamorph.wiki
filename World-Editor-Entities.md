@@ -221,7 +221,7 @@ An image shows while **any one row** holds. A row holds when **all** its conditi
 
 A thumbnail with a rule carries an eye badge. The line under the selected thumbnail reads the rule: *Shown while Health < 20% and not Healed*.
 
-A condition checks the entity that owns the image, unless you pick another owner. To read the traits or stats of the entity the player plays, pick **You**. A global trait or stat needs no owner. *Shown while You: Night Vision* shows the true form to a player who has Night Vision.
+A condition checks the entity that owns the image, unless you pick another owner. To read the traits or stats of the entity the player plays, pick **Persona**. A global trait or stat needs no owner. *Shown while Persona: Night Vision* shows the true form to a player who has Night Vision.
 
 ### Order sets priority
 
@@ -230,7 +230,7 @@ Put the special states first and the fallback last. For a rule on each of *Wound
 | Place | Image | Rule | Shows |
 |---|---|---|---|
 | 1 | Wounded | *Health < 20%* | While Health is under 20% |
-| 2 | Armored | *Knight and You: Trusted Ally* | While both hold, and Wounded doesn't |
+| 2 | Armored | *Knight and Persona: Trusted Ally* | While both hold, and Wounded doesn't |
 | 3 | Plain | None | The rest of the time |
 
 - Drag a thumbnail to reorder. The rule goes with its image.
@@ -268,13 +268,13 @@ Import a SillyTavern PNG or JSON card, and it becomes an entity. The card's desc
 | **First message** | The entity's first Opening Narration |
 | Each **alternate greeting** | One more Opening Narration, in card order, at weight 1 |
 | The name macro, `{{char}}` | The **Character Name** chip, in the entity's description and openings. In the card's lorebook, the entity's name as plain text. |
-| The user macro, `{{user}}` | The [Player Name chip](Persona-Authoring#the-player-name-chip) |
+| The user macro, `{{user}}` | The [Persona Name chip](Persona-Authoring#the-persona-name-chip) |
 
 When these openings are in the draw, **Re-generate** on page one shows another greeting, like a swipe in SillyTavern. A card with no first message and no alternate greetings imports with no openings.
 
 > 💡 **The Character Name chip shows the entity's name, and it follows a rename.** Rename the entity, and its description and openings use the new name.
 
-> 💡 **`{{user}}` stays in the stored text, as the Player Name chip.** The shown page says the persona's name, or "you" with no persona. The entity's descriptions and the card's lorebook keep the chip too, and there it reads "the player" with no persona.
+> 💡 **`{{user}}` stays in the stored text, as the Persona Name chip.** The shown page says the persona's name, or "you" with no persona. The entity's descriptions and the card's lorebook keep the chip too, and there it reads "the player" with no persona.
 
 ## In the library
 <!-- keywords: standalone character, edit outside world, reusable npc, my characters list, saved character editor, credit and labels, library character stats -->
