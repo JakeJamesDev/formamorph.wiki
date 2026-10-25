@@ -27,7 +27,9 @@ Each location's background is on its **Media** tab. See [World Editor: Locations
 3. Select **Save**.
 
 ## The left column: how your world is listed
-<!-- keywords: rename my world, title, creator credit, byline, genre labels, categories, 3d body model, vrm glb, restrict who player is, default hero -->
+<!-- keywords: rename my world, title, creator credit, byline, genre labels, categories, restrict who player is, default hero -->
+
+The world's Avatars are on the **Media** tab. See [World Editor: Media](World-Editor-Media#avatars).
 
 | Field | What it does |
 |---|---|
@@ -35,7 +37,6 @@ Each location's background is on its **Media** tab. See [World Editor: Locations
 | **Author** | Your name on the card. |
 | **Tags** | The words the community browser filters on. |
 | **Thumbnail** | The card's image. **Generate with AI** under the frame makes one from your Player-Facing Description, or from the AI-Facing Description when that is empty. |
-| **Avatars** | **Advanced mode only.** The Avatars stored in this world. **Upload Avatar** adds a `.vrm` or `.glb` file. **Copy From Library** copies one of your Avatars. Rename a row to change its name in the **Avatar** dropdown. **Preview** opens its details, where **Export** saves the file. A delete names the entities that use the Avatar, and they go back to **None**. Pick an Avatar on each entity. See [World Avatars](Avatars#world-avatars). |
 | **Allowed Personas** | **Advanced mode only.** Decides which personas the player can pick: **Any** or **World Only**. See [Personas for Authors](Persona-Authoring#persona-rules). |
 | **Starts On** | **Advanced mode only.** Decides which persona a new player starts on. See [Personas for Authors](Persona-Authoring#persona-rules). |
 | **Background Music** | The track the world plays. Select **Add Sound** to pick a file. **Remove sound** clears it. |

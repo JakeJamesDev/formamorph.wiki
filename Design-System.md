@@ -36,6 +36,7 @@ Cards use `card` rather than inventing a second panel color. Destructive, succes
 - Put a short description below its control or beside a checkbox. Keep necessary detail behind the information control.
 - Use several suitable widget types. Do not convert every setting into the same control for visual uniformity.
 - Use the responsive option switcher for mutually exclusive choices: segmented options at `sm` and wider, a select below `sm`.
+- Inside a dense control, a short pick-many set can use the [segmented multi-select](#pattern-segmented-multi-select).
 - Keep long values inside the control column. Select triggers truncate instead of widening the row.
 
 ### Production mapping
@@ -1040,12 +1041,11 @@ The live reference draws the World Editor's registry as the rail beside sample p
 
 ### Composition
 
-- The World Editor reads: back, **World Editor**, a chevron, the world's name; the **Search World** field; the History pill; the Mode Select; Optimize Images as an icon button in Advanced; the Test Bench; Save with its menu.
+- The World Editor reads: back, **World Editor**, a chevron, the world's name; the **Search World** field; the History pill; the Mode Select; the Test Bench; Save with its menu.
 - The title is the surface's name. The world is the surface's subject, so its name follows the title. No tab's open item ever does.
 - Save is a split button. The face saves, and the chevron opens a menu that holds Export World and the Autosave checkbox in both modes. A checkbox row toggles in place and leaves the menu open.
 - Every Save label stacks in one grid cell, so the face is as wide as **Saving…** in every state. Saved uses the full `success` fill with `success-foreground` text and icon. After about 2 s it eases over 700ms to the muted Save. Failed uses the destructive fill and does not fade.
 - A polite live region beside Save announces Saving, Saved and Save failed. Mobile's icon-only face swaps its icon the same way.
-- Optimize Images shows a spinner while it runs, and its tooltip shows the progress.
 - Tour anchors, tutorial notes and Take Me There targets ride the controls they always named.
 
 ### Production mapping
@@ -1083,8 +1083,7 @@ The bar is desktop-only. On mobile the surface keeps its card header, and its fo
 | Saved | After the hold the face fades to the muted, disabled Save. The chevron stays enabled. |
 | Save failed | An alert icon and **Failed** on the destructive fill, enabled. Its tooltip and its accessible description say the save failed and a click tries again. It stays until a save succeeds. |
 | Simple | The Save menu holds Export World and Autosave. No other world action shows. |
-| Advanced | The Save menu holds Export World and Autosave. Optimize Images is an icon button before the Test Bench. |
-| Optimizing | The Optimize Images icon turns into a spinner, and its tooltip shows the count. A second click does nothing. |
+| Advanced | The Save menu holds Export World and Autosave. No other world action shows. |
 | Tour running | The Mode Select is disabled; its tooltip says to end the tour. |
 
 The live reference draws the World Editor's bar over sample controls and a sample world name. Its Save runs a short sample save through every state; **Make a Change** gives it something to save, and **Fail Saves** makes the next save fail. Every control changes only the reference's own state, and it never reads or writes authored worlds, saves, library data, or storage.
@@ -1301,7 +1300,8 @@ The live reference opens the production line in a store of its own under a sampl
 
 - One row at a time: the turn's request, a Tool round, or a background pass. **Show Silent Requests** gates the Tool and background rows.
 - The strip floats over the bottom edge of the narration frame, anchored to the top of the footer. It is out of flow, so the like prompt, the Pager and the action box never move.
-- The strip spans the frame's inner width. It has no fill. While it shows, the narration fades out over its bottom 3rem, like the Formaquestion column's top fade. The fade grows in over the last 32px of scroll and is gone at the end.
+- The strip spans the frame's inner width. It has no fill. While it shows, the narration fades out above it: clear under the strip's bottom 1rem, then a 2.5rem fade. The fade stays at every scroll position.
+- The narration also fades at both edges as it scrolls, like the Formaquestion column. Each fade grows in over the first 32px of content past its edge and is gone at that edge. While the strip shows, its fixed fade takes the bottom edge.
 - The narration gets no reserved padding. The strip can cover the newest line while a request runs.
 - The strip takes no pointer events, so the narration under it still scrolls and selects.
 
@@ -1311,7 +1311,7 @@ The live reference opens the production line in a store of its own under a sampl
 
 | Part | Holds | Notes |
 | --- | --- | --- |
-| **Glyph slot** | A 16px slot, hidden from assistive technology | Empty until the request glyphs land. |
+| **Glyph slot** | The request's animated glyph, 16px, hidden from assistive technology | Each glyph loops with a 400 ms pause, in the label's muted color. A new glyph waits until the old one has shown 300 ms, then crossfades in over 150 ms. With reduced motion on, it holds still. |
 | **Label** | The request's name, such as *Generating Narration…* | It truncates at 60% of the row. |
 | **Bar** | The indeterminate progress bar | It fills the rest of the row. |
 
@@ -1322,6 +1322,8 @@ The live reference opens the production line in a store of its own under a sampl
 | The row and the strip | `RequestStatusRow` and `RequestStatusStrip` in [`RequestStatusRow.tsx`](../src/components/game/RequestStatusRow.tsx) |
 | The background pass row | [`BackgroundPassStatus.tsx`](../src/components/game/BackgroundPassStatus.tsx) |
 | The host, in Pages and Chat | [`GamePanels.tsx`](../src/components/game/GamePanels.tsx) |
+| The glyph map and the glyphs | [`glyphMap.ts`](../src/components/game/statusGlyphs/glyphMap.ts) and [`StatusGlyph.tsx`](../src/components/game/statusGlyphs/StatusGlyph.tsx), over animate-ui's icons in `statusGlyphs/animate-ui/` and ours (quill, masks, split, thought cloud) in `statusGlyphs/icons/` |
+| The Thinking header's thought cloud | `ThinkingGlyph`, shown by `ThinkingLabel` in [`ReasoningBlock.tsx`](../src/components/game/ReasoningBlock.tsx) in the game and in Formaquestion |
 | Isolated reference | [`RequestStatusStripReference.tsx`](../src/components/design-system/RequestStatusStripReference.tsx) |
 
 ### Responsive behavior
@@ -1337,7 +1339,7 @@ Pages, Chat, desktop and mobile use the same strip. The label truncates before t
 | Background pass | One pass name by precedence, such as *Summarizing turn…*. It shows only between turns, with **Show Silent Requests** on |
 | Idle | No strip. The narration shows to the frame's bottom edge |
 
-The live reference shows each row in its strip over a sample frame, above a Pager that stays still.
+The live reference shows each row in its strip over a sample frame, above a Pager that stays still. Its Turn row steps through a turn's requests every 2 s, so the glyph swap shows. Below it, the glyph set loops with the requests each glyph serves, and the Thinking header's thought cloud.
 
 ### Writing review
 
@@ -2094,6 +2096,20 @@ The pill is the same size on desktop and mobile. The reference shows its three p
 The pill reads **You**. A screen reader hears it after the name.
 
 Open `#dev?modal=designSystem&tab=you-mark` for a plain row and a selected row in light, dark and the Purple palette.
+
+## Pattern: Segmented multi-select
+
+✅ Approved by the user on 2026-10-24 (media-tab Q66).
+
+A segmented control whose options turn on and off one by one, for a short pick-many set inside a dense control such as a Condition chip. A settings row with a pick-many choice still uses checkboxes.
+
+- 🧩 **Component.** `ToggleGroup` with `type="multiple"` in [`toggle-group.tsx`](../src/components/ui/toggle-group.tsx), at the chip's `h-6 px-2 text-helper` size. The production use is [`TimeConditionControls.tsx`](../src/components/editor/TimeConditionControls.tsx).
+- 🔢 **Order.** Options keep one fixed order, such as clock order, whatever was picked first.
+- 🔒 **Never empty.** When one option is left on, it is disabled, so the value can't empty.
+- 📱 **Width.** The group wraps inside its chip on a narrow screen, and the chip's remove button stays beside it. It does not switch to a select.
+- 🔊 **Name.** The group carries an `aria-label`; each option is a pressed or unpressed button.
+
+Open `#dev?modal=designSystem&tab=segmented-multi-select` for the time chip's controls with local state.
 
 ## UI and prototype workflow
 

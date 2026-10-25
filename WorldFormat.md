@@ -113,6 +113,7 @@ Import runs every world through a migration. The migration changes an older shap
 | A dictionary `key` or `secondaryKeys` as one comma-separated string | A list of keywords |
 | An entity `image` string | The first item of `images` |
 | An entity `images` list of strings | Each string as `{ "data": … }` |
+| A location `backgroundImage` string | The first item of `images` |
 | A location `entities` list | Each entity's `locations` |
 | A location `connections` list of names | Records in the top-level `connections` |
 | A connection with `from`, `to`, `twoWay` and `aiHint` | A connection with `a`, `b` and legs |
@@ -156,8 +157,17 @@ Write new files in the current shape. A file with `scripts` loads in an older ve
 | `openingsEnabled` | | Boolean | `false` stops every opening of the world, its locations and its entities from drawing. Absent = on |
 | `allowedPersonas` | | `"any"` \| `"world"` | Which personas the player can pick. `"world"` allows only this world's personas and its Custom Persona. Absent = `"any"` |
 | `startPersona` | | Object | The persona a new player starts on: `{ "source": "none" }`, or `{ "source": "world", "entityId": "<entity id>" }`. Absent = the player's default persona |
+| `mapBackground` | | Object | The picture behind the Locations canvas and the in-game Map. See below. Absent = none |
 
 See [Persona Rules](Persona-Authoring#persona-rules) for how the last two fields behave.
+
+**`mapBackground`** holds the world map art:
+
+| Field | Req. | Type | Meaning |
+|---|---|---|---|
+| `images` | ✓ | [Gallery image](#media-fields)[] | One or more images. In play, the Map shows the first visible one. A condition with no `owner` reads the played persona. The editor's canvas shows the first |
+| `frame` | ✓ | Object | `{ "x", "y", "width", "height" }` in canvas units. Every image fits inside it at its own aspect ratio |
+| `opacity` | ✓ | Number | From `0` to `1` |
 
 **`promptOverrides`** replaces some of the player's prompts while they play this world:
 
@@ -285,10 +295,12 @@ Each requirement has a `kind`:
 | `"group"` | `id`, `name`, `owner` | The owner has any trait in the group with this `id` |
 | `"playingAs"` | `id`, `name` | The player plays as the entity with this `id` |
 | `"stat"` | `id`, `name`, `owner`, `operator`, `value`, `unit` | The owner's stat with this `id` compares true against `value` |
+| `"time"` | `dayparts` | The story clock's time of day is one of `dayparts` |
 
 - `name` is optional. It holds the target's name, so a requirement still reads when the target is gone.
 - A `"stat"` requirement's `operator` is one of `">"`, `"<"`, `">="`, `"<="`, `"="` or `"≠"`. Its `unit` is `"raw"` for the stat's own units or `"percent"` for a share of the stat's min→max span. `{ "kind": "stat", "id": "health", "operator": "<", "value": 20, "unit": "percent" }` holds while Health is under 20% of its range.
 - `owner` is optional, and it applies only to a trait, group or stat an entity owns. A requirement that names a global item (a root trait, a root group or a global stat) reads the global scope, and the app drops any `owner` stored with it. Absent = the trait's own owner. `{ "kind": "you" }` checks the entity the player plays, and never holds when the player plays none. `{ "kind": "entity", "id": "<entity id>", "name": "…" }` checks that entity.
+- A `"time"` requirement's `dayparts` lists one or more of `"night"`, `"dawn"`, `"morning"`, `"midday"`, `"afternoon"` and `"evening"`. It has no `id`, `owner` or `not`. `{ "kind": "time", "dayparts": ["evening", "night"] }` holds from evening until dawn.
 - `not` is optional. `true` flips the requirement: it holds while its target is off. `{ "kind": "trait", "id": "paladin", "not": true }` holds while the owner doesn't have Paladin.
 - A requirement whose target is gone never holds, with or without `not`.
 
@@ -326,7 +338,7 @@ The world group with `system: "blueprints"`, and every group below it, holds Blu
 | `aiDescription` | | String | The full description the AI reads |
 | `aiSummary` | | String | A short description the AI reads where the full one is too long |
 | `description` | | String | An older field. The player reads it when `playerDescription` is absent |
-| `backgroundImage` | | [Image](#media-fields) | The background |
+| `images` | | [Gallery image](#media-fields)[] | The gallery, in author order. In play the backdrop shows the first visible image |
 | `imageTags` | | String | Comma-separated tags for image generation |
 | `ambientSound` | | [MediaAsset](#media-fields) | Looping sound |
 | `isStarting` | | Boolean | A new game can start here. One marked = every game starts there. Several = the player picks. None = any location. A played entity's `locations` join the choices |
@@ -603,17 +615,17 @@ An entity or a book in a world can follow a library item. Its `link` object reco
 ## Media Fields
 <!-- keywords: base64, embed binary, encode image, huge file size, web address string, audio encoding, mime, asset object -->
 
-**Images** (`thumbnail`, location `backgroundImage`, a gallery image's `data`, book `thumbnail`) hold one string:
+**Images** (`thumbnail`, a gallery image's `data`, book `thumbnail`) hold one string:
 
 - A base64 data URL, such as `data:image/png;base64,…`
 - Or an `http` or `https` URL. The app loads the image from that address
 
-**Gallery images** (entity `images`) are objects:
+**Gallery images** (entity and location `images`, and `mapBackground.images`) are objects:
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
 | `data` | ✓ | Image | The picture |
-| `requires` | | [Requirement rows](#trait-requirements) | The Visibility rule. Absent = always shown |
+| `requires` | | [Requirement rows](#trait-requirements) | The Visibility rule. Absent = always shown. On a location or the Map Background, a condition with no `owner` reads the played persona |
 
 **Background music** (`bgm`) is a base64 data URL.
 
