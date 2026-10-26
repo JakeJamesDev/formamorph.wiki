@@ -63,7 +63,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Scripts can now read the player's action and the turn number, with `turn.action` and `turn.number`.** The number matches each memory's turn, and undo and re-roll rewind it. Between turns, the action is empty. Test Code reads a sample action.
     - **Scripts can now hide or show a stat during play, with `hidden`.** The stat leaves or joins the panel with this turn's changes. Undo reverses the change. Hover cards and the Variable menu list it.
     - **Scripts can now read a location's parent, children and exits, with `location.parent`, `.children` and `.exits`.** Each exit has the place's name and travel hint, from the same list the AI picks a move from. Hover cards and the Variable menu list them.
-    - **Scripts can now switch dictionary entries on or off during play, with `enabled` and `constant`.** A Before the AI write reaches this turn's narration, and undo reverses the change. `entries` now lists disabled entries with `enabled: false`, so a script that walks every entry sees them.
+    - **Scripts can now switch dictionary entries on or off during play, with `enabled` and `constant`.** A Before the AI write reaches this turn's narration, and undo reverses it. `entries` lists disabled entries too. The Test Bench doesn't report a disabled entry that a script switches on.
     - **Scripts can now switch a whole dictionary on or off during play, with `enabled`.** A dictionary you ship off is listed as off, so a script can switch it on later. Undo reverses the change. Picked library dictionaries work too.
     - **Scripts can now read a stat's active band text, with `descriptor` and `previous.descriptor`.** The second reads the band at the turn start. It matches the band the AI reads, chips filled in, and reads empty when no band applies. Hover cards and the Variable menu list it.
     - **After the AI scripts can now read the turn's page and read or change its choices, with `turn.narration` and `turn.choices`.** The page includes During AI Output rewrites. Assign a choices list, or use `push`, `splice` or an index; each script reads the edits of the scripts before it. Earlier timings read both empty.
@@ -107,6 +107,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 #### 🔧 Fixed
 
 - **👤 User-facing**
+  - **World Tools:**
+    - **A world Tool on the narration or choices prompt no longer puts the model's planning into the story or choices.** Gemma models sometimes write a thought block first when a Tool is offered. It now shows as reasoning, and a thought that runs out of room retries without Tools.
+    - **A world Tool offered to the stat pass now gets called.** The stat reply's strict format blocked every call. The Tool round now runs first, and the reply still follows the format.
   - **Scripts:**
     - **The code editor's Variable menu lists groups first, then fields, then verbs.** Timing groups such as Narration and Player now sit right after This Stat or This Trait.
   - **Turning off Flash Attention in the Local Model panel now turns it off when the model loads.** A box you unchecked before stays unchecked. A quantized V Cache Type needs Flash Attention on.
@@ -121,8 +124,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The request status strip floats over the bottom of the narration, so the Pager and the action box stay still.** It works the same in Pages and Chat. A fade keeps the label readable over the text.
   - **One drag of a World Editor slider or color picker now undoes in one step.** A drag that started while another field had focus used to split into many undo steps.
   - **The Test Bench's AI Context tab now reads each entity's text with that entity's own traits and placeholders.** Descriptions, pronouns and relationship labels show what play shows, and Character Name shows the entity's name. A location's pins still win, as in play.
+  - **The Test Bench now accepts an entity whose images cover every pick of a required group.** A group with a minimum and maximum of one always has one pick, so one image always shows. Rows that pair picks of two such groups count too.
   - **Settings copy reads one way on every tab, and four labels drop their asides.** Context Window, Portrait Size, Landscape Size and Workflow now name the field, and the unit or format moves into the line beside it. Section hints and notes follow the same shape as row descriptions.
 - **🛠️ Developer tooling**
+  - **`tool-spill-probe.cli.ts` replays captured world requests with a Tool offered or withheld.** It counts reasoning spills, Tool calls and usable replies per arm. On the cloud model, stat-pass calls went from 0 of 20 to 20 of 20.
   - **`npm test` passes on a busy machine and lists slow tests with how much load slowed each.** Timeouts now catch only hangs. Delay checks run on a fake clock, and speed checks compare sizes instead of timing a budget. A file that only timed out reruns alone once.
 
 ---
