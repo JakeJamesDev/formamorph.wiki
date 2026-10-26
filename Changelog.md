@@ -69,6 +69,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **After the AI scripts can now read the turn's page and read or change its choices, with `turn.narration` and `turn.choices`.** The page includes During AI Output rewrites. Assign a choices list, or use `push`, `splice` or an index; each script reads the edits of the scripts before it. Earlier timings read both empty.
     - **In a world whose After the AI scripts use `turn`, choices now show once those scripts finish.** The scripted list shows once and never changes after it appears. Other worlds show choices as soon as the narration settles.
     - **Re-generate Choices now runs a world's After the AI scripts again, so a choice a script removed stays removed.** Only their choice edits apply. A `player` call shows nothing on that run, and the new list shows once the scripts finish.
+    - **The script editor now underlines a write to `clock`, `location` or `notes`, which a run ignores.** It also underlines a `push`, `splice` or other in-place edit of `turn.choices` outside After the AI. `location.move` and `clock.advance` stay valid.
   - **Feedback Questions:**
     - **Feedback has a Questions tab, where you ask the community, reply and vote on questions you share.** It opens on everyone's unanswered questions, most voted first. **Ask a Question** opens the form. Staff can move a thread between bug, suggestion and question.
     - **While you type a question's title, the Feedback dialog lists Similar Questions.** Select one to read it, vote and reply in the dialog. **Back** returns to your draft.
@@ -80,8 +81,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Admins trust an author in the Users tab and switch Listing Review on in the Server tab.** Trusted authors skip review. Moderation has a third segment, Auto-Approved, that lists their recent uploads and opens each listing.
     - **A live listing with an update waiting for review shows Update Pending, and you can compare or discard the update.** Mods see the changed fields side by side, both thumbnails and the changelog edits. A changelog entry you add to a live listing shows as Pending until a mod approves it.
   - **The Requires picker in a large world opens on Traits, Any Trait in a Group and Stats.** Each list splits by owner and shows a count of targets you can still add. Search still finds every target.
+  - **The World Editor's Downscale now turns every PNG, BMP and lossless WebP image into a smaller lossy WebP.** It works at any size. The size budgets changed too: thumbnail 200 KB, entity 1280 px and 250 KB, background 900 KB, map 1.5 MB.
 - **🛠️ Developer tooling**
   - **Typing `/turn test` in the action box plays a real turn on canned replies, with no model.** Its two-sentence narration keeps the choices in view. The turn lands in the story, so Rewind removes it. Add a profile such as `slow` to change the pace.
+  - **Web, Android and desktop builds ship the bundled worlds downscaled, re-encoded from the lossless files in the repo.** Set `FORMAMORPH_LOSSLESS_WORLDS=1` to ship the lossless files instead. `npm run fingerprints` records both forms, so the publish check knows each one.
 - **⚙️ Backend**
   - **Llama Server Engine:**
     - **The desktop build bundles a pinned llama-server.** One llama.cpp release tag names the version, and a fetch step downloads its Windows, macOS and Linux builds.
