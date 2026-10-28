@@ -133,6 +133,7 @@ The dialog has no close button. After **Decline**, the app asks again the next t
 | **Entities** | Entities to add to your library and your games. |
 | **Dictionaries** | Dictionaries that teach the AI a world's terms. |
 | **Avatars** | 3D avatars for any world. |
+| **Mascots** | Mascots for the Formaquestion window. |
 | **Prompts** | Prompt presets that change how the AI writes. |
 | **Contest** | The entries of a contest. It shows only while a contest exists. See [Contests](#contests). |
 
@@ -201,11 +202,26 @@ On your own listing, select **Add Entry**. Fill in **Title**, **Date** and **Wha
 | World | A new copy in your library's **Worlds** tab, with the content it requires and the add-ons you checked. |
 | Entity, Dictionary | Your library. A second download replaces the copy you have. |
 | Avatar | Your library's **Avatars** tab. |
+| Mascot | **Settings** → **Formaquestion** → **Mascot**, as a custom Mascot you can select, edit, duplicate and export. A second download replaces the copy you have. If you edited the copy, the app asks first. |
 | Prompt | **Settings** → **Prompts**. Select **Use This Preset** to switch to it. |
 
 A toast says when the download is done. A prompt preset that adds a script Tool warns you first. Read the script in the **Tools** tab. See [Tools](Tools).
 
-On formamorph.ai, the download button saves the file to your device instead. Prompt presets download only in the app. The website has no **Hidden** list and no Reports.
+On formamorph.ai, the download button saves the file to your device instead. Prompt presets and Mascots download only in the app. The website has no **Hidden** list and no Reports.
+
+### Supporter-Only Listings
+
+Staff can limit a listing's download to Patreon Supporters. Everyone can still open it, like it and comment on it. The main button on its card and in its details window changes with your account:
+
+| You are | The button reads | What it does |
+|---|---|---|
+| Signed out | **Sign In** | Opens the login dialog. |
+| Signed in, not a Supporter | **Patreon** | Opens the project's Patreon page. |
+| A Supporter or Supporter+ | **Install** | Installs the listing. The button then reads **Installed**. |
+
+The button reads **Checking…** while the app checks your Supporter status at start. Only Mascots can be installed so far. On a Supporter-only listing of another kind, a Supporter sees **Not Supported Yet**.
+
+Staff see **Limit to Supporters** beside **Pin** in the details window, and a heart on the card. Select it to limit the download to Supporters. Select **Open to All** to open the download to everyone again.
 
 ### When an Update Is Available
 
@@ -475,7 +491,7 @@ You can also read the **Suggestions** and **Questions** boards at [formamorph.ai
 
 A bug report includes your app version and platform. Nothing about your worlds or saves goes with it. The form keeps an unsent draft.
 
-Staff set each item's status. A bug is **Open**, **Need Info**, **Confirmed**, **Resolved** or **Won't Fix**. A suggestion is **Open**, **Considering**, **Planned**, **Declined** or **Done**. A question is **Open**, **Answered** or **Closed**, and a closed question takes no more replies. Replies show in the item's thread, under **Bugs**, **Suggestions** or **Questions**.
+Staff set each item's status. A bug is **Open**, **Needs Info**, **Confirmed**, **Pending Release**, **Fixed**, **Won't Fix** or **Duplicate**. A suggestion is **Open**, **Considering**, **Planned**, **Pending Release**, **Declined** or **Added**. **Pending Release** means the change is done and comes in the next update. A question is **Open**, **Answered** or **Closed**, and a closed question takes no more replies. Replies show in the item's thread, under **Bugs**, **Suggestions** or **Questions**.
 
 ### Accepted Answers
 
