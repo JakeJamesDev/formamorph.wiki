@@ -52,14 +52,14 @@ An item's placeholders roll once per playthrough. Every Item Copy shows the same
 | **Stackable** | Item Copies group into one row with a quantity. On by default. |
 | **Consumable** | The owner can use the item up. |
 | **Charges** | How many uses each Item Copy starts with. Leave it blank for none. |
-| **Bound** | The player can't drop the item or give it away. The story still can. |
+| **Bound** | The player can't drop the item or give it away. The player can still pick it up, and the story can still move it. |
 | **Slot** | The slot the item equips into. **Not Equippable** means it can't be worn or held. |
 | **Slot Size** | How much of the slot's capacity the item takes, such as 2 for a two-handed sword. |
 
 > ⚠️ An item with **Charges** never stacks. Setting charges turns **Stackable** off. Clearing them leaves it off until you turn it on.
 
 ## Effects
-<!-- keywords: stat effects, bonus, buff, equip bonus, raise strength, max health, regen, while equipped, while owned, first obtain -->
+<!-- keywords: stat effects, bonus, buff, equip bonus, raise strength, max health, regen, while equipped, while owned, first obtain, after consumed, potion, duration, timed effect -->
 <!-- route: worldEditorItem.effects -->
 
 An effect row changes one of the owner's own stats. Each row picks a stat, a facet, a timing and an amount.
@@ -74,6 +74,7 @@ An effect row changes one of the owner's own stats. Each row picks a stat, a fac
 |---|---|
 | ⚔️ **While Equipped** | While the item is equipped. Two equipped copies apply twice. |
 | 🎒 **While Owned** | While the owner has the item. Three copies still count once. |
+| 🧪 **After Consumed** | When the owner uses the item, for a set time or for good. Shows only for a **Consumable** item or one with **Charges**. |
 | ✨ **On First Obtain** | Once, the first time the owner gets the item. It stays after the item is gone. |
 
 - When an effect ends, it gives back exactly what it gave. A +2 that only fit +1 under the maximum takes back 1.
@@ -81,6 +82,18 @@ An effect row changes one of the owner's own stats. Each row picks a stat, a fac
 - Starting items apply their effects when the game starts.
 - An owner without the stat skips the row, and the log says so. The player's own stats come from the persona, not the Global Stats.
 - The log names the item for each change. A hidden item shows as "An item".
+
+### After Consumed effects
+<!-- keywords: consume, use item, drink, potion, buff duration, timed effect, permanent, second dose, refresh, charges, wand, recharge -->
+
+An **After Consumed** row also picks a **Duration**: **Permanent**, or an amount of story time in minutes, hours, days or weeks.
+
+- 🧪 **Use** lowers a stack by one. On an item with **Charges**, it spends one charge instead.
+- 🔋 At zero charges, a **Consumable** item is gone. Any other item stays, with **Use** off.
+- ⏳ A timed effect ends once the story clock passes its duration, and gives back exactly what it gave.
+- 🔁 A second dose while the effect runs restarts its timer. The effect doesn't stack.
+- ♾️ A **Permanent** effect never ends, and each dose applies it again.
+- 🎲 Each Item Copy keeps its own charges. Giving one wand away moves only its own count.
 
 ### Trait effects
 <!-- keywords: trait effects, grant trait, cursed ring, give trait, item trait -->
@@ -93,6 +106,7 @@ A trait effect row gives the owner a trait while its timing holds. Each row pick
 - ⏳ The trait's own requirements still apply. A granted trait whose requirement fails turns on once it holds.
 - ✋ The player cannot switch off a trait an item holds on.
 - ✨ **On First Obtain** grants the trait for good.
+- 🧪 **After Consumed** grants the trait for its duration, or for good when **Permanent**.
 - ⚙️ Automatic traits are not offered: they turn on by their own rules.
 
 ## Requirements
@@ -105,6 +119,26 @@ Requirement Rows on the **Requirements** tab set what an owner needs to equip th
 - 🗡️ The item's own effects never count, in either direction. A +2 Strength sword cannot meet its own Strength 5 requirement, and a cursed -2 Strength sword cannot fail it. Every copy of the same item on that owner is left out.
 - ⛔ Equipping fails, and the log names the requirement, when no row holds.
 - 🔄 An equipped item unequips on its own once no row holds, and its effects reverse. One unequip can set off another; the game settles them all, up to 10 rounds.
+
+## Scripts
+<!-- keywords: item scripts, when gained, when lost, when equipped, when unequipped, when consumed, item code, item event -->
+<!-- route: worldEditorItem.scripts -->
+
+The **Scripts** tab runs code on the item's events. It shows in Advanced mode.
+
+| Timing | Runs when |
+| --- | --- |
+| **When Gained** | An owner or a location gains an Item Copy |
+| **When Lost** | An owner or a location loses an Item Copy |
+| **When Equipped** | An Item Copy is equipped |
+| **When Unequipped** | An Item Copy is unequipped |
+| **When Consumed** | An Item Copy is used: one dose or one charge |
+
+- 🧑 `owner` is the Item Copy's owner, and empty while it lies at a location. `self` is the item.
+- 🔗 A script that gives or takes items runs those items' scripts too, 3 levels deep at most.
+- 🌱 Starting items run no script.
+
+The [Scripts Guide](ScriptsGuide#items) lists what an item script can read and write.
 
 ## Slots
 <!-- keywords: equipment slots, hand, ring, head, armor slot, capacity, two handed -->
@@ -138,3 +172,15 @@ Each row picks an item, a quantity and **Hidden**. A hidden item is there, but t
 - A persona-only entity that nobody plays gets no items.
 
 > ⚠️ Starting items appear only in a new game. A saved game never gains the items you add later.
+
+## Items in the story
+<!-- keywords: inventory pass, ai gives items, story picks up item, invented item, runtime item, item names, narrator item changes -->
+
+After each turn's narration, the **Inventory** prompt reads the turn and records what it did to items. It can give, take, move, equip, unequip and use up an item, and reveal a hidden one. It sees the items of the player, of the people here, and of the location.
+
+- 🔤 A name in the story matches your item when it's the same name, ignoring case and spaces. "iron sword" is your **Iron Sword**. "iron swords" is not.
+- ➕ A name that matches no item makes a plain item with that name: it stacks, it can be used up, and it has no slot and no effects. The same name later reuses it.
+- 🎒 The step runs only while the world has items or the game holds any. A world with no items never sends it.
+- ⚖️ The story can take a **Bound** item. Only the player's buttons can't.
+
+The step's prompt is on the **Prompts** tab in Settings, under **Inventory**.
