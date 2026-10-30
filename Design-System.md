@@ -1663,8 +1663,8 @@ Supporter Flair marks an account that supports the project on Patreon. It is a p
 
 ### Composition
 
-- 🎨 **Two tier tokens.** `--supporter` is magenta. `--supporter-plus` is purple. Both stay the same in every palette, so a palette never blurs a tier against its own primary color.
-- 🏷️ **Badges.** A pill with an icon. Supporter has a heart on a light tint. Supporter+ has a heart with a plus, a stronger tint, and an outline, so the tiers differ by shape and not only by hue.
+- 🎨 **Three tier tokens.** `--supporter` is magenta. `--supporter-plus` is purple. `--supporter-top` is amber. All stay the same in every palette, so a palette never blurs a tier against its own primary color.
+- 🏷️ **Badges.** A pill with an icon. Supporter has a heart on a light tint. Supporter+ has a heart with a plus, a stronger tint, and an outline. The top tier has a heart with hands, the same tint and outline, and a soft outer halo, so the tiers differ by shape and not only by hue.
 - 🔤 **Names.** The name takes its tier color. Use no other change to the name.
 - 🖼️ **Profile Image ring.** A ring in the tier color with a gap to the image, drawn inside the image's own footprint so the element keeps its size and no container clips it. The ring is 1 pixel at the two small sizes, 2 pixels at the middle sizes, and 3 pixels at the largest size.
 - 🧭 **Beside staff.** The staff badges stay square text tags in blue, green, and the palette's primary. A pill with an icon never reads as a staff tag.
@@ -1702,7 +1702,7 @@ Open `#dev?modal=designSystem&tab=supporter-flair` for the light and dark panels
 
 ### Writing review
 
-The badge labels are **Supporter** and **Supporter+**. Copy says Profile Image, never avatar.
+The badge labels are **Supporter**, **Supporter+**, and the top tier's working label **Supporter++**. Copy says Profile Image, never avatar.
 
 ## Pattern: Preset Header
 
@@ -2124,21 +2124,45 @@ A segmented control whose options turn on and off one by one, for a short pick-m
 
 Open `#dev?modal=designSystem&tab=segmented-multi-select` for the time chip's controls with local state.
 
+## Pattern: Collapsing Segmented Control
+
+✅ Approved by the user on 2026-10-30 (collapsing tabs prototype, variant C).
+
+A pick-one segmented control for a short set of options with icons, such as the main menu's library tabs. It shows as many labels as its cell holds, in three steps:
+
+| Step | Shows | When |
+|---|---|---|
+| Full | Every icon and label | Every label fits |
+| Selected | Icons, plus the selected option's label | The widest label alone fits, beside the other icons |
+| Icons | Icons only | Anything narrower |
+
+The Selected step is sized for the widest label, so a new pick never changes the step.
+
+- 🧩 **Component.** `CollapsingToggleGroup` in [`collapsing-toggle-group.tsx`](../src/components/ui/collapsing-toggle-group.tsx), built on `ToggleGroup` at its `h-10` size. The production use is the main menu's top bar in [`MainMenu.tsx`](../src/views/MainMenu.tsx).
+- 📏 **Room, not viewport.** It fills its parent and folds by that width. It never takes less than its icons-only width, so it can't overlap the controls beside it.
+- 💊 **One pill.** A single pill slides and resizes to the selected option. Labels open and close on the same 200 ms `cubic-bezier(0.2, 0, 0, 1)` as the Nav Rail. With reduced motion, both change at once.
+- 💬 **Tips.** An option that shows only its icon shows its name in a `Tip` on hover or focus. An option whose label shows has no tip.
+- 🎨 **Icons.** Options use the app's shared icons for each type, such as `KIND_TAB_ICONS` for library types.
+- 📱 **Mobile.** Below `md`, the main menu uses its bottom tab bar instead.
+- 🔊 **Name.** The group carries an `aria-label`. Each option keeps its label text, so a screen reader reads it when the label is folded.
+
+Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in a wide and a narrow cell, with local state.
+
 ## Pattern: Inventory Tab
 
 **Purpose:** Show the player's equipment and carried items in the game's side panel, and act on them in one click.
 
 > ✅ **Approved.** The user approved the layout on 2026-10-28 (Inventory ticket 03), with one change: side panel tabs show icons alone whenever their labels would overlap. The user approved the Use button and the Effects section on 2026-10-29 (Inventory ticket 06).
 
-**Density:** Compact, like the Stats and Traits tabs. Item rows are 36px tall; a charges line adds one meta line.
+**Density:** Compact, like the Stats and Traits tabs. Item rows are 36px tall; a uses line adds one meta line.
 
 ### Composition
 
 - 🗂️ **Owner card.** The played Persona's `PanelOwnerCard`, with the You pill. Under None it reads **You** with no pill.
 - 🛡️ **Equipped.** One row per world slot. The slot name sits left in meta text, with "1 of 2" under it when the slot holds more than one. The equipped items sit right, each with an Unequip button. A free slot reads **Empty**.
-- 🎒 **Carried.** One row per Item Copy: the name, ×count for a stack, a lock for Bound, and a charges line. Icon buttons on the right: Use (only for a Consumable or charged item), Equip (only for an item with a slot), Drop and Give.
-- ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one of a stack or one charge, and turns off at zero charges.
-- ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Consumed effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
+- 🎒 **Carried.** One row per Item Copy: the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
+- ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one use, and turns off at zero uses.
+- ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Use effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
 - 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the present entities as `CompactSelectionRow`s, or "Nobody is here."
 - 🔒 **Bound.** Drop and Give stay in place, disabled, with the reason in their tooltips.
 - 🏷️ **Tab strip.** The side panels' strips show labels only while every label fits its cell. Otherwise each tab shows its icon, and the tooltip names it.
@@ -2165,7 +2189,7 @@ The tab fills the right panel on desktop and the **Status** sheet on mobile. Row
 | Bound | Drop and Give disabled; Equip still works. |
 | Hidden Item Copy | Never shown. A hidden equipped item still counts in its slot's fill. |
 | Equipped row | Use (when it applies) and Unequip. Drop and Give act on carried rows. |
-| Zero charges | Use stays in place, disabled: "Use Ash Wand: no charges left". |
+| Zero uses | Use stays in place, disabled: "Use Ash Wand: no uses left". |
 | Nothing carried | "You carry nothing." |
 | No items in the world | No Inventory tab. |
 

@@ -62,7 +62,7 @@ In the game, your AI gets only what you have met, together with the guide sectio
 - 🧭 **What you have met.** The characters, places and items you have met, with the descriptions the game shows you. Your visible stats and your own traits.
 - 📚 **Lore.** The dictionary entries whose keywords are in your question, the story so far or what you have met. With **Semantic Lore** on, an entry close in meaning to your question also counts.
 
-Your AI never gets a character you have not met, an AI description, a diary, a hidden stat or a hidden trait. When you undo a turn, it forgets what that turn showed. When you ask what to do next, it gives what it would try as its own opinion, not the solution. The names under **Sources** do not open the editor, so selecting one can't show you spoilers.
+Your AI never gets an AI description, a diary, a hidden stat or a hidden trait. It gets only the characters, places and items you have met, plus the world's lore entries that your question or the story brings up. A lore entry can name something you have not met yet. When you undo a turn, it forgets what that turn showed. When you ask what to do next, it gives what it would try as its own opinion, not the solution. The names under **Sources** do not open the editor, so selecting one can't show you spoilers.
 
 The story so far has a size limit of its own. **Read the World** turns all of this off too. Open Chat worlds follow the same rules.
 
@@ -445,7 +445,7 @@ Until the answer starts, a line under your question says what it waits on: **Che
 - With **Image Attachments** on, a question can carry up to 4 images, the same as an action. **Attach images** shows next to the field, and a paste or a drop on the field adds an image. The images go with that question only, and the app does not store them.
 - **Clear Conversation**, in the **⋮** menu, removes every question and answer, and ends an answer that is coming in.
 - While a game turn generates, **Send** waits. **Search** and **Guide** still work.
-- The answer is in your **AI Language**. Control names stay as the guide writes them. See [Settings](Settings).
+- The answer is in your **AI Language**. Control names stay as the guide writes them, and names from your world stay as the world writes them. See [Settings](Settings).
 - Enter sends the question. Shift+Enter starts a new line.
 - **Stop** ends an answer and keeps its text.
 - **Scroll to End**, the round arrow above the question field, shows while the end of the conversation is more than half a window height away. Select it to go to the end and keep following the answer. See [How to Return to the Newest Answer](#how-to-return-to-the-newest-answer).
