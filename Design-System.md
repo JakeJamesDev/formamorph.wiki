@@ -44,6 +44,7 @@ Cards use `card` rather than inventing a second panel color. Destructive, succes
 | Need | Component |
 | --- | --- |
 | Section heading and divider | `Section` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
+| Section heading with a help button | `SectionHeading` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx), as in `EntityListSection` |
 | Label/control alignment | `Row` and `RowLabel` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
 | Checkbox plus description | `CheckRow` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
 | Segmented desktop / select mobile | `OptionSwitcher` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
@@ -2223,13 +2224,14 @@ Editor detail panels, the game's side panels, the library editors' headers and t
 
 - 🗂️ **Owner card.** The played Persona's `PanelOwnerCard`, with the You pill. Under None it reads **You** with no pill.
 - 🛡️ **Equipped.** The [Body Layout](#pattern-body-layout) figure, with no labels, up to 320px tall and centered. Its width follows the Body's aspect, up to the panel's width.
-- 🖼️ **Filled box.** The image at its own aspect, in a frame that fits it. An All of item draws in each box it fills. No image, or one that fails, shows the name. The frame opens a popover with the item's row, and only the frame takes the pointer, so a tap on the margin reaches the box below.
+- 🖼️ **Filled box.** The item's icon, with its name in the tooltip. An item set to None shows its image at its own aspect, in a frame that fits it. With no image, or one that fails, None is a plain filled box. An All of item draws in each box it fills. The frame opens a popover with the item's row, and only the frame takes the pointer, so a tap on the margin reaches the box below.
 - ⬜ **Empty box.** A blank outline. Hover or tap shows the slot's name.
-- 🎒 **Carried.** One row per Item Copy: the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
+- 🎒 **Carried.** One row per Item Copy: the same icon or image as the box, the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
 - ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one use, and turns off at zero uses.
 - ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Use effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
 - 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the entities in the scene, each under its label, as `CompactSelectionRow`s, or "Nobody is in the scene."
 - 🔒 **Bound.** Drop and Give stay in place, disabled, with the reason in their tooltips.
+- 🔍 **Item popup.** The name's button covers the row, and the row's buttons sit above it. It opens an [Entity Popup](#pattern-entity-popup)'s layout with the item's image, description, with State, count and uses beside its name. With no image it is a short 520px window.
 - 🏷️ **Tab strip.** The side panels' strips are [collapsing tab strips](#as-a-tab-strip): every label, then only the selected tab's, then icons alone. A folded tab's tooltip names it.
 
 ### Production mapping
@@ -2241,6 +2243,7 @@ Editor detail panels, the game's side panels, the library editors' headers and t
 | Its data and its one write | `useInventoryPanel` in [`useInventoryPanel.ts`](../src/components/game/useInventoryPanel.ts), through `applyInventoryOps` in [`inventory/index.ts`](../src/lib/inventory/index.ts) |
 | The measured tab strip | `CollapsingTabsList` in [`collapsing-tabs-list.tsx`](../src/components/ui/collapsing-tabs-list.tsx) |
 | The host | `RightPanel` in [`GamePanels.tsx`](../src/components/game/GamePanels.tsx) |
+| The item popup, also opened from `EntityEquipped` in [`EntityEquipped.tsx`](../src/components/game/EntityEquipped.tsx) | `ItemModal` in [`ItemModal.tsx`](../src/components/modals/ItemModal.tsx) |
 | Isolated reference | [`InventoryTabReference.tsx`](../src/components/design-system/InventoryTabReference.tsx) |
 
 ### Responsive behavior
@@ -2265,6 +2268,46 @@ The tab fills the right panel on desktop and the **Status** sheet on mobile. Row
 Button names are verb-first and name the item: "Equip Greatsword", "Drop Ash Wand: Bound". Status lines are short sentences. Item names are authored and keep their own voice.
 
 Open `#dev?modal=designSystem&tab=inventory-tab`, or `#dev?view=gameViewer&fixture=items&tab=inventory` for the tab in a game.
+
+## Pattern: Entity Popup
+
+**Purpose:** Show an entity's picture and everything the player can read about it at once, in game.
+
+> ✅ **Approved.** The user approved the layout on 2026-11-01 from a mock on `prototype/entity-popup-layout`.
+
+**Density:** The picture leads. The text column holds the description, its actions, Equipped and the sound.
+
+### Composition
+
+- 🖼️ **Picture.** The left 3/5, at its own aspect and top-aligned. Its corner buttons and gallery controls stay on it.
+- 📝 **Text.** The right 2/5. It starts level with the picture and scrolls on its own.
+- 📐 **Dialog.** 1040px wide at most, and 90% of the screen tall.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The body | `EntityCardBody` with `sideBySide` in [`EntityCard.tsx`](../src/components/game/EntityCard.tsx) |
+| Met entities | `EntityModal` in [`EntityModal.tsx`](../src/components/modals/EntityModal.tsx) |
+| Strangers | `StrangerModal` in [`StrangerModal.tsx`](../src/components/modals/StrangerModal.tsx) |
+| Items | `ItemModal` in [`ItemModal.tsx`](../src/components/modals/ItemModal.tsx) |
+| Isolated reference | [`EntityPopupReference.tsx`](../src/components/design-system/EntityPopupReference.tsx) |
+
+### Responsive behavior
+
+Two columns start at the `lg` breakpoint (1024px). Below it the picture sits above the text and takes 3/4 of the height. The tour's In Play pane has no fixed height, so it leaves `sideBySide` off and always stacks.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Portrait art | Fills the column's height. |
+| Landscape art | Fills the column's width, with empty space below it. |
+| Avatar or 3D model | Fills the column. |
+| No picture | The text takes the full width. |
+| Long text | The text column scrolls and the picture stays in place. |
+
+Open `#dev?modal=designSystem&tab=entity-popup`, or `#dev?view=gameViewer&fixture=entityStats&tab=entities` and select an entity's name twice.
 
 ## Standard: In-Use Delete
 
