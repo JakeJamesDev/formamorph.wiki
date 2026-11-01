@@ -30,6 +30,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Items can now be unidentified, showing the player only an Unidentified Name and Description until the story reveals them.** The narrator sees both faces. Effects still apply. Scripts read both faces and can reveal.
     - **The Inventory prompt now records a use, a change of State, and an item's true nature becoming known.** Opening a letter or lighting a lantern keeps the item. Burning or shattering one still removes it with no effect.
     - **The player and each entity now have a Body setting their equipment slots; traits and scripts can change it.** Each entity picks a Body on its Items tab; the first Body is the Default. Items the new Body has no slot for come off and stay carried. The narrator sees the slots, never the Body's name.
+    - **Each Body in Equipment Settings now has a figure, where you drag and resize a box for each slot.** Pick Humanoid, Quadruped, Plain or your own picture under Backdrop, and use Snap to Others to line boxes up.
   - **Supporters can play on the new Formamorph AI endpoint preset with no key or setup.** Select it next to the Demo AI in Settings. Your Patreon support sets the context window.
 - **🛠️ Developer tooling**
   - **World files now list Bodies, and each entity equips into the slots of its own Body.** A slot is a name only; each Body entry gives it a capacity. An entity picks a Body, the first one, or None. See World Format.
@@ -47,6 +48,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Items the story makes up now get a short description, shown in the Inventory tab and sent to the narrator.** An item keeps the first description it gets. The description tells what the item is and how it looks, not where it lies.
     - **Emberwatch now has 32 items: starting gear for each hero, cold iron, remedies, grave goods and the broken crown.** Search the keep and the barrow for hidden finds, some unidentified. Lay both crown halves on the king's bier to end the Wight. The heroes and cast start wearing their gear.
     - **Requirement Rows can now require an item's State word and whether it is identified.** Both combine with Not. A lantern can grant Darkvision only while it is "lit".
+    - **The Inventory tab draws what you wear on a figure, above Carried.** An item that takes two slots shows in both boxes. Select a filled box for Use and Unequip, or an empty one for its slot's name.
   - **Formaquestion:**
     - **Formaquestion Settings gain a Read the World switch and two world rules prompts.** The switch is on by default. Custom presets can edit the **Editor World** and **Game World** prompts. Older preset files still import.
     - **In game, Formaquestion Tools and the code test see only what you have met.** They read player descriptions and visible stats, never AI descriptions, diaries, hidden stats or unmet characters and places.
@@ -77,6 +79,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Formaquestion Tools now choose which kinds of question get them.** Pick the kinds in Sorted As; new Tools go to How-to, Code and Your world.
   - **Items:**
     - **Items in the World Editor can equip into either of several slots, or all of them.** A dagger fits either hand, and a greatsword takes both. In the Inventory tab, Equip lets you pick the slot.
+    - **Scripts can name a slot when they equip, and a starting item can name its slot.** Call `copy.equip("Off Hand")`. An item that takes both hands reads under each hand in `body`. In a placement, pick a slot for an Equipped item that fits several.
+    - **When the story puts an item in a certain slot, your Inventory now shows it equipped in that slot.** The AI sees every slot an item fits, such as either hand for a dagger or both for a greatsword.
   - **Tabs in editors and game side panels show every label, then only the selected tab's, then icons as room shrinks.** Each strip folds by its own width, not the window's, so no label gets cut off. Hover an icon to see its name.
   - **Formaquestion's new Sort Questions setting sends small talk, how-tos, code and world questions only what each needs.** It's off by default; turn it on in Formaquestion Settings → General, and pick a small model under Sorting Endpoint.
 - **🛠️ Developer tooling**
@@ -88,6 +92,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A new inventory slots probe measures whether the Inventory prompt equips only into an owner's slots.** It runs the prompt before slots, with slots, and with the equip clause, each in the same batch.
   - **Scene Presence:**
     - **A narration probe measures how often an unmet stranger's true name reaches the prose with Thinking Mode Off.** `narration-stranger-probe.mjs` scores name leaks and label use per case, and a guard case where the stranger gives their name.
+  - **Trailer:**
+    - **The trailer's authoring section builds a stack of four cards: map, profile, travel and inventory.** Each card lands on the last and holds 2 s or its caption's reading time. The tall cut plays it as a column and runs 65 s.
   - **`world-question-probe.cli.ts` scores Formaquestion's world answers on the bundled worlds, editor and game apart.** Game cases ask on hand-written saves. It scores grounded facts, leaks of unmet or hidden text, and opinion phrasing, against a Read the World off arm and a full-world arm.
 
 #### ➖ Removed
@@ -122,6 +128,13 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The Test Bench Opening tab no longer shows the "at" location pick.** Opening starts at its own Starting Location pick, so the unused pick is gone.
   - **A world whose only choice is its Custom Persona opens Enter World instead of skipping it.** You can type your **Name** and **Description** before the game starts.
   - **Search World's Replace All no longer gives two Tools the same name.** The first Tool takes the new name. Search World skips the later Tool and counts it as skipped.
+  - **In Simple mode, Search World no longer finds text in an item's scripts.** The item's Scripts tab is hidden there, so the match opened nothing. Advanced mode still finds it.
+  - **Renaming a Group to a name another Group has now says so.** A red line under the name field reads "A group already has this name." and clears when you type again.
+  - **Scripts now skip entities, places and dictionary entries whose name is only spaces.** Before, a script reached each under its blank name. They now count as unnamed.
+  - **The World Editor marks a Persona-Only entity's Others openings with a Never Draws badge and no draw chance.** Other rows' chances no longer count them. The entity's Openings tab now says only Self openings draw.
+  - **A skipped Tool rename in Find and Replace now says why.** The notice names the reason, such as another Tool already using the name.
+  - **World tiles on the Main Menu now appear faster each time it opens.** The bundled worlds load only when one is new or has changed.
+  - **The Openings checkbox and hint now count only openings that can draw.** Text only on a Custom Persona's Others rows leaves the default opening on.
 - **🛠️ Developer tooling**
   - **Scene Presence:**
     - **Script Test Runs, Tools and the Test Bench now read `met` with the full start rule.** A stranger tied to the persona by a relationship or a Known In pick reads met, as in play.
