@@ -75,6 +75,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Test Bench's opening preview and the AI Context show a stranger under its Stranger Name.** The true name stays beside it, as in the first turn of play.
   - **Formaquestion Tools:**
     - **Formaquestion Tools now choose which kinds of question get them.** Pick the kinds in Sorted As; new Tools go to How-to, Code and Your world.
+  - **Items:**
+    - **Items in the World Editor can equip into either of several slots, or all of them.** A dagger fits either hand, and a greatsword takes both. In the Inventory tab, Equip lets you pick the slot.
   - **Tabs in editors and game side panels show every label, then only the selected tab's, then icons as room shrinks.** Each strip folds by its own width, not the window's, so no label gets cut off. Hover an icon to see its name.
   - **Formaquestion's new Sort Questions setting sends small talk, how-tos, code and world questions only what each needs.** It's off by default; turn it on in Formaquestion Settings → General, and pick a small model under Sorting Endpoint.
 - **🛠️ Developer tooling**
@@ -87,6 +89,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Scene Presence:**
     - **A narration probe measures how often an unmet stranger's true name reaches the prose with Thinking Mode Off.** `narration-stranger-probe.mjs` scores name leaks and label use per case, and a guard case where the stranger gives their name.
   - **`world-question-probe.cli.ts` scores Formaquestion's world answers on the bundled worlds, editor and game apart.** Game cases ask on hand-written saves. It scores grounded facts, leaks of unmet or hidden text, and opinion phrasing, against a Read the World off arm and a full-world arm.
+
+#### ➖ Removed
+
+- **🛠️ Developer tooling**
+  - **Removed the hidden Load World file input from the World Editor.** No button opened it, so the input and its handler never ran.
 
 #### 🔧 Fixed
 
@@ -105,6 +112,16 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **On a Mac, Download now returns the version number to Update Available once the .dmg opens in your browser.** The update dialog says the download opened in your browser, with no stuck progress bar.
   - **Prompt presets and Mascots downloaded from formamorph.ai now import into the app.** A preset saves as a `.preset.json` share file, and a Mascot saves as its card image.
   - **Optimize Images now keeps the Map Background images it re-encoded.** Before, only the thumbnail came back, and one undo now reverts the map with the rest.
+  - **Importing an entity card keeps each opening set to Self.** Before, every Self opening came back as an Others opening.
+  - **The World Editor's Search World now finds text on the Items, Scripts and Tools tabs.** A match opens its item, script or Tool, and Replace works there too.
+  - **The entity Avatar dropdown now shows in Simple mode.** You can assign an Avatar you upload in the Media tab without switching to Advanced mode.
+  - **The World Editor marks the Custom Persona's Others openings with a Never Draws badge and no draw chance.** Other rows' chances no longer count them. The entity's Openings tab now says only Self openings draw.
+  - **The 🔗 marker on a World Editor row now reads Link pending save until you save the world.** Before, only the footer button showed it, and the row always read Linked.
+  - **Two scripts that run in the same moment no longer draw the same random numbers.** Every script run now gets its own `Math.random` seed, not only Tools.
+  - **Scripts now skip dictionary entries that have no name.** Before, all unnamed entries shared one blank name, so a script reached only one of them.
+  - **The Test Bench Opening tab no longer shows the "at" location pick.** Opening starts at its own Starting Location pick, so the unused pick is gone.
+  - **A world whose only choice is its Custom Persona opens Enter World instead of skipping it.** You can type your **Name** and **Description** before the game starts.
+  - **Search World's Replace All no longer gives two Tools the same name.** The first Tool takes the new name. Search World skips the later Tool and counts it as skipped.
 - **🛠️ Developer tooling**
   - **Scene Presence:**
     - **Script Test Runs, Tools and the Test Bench now read `met` with the full start rule.** A stranger tied to the persona by a relationship or a Known In pick reads met, as in play.
