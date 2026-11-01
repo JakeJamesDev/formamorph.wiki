@@ -4,7 +4,7 @@
 
 > 🛠️ Part of the [World Editor](WorldEditor) guide.
 
-Items are the objects of your world that someone can own: a sword, a potion, a key, a cursed ring. Each one is defined once on the **Items** tab.
+Items are the objects of your world that the player or an entity can own: a sword, a potion, a key, a cursed ring. Each one is defined once on the **Items** tab.
 
 ## Why it exists
 <!-- keywords: ai forgets items, narrator invents gear, keep track of objects, persistent items -->
@@ -17,12 +17,14 @@ Without items, a sword exists only in the prose, and the narrator forgets it a f
 
 1. Open the **Items** tab. It sits right below **Entities**.
 2. Type the item's name in the **Filter Items** box.
-3. Select the **+** button (**Add Item**).
+3. Select the **Add Item** icon button (+).
 4. The new item opens in the panel. Give it an image on the **Profile** tab.
 5. On the **Descriptions** tab, write the **AI-Facing Description**.
 6. Select **Save**.
 
-> 💡 Drag an item by its grip to change the order of the list. Use the row's buttons to duplicate or delete it.
+- With the box empty, the new item is named "New Item".
+- Drag an item by its grip to change the order of the list.
+- Use the row's buttons to duplicate or delete an item. Deleting an item also removes it from every **Starting Items** list.
 
 ## The panel
 <!-- keywords: item tabs, profile, descriptions, item image, item placeholders, image rule -->
@@ -34,8 +36,10 @@ The item panel works like the entity panel.
 |---|---|
 | **Profile** | The name, the images with their rules, and the image tags |
 | **Descriptions** | The player-facing and AI-facing descriptions, in Advanced mode the **AI-Facing Summary**, and the **Unidentified Name** and **Unidentified Description** |
-| **Properties** | Value, Stackable, Uses, When Empty, Bound, Slot and Slot Size |
-| **Effects** | The stat effect rows: what the item does to its owner's stats |
+| **Properties** | Value, Stackable, Uses, State, When Empty, Bound, Slot and Slot Size |
+| **Effects** | The stat and trait effect rows: what the item does to its owner |
+| **Requirements** | The [Equip Requirements](#requirements) |
+| **Scripts** | The item's [scripts](#scripts) (Advanced mode only) |
 | **Placeholders** | The item's own placeholders (Advanced mode only) |
 
 An image's **Visibility Rule** reads whoever owns the item. A Condition with no owner reads as **Item Owner**.
@@ -46,7 +50,7 @@ An item's placeholders roll once per playthrough. Every Item Copy shows the same
 <!-- keywords: unidentified, identify, mystery item, cursed item, true name, hidden identity, unidentified name, unidentified description -->
 <!-- route: worldEditorItem.descriptions -->
 
-An item can hide what it really is until the story reveals it. A cursed ring can look like a plain ring.
+An item can hide its true name and description until the story reveals them. A cursed ring can look like a plain ring.
 
 | Field | What it does |
 |---|---|
@@ -149,7 +153,7 @@ A trait effect row gives the owner a trait while its timing holds. Each row pick
 <!-- keywords: equip requirements, strength needed, cannot equip, unequips, requirement -->
 <!-- route: worldEditorItem.requirements -->
 
-Requirement Rows on the **Requirements** tab set what an owner needs to equip the item. Any one row that holds is enough. With no rows, anyone can equip it.
+Requirement Rows on the **Requirements** tab set what an owner needs to equip the item. Any one row that holds is enough. With no rows, any owner can equip it.
 
 - 🧑 A Condition with no owner reads the item's owner.
 - 🗡️ The item's own effects never count, in either direction. A +2 Strength sword cannot meet its own Strength 5 requirement, and a cursed -2 Strength sword cannot fail it. Every copy of the same item on that owner is left out.
@@ -174,20 +178,61 @@ The **Scripts** tab runs code on the item's events. It shows in Advanced mode.
 - 🔗 A script that gives or takes items runs those items' scripts too, 3 levels deep at most.
 - 🌱 Starting items run no script.
 
-The [Scripts Guide](ScriptsGuide#items) lists what an item script can read and write.
+The [Scripts Guide](Scripts-Reference#items) lists what an item script can read and write.
 
-## Slots
-<!-- keywords: equipment slots, hand, ring, head, armor slot, capacity, two handed -->
-<!-- route: worldEditor.overview -->
+## Equipment Settings
+<!-- keywords: equipment, equipment settings, slots, bodies, body, hand, ring, head, armor slot, capacity, two handed, dog, creature, default body -->
+<!-- route: worldEditor.items -->
 
-Slots are the places an item can be equipped, such as Hand or Ring. You set them once for the whole world, on the **Overview** tab under **Slots**. The player and every entity share the same slots.
+**Equipment Settings** sits at the top of the **Items** list. It holds three sections:
 
-1. Open the **Overview** tab.
+| Section | What it sets |
+|---|---|
+| 🧤 **Slots** | The places an item can be equipped, such as Hand or Ring |
+| 🧍 **Bodies** | Which slots an owner has, and how many items fit in each |
+| 🎒 **Persona Items** | What the player starts with (see [Starting Items](#starting-items)) |
+
+### Slots
+
+Slots are one list for the whole world, so a helmet fits every Body with a Head.
+
+1. Select **Equipment Settings**.
 2. Under **Slots**, select **Add Slot**.
 3. Type the slot's name.
-4. Set its capacity: how many item units fit. A Ring slot with capacity 2 holds two rings.
 
-When you delete a slot that items use, the editor asks first. Those items become not equippable.
+Drag a slot by its grip to reorder the list.
+
+### Bodies
+
+A Body is a name and a list of slots, each with a **Capacity**. A Humanoid can have Hand with Capacity 2 and Ring. A Dog can have only Collar.
+
+1. Under **Bodies**, select **Add Body**.
+2. Expand it and type its **Name**.
+3. Pick a slot from **Add Slot**, then set its **Capacity**.
+
+- 🥇 **The first Body is the Default.** Every entity without a pick uses it, and so do entities the AI adds. Drag a Body by its grip to change which one is first.
+- ⚠️ Two Bodies with one name get a warning. Scripts pick a Body by its name.
+- 📏 An item's **Slot Size** can't be larger than the biggest Capacity any Body gives its slot. Lower a Capacity, and Slot Sizes above it drop to match.
+- 🚫 A world with no Bodies gives no one a slot.
+
+### Each entity's Body
+
+An entity picks its Body at the top of its **Items** tab:
+
+| Option | Means |
+|---|---|
+| **Default (Humanoid)** | The first Body, whichever it is now |
+| **None** | No slots. The entity can carry items but can't equip them |
+| A Body's name | That Body |
+
+The **Custom Persona** entity's Body is also the player's when they pick **None** or a library persona.
+
+### Deleting a slot or a Body
+
+A slot or Body nothing uses deletes at once. One in use asks first, and says what changes:
+
+- **Slot:** its Body entries go, and the items that equip into it lose their slot.
+- **Body:** the entities that picked it go back to **Default**, and trait Body rows that named it go blank.
 
 ## Starting Items
 <!-- keywords: starting items, starting gear, give items, place items, loot, hidden item, treasure, merchant stock, persona items -->
@@ -197,27 +242,38 @@ Starting items are the items a new game begins with. You can place them in three
 
 | Where | Where to set it |
 |---|---|
-| 👤 The player | **Overview** tab, under **Persona Items**. The player gets them whoever they play. |
+| 👤 The player | **Equipment Settings**, under **Persona Items**. The player gets them whoever they play. |
 | 🧑 An entity | The entity's **Items** tab |
-| 📍 A location | The location's **Items** tab. They lie there for anyone to pick up. |
+| 📍 A location | The location's **Items** tab. They lie there for the player or any entity to pick up. |
 
 Each row picks an item, a quantity and **Hidden**. A hidden item is there, but the player doesn't see it until the story reveals it.
 
 - When the player plays a world entity, that entity's starting items are the player's.
-- Two rows of the same stackable item on one owner become one stack. A hidden row stays its own row.
+- Two rows of the same stackable item on one owner become one stack. Hidden rows stack only with hidden rows.
 - A persona-only entity that nobody plays gets no items.
 
 > ⚠️ Starting items appear only in a new game. A saved game never gains the items you add later.
 
+### Equipped
+<!-- keywords: start equipped, starting equipment, starting armor, wear at start, equipped at start -->
+
+On the player or an entity, a row whose item has a slot also shows **Equipped**. ⚔️ An Equipped item starts the game equipped, and its **While Equipped** effects apply from the first turn.
+
+- Rows equip in list order. When a slot is full, a later row unequips the earlier item, which starts carried.
+- A row with a quantity equips each copy in turn. Three rings in a slot that holds two leave one carried.
+- An item that can't be equipped starts carried. The row warns you when its Body has no room for it.
+- An item whose [Requirements](#requirements) fail at the start also starts carried.
+- An Equipped item can also be **Hidden**. It fills its slot, but the player doesn't see it.
+
 ## Items in the story
 <!-- keywords: inventory pass, ai gives items, story picks up item, invented item, runtime item, item names, narrator item changes -->
 
-After each turn's narration, the **Inventory** prompt reads the turn and records what it did to items. It can give, take, move, equip, unequip and use an item, change its State, and reveal a hidden or unidentified one. It sees the items of the player, of the people here, and of the location.
+After each turn's narration, the **Inventory** prompt reads the turn and records what it did to items. It can give, take, move, equip, unequip and use an item, change its State, and reveal a hidden or unidentified one. It sees the items of the player, of the entities in the scene, and of the location.
 
 - 🧪 A use follows the item's **When Empty**. For a plain item the story made, the story says whether the use kept it or used it up.
-- 🔤 A name in the story matches your item when it's the same name, ignoring case and spaces. "iron sword" is your **Iron Sword**. "iron swords" is not. An unidentified copy also matches its **Unidentified Name**.
+- 🔤 A name in the story matches your item when it's the same name, ignoring case and the spaces at the ends. "iron sword" is your **Iron Sword**. "iron swords" is not. An unidentified copy also matches its **Unidentified Name**.
 - ➕ A name that matches no item makes a plain item with that name: it stacks, it can be used, and it has no slot and no effects. The same name later reuses it.
 - 🎒 The step runs only while the world has items or the game holds any. A world with no items never sends it.
 - ⚖️ The story can take a **Bound** item. Only the player's buttons can't.
 
-The step's prompt is on the **Prompts** tab in Settings, under **Inventory**.
+The step's prompt is on the **Prompts** tab in Settings, under **Inventory**. That tab shows in Advanced mode.

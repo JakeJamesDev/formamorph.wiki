@@ -170,7 +170,7 @@ Open `#dev?modal=designSystem&tab=prompt-chips` for the production-backed [Promp
 
 ### Built-in Placeholder chips
 
-Built-in Placeholders (**Persona Name**, **Character Name**) keep the chip shape and accent. Each carries a leading `Sparkles` icon from [`BuiltinMark`](../src/components/prompt/BuiltinMark.tsx) in the palette, the `{` menu, and the field.
+Built-in Placeholders (**Persona Name**, **Entity Name**) keep the chip shape and accent. Each carries a leading `Sparkles` icon from [`BuiltinMark`](../src/components/prompt/BuiltinMark.tsx) in the palette, the `{` menu, and the field.
 
 A blueprint chip keeps the chip shape and its placeholder's accent. It carries a leading `LayoutTemplate` icon, the Blueprint element icon, from [`BlueprintMark`](../src/components/prompt/BlueprintMark.tsx) in the same three places. `Link2` keeps the linked-copy meaning. The showcase's **Blueprint Chips** card shows it.
 
@@ -182,11 +182,11 @@ Preview reads each Built-in chip by one rule:
 
 | Chip | Preview shows |
 | --- | --- |
-| **Character Name** | The owning entity's name |
-| **Character Name**, blank owner name or no owner | Its label |
+| **Entity Name** | The owning entity's name |
+| **Entity Name**, blank owner name or no owner | Its label |
 | **Persona Name** | Its label |
 
-The Prompt Chips reference's placeholder palette sits over a sample entity, Oren, so it lists both Built-in chips. Its Entity Description field belongs to Oren, and its Preview shows Character Name as Oren. Description and Notes are world text, so Character Name stays dimmed while one of them holds focus.
+The Prompt Chips reference's placeholder palette sits over a sample entity, Oren, so it lists both Built-in chips. Its Entity Description field belongs to Oren, and its Preview shows Entity Name as Oren. Description and Notes are world text, so Entity Name stays dimmed while one of them holds focus.
 
 ### Shared chip insertion and movement
 
@@ -533,7 +533,7 @@ The live reference uses the production menu against the production entity card f
 - **Unverified:** status cases are “The tile size is small/medium/large.”, “The sample group is {Group name}.” or “The sample is not in a group.”, “Check for Updates has not run.” or “Check for Updates ran on the local sample.”, “The sample is/is not the default persona.”, and “The local sample is available/deleted.” Each is one statement in the present or past simple tense. Vocabulary and grammar evidence is not recorded; interpolated Group names are user-authored fixtures and retain their own voice.
 - **Unverified:** the accessible label “Sample entity: Mara Venn” has terminology and formatting review only; standalone label-fragment grammar is outside the listed evidence. “Mara Venn” is a fixture name and keeps its own voice.
 
-Tile Size, Add To Group, Create New Group, Remove From Group, Check for Updates, Set as Default Persona, Clear Default Persona, Default, Delete, Delete Character, Cancel, and Confirm reuse production copy so the reference and Main Menu cannot drift. The confirmation says “character” where the terminology rule says “entity”; the reference keeps it for parity. Reuse does not certify those labels or the confirmation as fully ASD-STE100 compliant. In particular, the existing Delete label remains unchanged for production parity; this ticket does not perform the app-wide terminology decision that would be required before replacing it.
+Tile Size, Add To Group, Create New Group, Remove From Group, Check for Updates, Set as Default Persona, Clear Default Persona, Default, Delete, Delete Entity, Cancel, and Confirm reuse production copy so the reference and Main Menu cannot drift. Reuse does not certify those labels or the confirmation as fully ASD-STE100 compliant.
 
 ### Item detail line
 
@@ -557,7 +557,7 @@ Tile Size, Add To Group, Create New Group, Remove From Group, Check for Updates,
 | The endpoint each request kind resolves to | `useEndpointTip` in [`useEndpointTip.ts`](../src/lib/useEndpointTip.ts) |
 | Isolated reference, on the Context Menu tab's Item Detail Line view | [`MenuDetailLineReference.tsx`](../src/components/design-system/MenuDetailLineReference.tsx) |
 
-Re-generate Narration, Re-generate Stats, Re-generate Choices, and Write Scene Tags carry the line, in the turn's More menu and its right-click menu.
+Regenerate Narration, Regenerate Stats, Regenerate Choices, and Write Scene Tags carry the line, in the turn's More menu and its right-click menu.
 
 **States:**
 
@@ -691,6 +691,8 @@ Prompts such as "Pick a trait…" and the "Nothing to pick" and "No matches" lin
 | --- | --- |
 | Choose one simple destination | Use `CompactSelectionRow`. Do not reserve absent control columns or add sorting. |
 | Edit or order authored items | Use `SortableList`, `SortableRow`, and `EditorRow`; preserve selection, metadata, duplicate/delete controls, and the detail editor. |
+| Open settings for a whole list | Pin one `EditorRow` above the list, with no grip, no actions and a divider under it, through the List Editor adapter's `pinned` rows. It never drags, stays under any search, and shows when the list is empty. The Items tab's **Equipment Settings** uses it. |
+| Edit records that hold their own ordered rows | Use an expandable `EditorRow` (chevron, grip, name, meta summary, delete) with an attached bordered body below it. The body holds the record's fields and a nested `EditorRowList` that is its own drag boundary. Morphie's layers and the World Editor's Bodies use it. |
 | Choose and manage saved progress | Use `SaveList`; preserve the save name, timestamp, game time, Auto state, ordering, load/select action, export, and delete. |
 
 Keep controls that change the collection outside its scrolling pane when they must remain reachable. The live Save/Load reference keeps Save Name and Save above the list; the World Editor reference keeps the selected item's editor beside or below the list. Do not nest a second vertical scroller merely to imitate a scrollbar.
@@ -804,7 +806,7 @@ Closing through Cancel, Escape, or the close control changes no data and returns
 | Destructive | Delete keeps the destructive fill and confirmation semantics in the affirmative position. |
 | Overflow | The pair stacks before labels force horizontal page overflow; controls remain reachable with enlarged text. |
 
-The live Footer Actions reference demonstrates Cancel | Create Group and Cancel | Delete with production dialogs and footer controls. A constrained example uses the established Download and Embed — Works Offline label to demonstrate wrapping. Create Group starts disabled, keyboard focus moves through the negative-first action order, and the destructive example preserves its semantic treatment.
+The live Footer Actions reference demonstrates Cancel | Create Group and Cancel | Delete with production dialogs and footer controls. A constrained example uses the production Download and Embed label to demonstrate wrapping. Create Group starts disabled, keyboard focus moves through the negative-first action order, and the destructive example preserves its semantic treatment.
 
 ### Writing review
 
@@ -812,11 +814,11 @@ The reference descriptions and local status messages were reviewed by copy role 
 
 ## Functional writing
 
-Keep setting descriptions verb-first or in second person, no more than 12 words, with no period on a one-sentence line. Put necessary additional detail behind `HintInfo`. Do not claim ASD-STE100 compliance from length or tone alone; use the vocabulary, grammar, meaning, and evidence process in the [Writing Guide](Writing-Guide).
+The wording of every label, hint, tooltip, and ⓘ follows the [Writing Guide](Writing-Guide). This section covers only where copy sits. Put necessary additional detail behind `HintInfo`.
 
 ### Field help order
 
-A field reads top to bottom as label, help, control. The label names the field. The `Hint` sits directly under the label and says what the field does, in one line, using only labels and registered terms as the [Writing Guide's help-line test](Writing-Guide) requires. The control comes last. A `HintInfo` goes beside the label, never under the control. A control never has a `Hint` after it, so a reader always knows what a field is before reaching it, and a tall control never pushes its own explanation out of view.
+A field reads top to bottom as label, help, control. The label names the field. The `Hint` sits directly under the label and says what the field does, in one line, as the [Writing Guide's help-line test](Writing-Guide) sets out. The control comes last. A `HintInfo` goes beside the label, never under the control. A control never has a `Hint` after it, so a reader always knows what a field is before reaching it, and a tall control never pushes its own explanation out of view.
 
 Two placements sit beside a control instead of above it:
 
@@ -833,9 +835,9 @@ The foundation's [review record](../docs-internal/designs/design-system/workflow
 
 **Rule:**
 
-- The strip is one row of equal columns. Every tab gets the same width, whatever its label's length.
+- The strip fills its row. Each tab takes its own width, and the spare room is shared evenly between them.
 - Each tab carries an icon and a name. The name is always on `aria-label`, so it reaches assistive technology and role queries whether or not it is drawn.
-- The label gives way to its icon wherever the pane is narrow. The icon never shrinks.
+- Labels fold by the strip's own room, as in the [Collapsing Segmented Control](#pattern-collapsing-segmented-control): every label, then the selected tab's, then icons. The icon never shrinks.
 - The strip is named, because the editor's own strip is on the same screen and can carry a tab of the same name.
 - The strip is a fixed header row. Only the tab's body scrolls, below it, so the tabs never leave the panel.
 - Mode-only tabs are filtered out of the registry before the strip renders, not disabled in place.
@@ -1126,7 +1128,7 @@ The live reference draws the World Editor's bar over sample controls and a sampl
 - Only the name truncates. The verb, the type and the chip always show in full.
 - Mute the verb and type with opacity, not a gray color. Opacity stacks with an undone row's dimming, so a muted part never looks brighter than its row.
 - **A row with no name has one line:** the verb, the type and the field chip, not muted. A labeled batch shows its label.
-- The row's accessible name is the whole label in its natural order, such as "Edit Entity Mara: Player Description".
+- The row's accessible name is the whole label in its natural order, such as "Edit Entity Mara: Player-Facing Description".
 - **A cut-off row has its own tip,** not the shared `Tip`. It opens on the left on hover and on keyboard focus, and shows the same parts in the same order. The name wraps and the chip wraps under it, 18rem wide at most. A row that shows in full opens none. The tip adds nothing to the accessible name.
 - The popover is 20rem wide, at most 90% of the window.
 - Mark the current row with the accent fill and a **Now** tag. Mark the head with the fill only.
@@ -1175,9 +1177,9 @@ The live reference draws both layouts over one sample history, with buttons to a
 - One card renders a turn's narration in both layouts. The card owns its surface, its right-click menu, and its action row.
 - One action list feeds the row and the menu. Every row icon is also a menu item, and **More** opens that menu for the menu-only actions. **Generate Scene Image** is available only in **More** and the context menu in Pages and Chat.
 - The row is absent while the turn streams and when the list is empty. It does not show disabled icons in place of a live turn.
-- **Re-generate Stats** sits to the right of **Edit Stats** in the Stats panel, with a tooltip on each button. It also remains in the narration menus. The panel disables regeneration on past turns and while a reply or scene render is running.
+- **Regenerate Stats** sits to the right of **Edit Stats** in the Stats panel, with a tooltip on each button. It also remains in the narration menus. The panel disables regeneration on past turns and while a reply or scene render is running.
 - A turn with no scene image shows no plate. There is no empty box.
-- Choices in Pages are unnumbered rows. Choices in Chat are unsent bubbles. Both take the same press handlers. **Re-generate Choices** waits for the latest turn to have narration; it remains available after a turn returns no choices. **Jump to Latest** stays hidden before the opening narration.
+- Choices in Pages are unnumbered rows. Choices in Chat are unsent bubbles. Both take the same press handlers. **Regenerate Choices** waits for the latest turn to have narration; it remains available after a turn returns no choices. **Jump to Latest** stays hidden before the opening narration.
 
 **Density:** Comfortable. The card uses the narration text size the player sets. The action row and the plate controls are compact icon buttons with tooltips.
 
@@ -1189,7 +1191,7 @@ The three parts, in reading order for Pages:
 | --- | --- | --- |
 | **Turn Card** | The plate, the action line, the reasoning block, the narration, then the action row | The caller supplies the body. Chat puts the plate under the narration and keeps the action bubble outside the card. |
 | **Scene Plate** | One turn's images, newest in view | A click zooms. Hover or focus within shows previous, the count, next, and delete. One image shows delete only. |
-| **Choice rows** | Unnumbered choices, then a Continue action; an inset muted line with centered, muted “or” separates them | Continue and **Re-generate Choices** share a segmented row with a muted vertical divider and no separate icon-button border. Re-generate sits below the choices when Continue is hidden. No rule appears when Continue is the only choice. |
+| **Choice rows** | Unnumbered choices, then a Continue action; an inset muted line with centered, muted “or” separates them | Continue and **Regenerate Choices** share a segmented row with a muted vertical divider and no separate icon-button border. Regenerate sits below the choices when Continue is hidden. No rule appears when Continue is the only choice. |
 
 - The action row starts with the turn number, then the icon actions, then **More** for the menu-only actions.
 - The action line in Pages is the player's text with a left rule in the primary color and the muted foreground. It is upright, so the player's italics and quote color show. It has its own right-click menu, and that event does not reach the card's menu.
@@ -1207,7 +1209,7 @@ The three parts, in reading order for Pages:
 | Choice rows | `ChoiceRows` in [`ChoiceRows.tsx`](../src/components/game/ChoiceRows.tsx) |
 | Chat's bubble choices and the shared choice text | `ChatChoices` and `ChoiceText` in [`ChatChoices.tsx`](../src/components/game/ChatChoices.tsx) |
 | Pages action line with its own menu | `ActionLine` in [`ActionLine.tsx`](../src/components/game/ActionLine.tsx) |
-| Stats panel's **Edit Stats** and **Re-generate Stats** pair | `StatsActions` in [`StatsActions.tsx`](../src/components/game/StatsActions.tsx) |
+| Stats panel's **Edit Stats** and **Regenerate Stats** pair | `StatsActions` in [`StatsActions.tsx`](../src/components/game/StatsActions.tsx) |
 | Pages host | [`GamePanels.tsx`](../src/components/game/GamePanels.tsx) |
 | Chat host | [`ChatNarration.tsx`](../src/components/game/ChatNarration.tsx) |
 | Layout parity guard | [`GamePanels.pagesCard.test.tsx`](../src/components/game/GamePanels.pagesCard.test.tsx) |
@@ -1471,7 +1473,7 @@ Open `#dev?modal=designSystem&tab=travel-hints` for linked, unlinked, and one-wa
 ### Composition
 
 - 🏷️ **Help tab.** A launcher that stays flat against one of the four screen edges and is round on its inner side. Its label reads top to bottom on the right edge, bottom to top on the left edge, and left to right on the top and the bottom. It is never upside down. A press opens or closes the window. A drag, or an arrow key while the tab has focus, moves it. The tab shows the accent fill while the window is open.
-- 🪟 **Floating window.** A title bar with the name, **Wide View**, **Open Guide**, a **⋮** menu and **Close**. **Wide View** keeps one icon and stays lit while on. **Open Guide** shows the Guide full screen: the rail with the search field and the contents beside the reader. The window waits under it, and both share one view, so the open section carries both ways. The menu holds **Clear Conversation**, the **Chat Style** radio items (**Auto**, **Bubble**, **Minimal**, **Full**), the **Mascot Position** radio items (**Beside**, **Below**, **Auto**), **Open Guide**, **Open Wiki**, **AI Context** and **Settings**, in that order in every chrome. **Open Wiki** asks first in a small dialog, with a **Don't Ask Again** checkbox, then opens the wiki page of the section the reader shows, or the wiki home. The full-screen Guide has the same **Open Wiki** button in its header. Only the framed window has the title bar button. The mobile-size sheet and the bubble chrome leave out **Mascot Position**: the sheet draws no mascot, and Bubble places the mascot itself. It renders in the window's layer, and hangs from the corner of the button that has room, so it always comes from the button. **Close** is a bare X in the dialog style. A dialog opened from the menu closes the window and reopens it on close. The title bar moves the window. A grip at the bottom right corner resizes it. The window stays whole on the screen. Only the tab snaps to an edge.
+- 🪟 **Floating window.** A title bar with the name, **Wide View**, **Open Guide**, a **⋮** menu and **Close**. **Wide View** keeps one icon and stays lit while on. **Open Guide** shows the Guide full screen: the rail with the search field and the contents beside the reader. The window waits under it, and both share one view, so the open section carries both ways. The menu holds **Clear Conversation**, the **Chat Style** radio items (**Auto**, **Minimal**, **Full**), the **Mascot Position** radio items (**Above**, **Below**, **Inside**, **Outside**), **Open Guide**, **Open Wiki**, **AI Context** and **Settings**, in that order in every chrome. **Open Wiki** asks first in a small dialog, with a **Don't Ask Again** checkbox, then opens the wiki page of the section the reader shows, or the wiki home. The full-screen Guide has the same **Open Wiki** button in its header. Only the framed window has the title bar button. The mobile-size sheet leaves out **Mascot Position**, because it draws no mascot. Under Bubble, the menu offers only **Inside** and **Outside**. It renders in the window's layer, and hangs from the corner of the button that has room, so it always comes from the button. **Close** is a bare X in the dialog style. A dialog opened from the menu closes the window and reopens it on close. The title bar moves the window. A grip at the bottom right corner resizes it. The window stays whole on the screen. Only the tab snaps to an edge.
 - ↔️ **Two widths.** Narrow (400px) shows one part at a time behind three tabs: **Ask**, **Search** and **Guide**. Wide (720px) shows a rail with search and contents beside the conversation or the reader. **Wide View** swaps them, and the grip crosses the same line at 560px. The conversation, the search text and the open section carry over.
 - 💬 **Conversation.** A scrolling log of questions and answers above the question field. It stays at its end while an answer comes in, unless the player scrolled up. The question field is one line and grows with its text while focused, as the game's action box does.
 - 🙋 **Question bubble.** The player's question, right-aligned on `muted`, with an 8-unit left margin so it never spans the full width.
@@ -1702,7 +1704,7 @@ Open `#dev?modal=designSystem&tab=supporter-flair` for the light and dark panels
 
 ### Writing review
 
-The badge labels are **Supporter**, **Supporter+**, and the top tier's working label **Supporter++**. Copy says Profile Image, never avatar.
+Each badge shows its tier's Patreon name, or **Member** when no name is known. Copy says Profile Image, never avatar.
 
 ## Pattern: Preset Header
 
@@ -2141,12 +2143,38 @@ The Selected step is sized for the widest label, so a new pick never changes the
 - 🧩 **Component.** `CollapsingToggleGroup` in [`collapsing-toggle-group.tsx`](../src/components/ui/collapsing-toggle-group.tsx), built on `ToggleGroup` at its `h-10` size. The production use is the main menu's top bar in [`MainMenu.tsx`](../src/views/MainMenu.tsx).
 - 📏 **Room, not viewport.** It fills its parent and folds by that width. It never takes less than its icons-only width, so it can't overlap the controls beside it.
 - 💊 **One pill.** A single pill slides and resizes to the selected option. Labels open and close on the same 200 ms `cubic-bezier(0.2, 0, 0, 1)` as the Nav Rail. With reduced motion, both change at once.
+- 🎞️ **One motion.** Every strip takes its pill, label and width motion from [`segmentMotion.ts`](../src/components/ui/segmentMotion.ts). That curve is Material 3's Standard; Carbon, Fluent 2, Material 3 Emphasized Decelerate and spring curves were tried against it and lost.
 - 💬 **Tips.** An option that shows only its icon shows its name in a `Tip` on hover or focus. An option whose label shows has no tip.
 - 🎨 **Icons.** Options use the app's shared icons for each type, such as `KIND_TAB_ICONS` for library types.
 - 📱 **Mobile.** Below `md`, the main menu uses its bottom tab bar instead.
 - 🔊 **Name.** The group carries an `aria-label`. Each option keeps its label text, so a screen reader reads it when the label is folded.
 
 Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in a wide and a narrow cell, with local state.
+
+### In the main menu top bar
+
+✅ Approved by the user on 2026-10-30.
+
+The top bar folds its parts together, in a fixed order, by whether its three cells fit side by side. No part folds by its own leftover room.
+
+| Order | Part | Steps |
+|---|---|---|
+| 1 | Library tabs | Every label → selected label → icons |
+| 2 | Action buttons | A row → one menu button. The right menu joins that menu. |
+| 3 | Event badges | One chip per event → one chip with a count, which opens the chips in a list |
+
+- 🎯 **Center drifts first.** The action buttons sit at the bar's center while there is room. They slide toward the side with free space before anything folds.
+- 📏 **Widest labels.** The action buttons are measured at the library tab with the longest button labels, so a new pick never changes a step.
+- 🧩 **Component.** `useHeaderFold` in [`useHeaderFold.ts`](../src/lib/useHeaderFold.ts) measures hidden copies of every step. `headerFold` in [`headerFold.ts`](../src/lib/headerFold.ts) holds the order. `EventBannerCount` in [`EventBanner.tsx`](../src/components/events/EventBanner.tsx) is the badges' count step.
+
+### As a tab strip
+
+Editor detail panels, the game's side panels, the library editors' headers and the narrow Formaquestion window use the same three steps on a strip of tabs. The editor reaches it through `PanelTabsList` (see [Panel Tab Strip](#pattern-panel-tab-strip)); the library editors through `EditorModalShell`.
+
+- 🧩 **Component.** `CollapsingTabsList` in [`collapsing-tabs-list.tsx`](../src/components/ui/collapsing-tabs-list.tsx) keeps the tab and panel roles. It shares its measuring with the segmented control through `useCollapsingSegments`.
+- ↔️ **Fills its row.** Unlike the segmented control, the tabs stretch to the strip's full width.
+- 🎯 **Or hugs its tabs.** With `hug`, the strip keeps its full-label width and stays centered. In the library editor header, the title truncates to 128px first, then the strip folds.
+- 🆕 **New tabs land.** A tab that arrives or renames after mount, such as the game's Inventory tab or the log count, snaps to its step without a slide.
 
 ## Pattern: Inventory Tab
 
@@ -2163,9 +2191,9 @@ Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in 
 - 🎒 **Carried.** One row per Item Copy: the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
 - ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one use, and turns off at zero uses.
 - ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Use effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
-- 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the present entities as `CompactSelectionRow`s, or "Nobody is here."
+- 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the entities in the scene, each under its label, as `CompactSelectionRow`s, or "Nobody is in the scene."
 - 🔒 **Bound.** Drop and Give stay in place, disabled, with the reason in their tooltips.
-- 🏷️ **Tab strip.** The side panels' strips show labels only while every label fits its cell. Otherwise each tab shows its icon, and the tooltip names it.
+- 🏷️ **Tab strip.** The side panels' strips are [collapsing tab strips](#as-a-tab-strip): every label, then only the selected tab's, then icons alone. A folded tab's tooltip names it.
 
 ### Production mapping
 
@@ -2173,13 +2201,13 @@ Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in 
 | --- | --- |
 | The tab body | `InventoryTab` in [`InventoryTab.tsx`](../src/components/game/InventoryTab.tsx) |
 | Its data and its one write | `useInventoryPanel` in [`useInventoryPanel.ts`](../src/components/game/useInventoryPanel.ts), through `applyInventoryOps` in [`inventory/index.ts`](../src/lib/inventory/index.ts) |
-| The measured tab strip | `PanelTabList` and `PanelTab` in [`PanelTabList.tsx`](../src/components/game/PanelTabList.tsx) |
+| The measured tab strip | `CollapsingTabsList` in [`collapsing-tabs-list.tsx`](../src/components/ui/collapsing-tabs-list.tsx) |
 | The host | `RightPanel` in [`GamePanels.tsx`](../src/components/game/GamePanels.tsx) |
 | Isolated reference | [`InventoryTabReference.tsx`](../src/components/design-system/InventoryTabReference.tsx) |
 
 ### Responsive behavior
 
-The tab fills the right panel on desktop and the **Status** sheet on mobile. Rows keep their buttons; long names truncate first. Popovers align to the button's end and stay in the viewport. At 1280px and on a 390px phone the four-tab strip shows icons; at 1920px it shows labels.
+The tab fills the right panel on desktop and the **Status** sheet on mobile. Rows keep their buttons; long names truncate first. Popovers align to the button's end and stay in the viewport. At 1920px the four-tab strip shows every label. From 1600px to 1100px it shows the selected tab's label only, and at 1024px icons alone.
 
 ### State reference
 
@@ -2198,6 +2226,31 @@ The tab fills the right panel on desktop and the **Status** sheet on mobile. Row
 Button names are verb-first and name the item: "Equip Greatsword", "Drop Ash Wand: Bound". Status lines are short sentences. Item names are authored and keep their own voice.
 
 Open `#dev?modal=designSystem&tab=inventory-tab`, or `#dev?view=gameViewer&fixture=items&tab=inventory` for the tab in a game.
+
+## Standard: In-Use Delete
+
+**Purpose:** Make every editor delete behave the same way, whether or not other records use the thing.
+
+### The three cases
+
+| The record is... | Delete does... |
+| --- | --- |
+| 🟢 **Used by nothing** | Deletes at once. No confirm. |
+| 🔗 **Hard-referenced** by picks, links or slot references | Opens a `ConfirmDialog` that counts the references (or names them), then clears them on confirm. |
+| 🔴 **Soft-referenced** by requirement rows, scripts or text chips | Deletes. The references stay, turn red, and the Test Bench reports them. |
+
+A record with both kinds follows the hard case. The confirm counts only the hard references.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The confirm text | `usedByText` in [`usedByText.ts`](../src/lib/usedByText.ts). It takes counted reference kinds and returns `null` at zero uses |
+| The dialog | `ConfirmDialog` in [`ConfirmDialog.tsx`](../src/components/ConfirmDialog.tsx) |
+
+### Writing review
+
+The line reads "This also deletes its link." for one reference and "This also deletes its 2 links and 1 pick." for several kinds. Zero uses has no line, and no dialog opens.
 
 ## UI and prototype workflow
 
