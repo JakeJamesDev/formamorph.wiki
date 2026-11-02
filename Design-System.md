@@ -334,6 +334,43 @@ The live Find reference uses the production bar and matching code against local 
 
 The new description states the reference purpose. Action labels use the production Find and Replace terminology, and dynamic status text reports the selected field or the completed local action. Sample names and prose are authored content and keep their own voice. Accessible names receive the same role review as visible controls. Standalone label-fragment grammar remains unverified under the Writing Guide, and reuse here does not certify the existing production Find, replacement, confirmation, or notice copy as fully ASD-STE100 compliant.
 
+## Pattern: Request Line
+
+**Purpose:** Show what one AI request sent and how its reply went, on one line a reader can scan down a list.
+
+**Density:** Compact. Every value uses the `meta` size.
+
+### Composition
+
+- 🏷️ **Title first.** The request's status glyph at rest, its prompt name, then its number in muted text.
+- 🧱 **One block.** Only the endpoint keeps a chip, so a routed endpoint stands out. A routed chip adds the tinted border and the route icon.
+- 📤 **What it sent.** Plain icon and value pairs follow the endpoint: reasoning, Max Output, samplers. A tooltip spells out each value.
+- 📥 **How it went.** Speed, total time, and first token sit at the right edge in fixed columns, so values line up from card to card.
+- ℹ️ **Reached Max Output** is information, so it stays muted and sits before the columns.
+
+### Production mapping
+
+| Part | Component |
+|---|---|
+| Whole line | [`AiContextRequestCard`](../src/components/aiContext/AiContextRequestCard.tsx) |
+| One value | [`RequestStat`](../src/components/aiContext/RequestStat.tsx) |
+| Words on the line | [`requestLineText`](../src/components/aiContext/requestLineText.ts) |
+
+### Responsive behavior
+
+Desktop keeps one line. On mobile, the results wrap to their own right-aligned row and the columns give up their fixed width.
+
+### State reference
+
+Open `#dev?modal=designSystem&tab=request-line`. The reference draws the production card over sample records.
+
+| State | Line shows |
+|---|---|
+| Reply still running, or stopped | No results |
+| Speed counted from the stream | `~` before the speed |
+| Speed reported by the endpoint | The speed alone |
+| Reply too short to measure | No speed |
+
 ## Pattern: Search Field
 
 **Purpose:** Give every search, find, and filter box the same look and the same one-step clear.
@@ -679,6 +716,35 @@ Open `#dev?modal=designSystem&tab=breadcrumb-picker`. The reference uses sample 
 ### Writing review
 
 Prompts such as "Pick a trait…" and the "Nothing to pick" and "No matches" lines are functional copy with no period. Sample names are authored content and keep their own voice. This review is local. It does not certify STE compliance.
+
+## Pattern: Icon Grid Picker
+
+**Purpose:** Pick one icon when the picture matters more than its name.
+
+**When to use it:** Only for the item icon catalog today. Lists of world content use the [Breadcrumb Picker](#pattern-breadcrumb-picker).
+
+### Composition
+
+| Part | Treatment |
+| --- | --- |
+| 🔽 Trigger | Looks like a Select trigger: the current icon, then its name, **Auto** or **None** |
+| 🔎 Search | A small `SearchField`, focused on open. It matches any word of the catalog, so "blade" finds the sword. |
+| 🔘 Auto and None | Two labeled tiles above the grid. They stay while a search runs. Auto's tile shows the icon the name gives. |
+| 🗂️ Grid | Six columns of 40px ghost tiles under the catalog's group headings. It scrolls in a `ScrollArea`. A tooltip names each icon. |
+| ✅ Picked | The picked tile uses the default button fill and `aria-pressed`. |
+| 🚫 No matches | The grid says "No matches". |
+
+A pick closes the popover. Escape closes it with no change. Each opening starts with an empty search.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Trigger, popover and grid | `ItemIconPicker` in [`ItemIconPicker.tsx`](../src/components/ItemIconPicker.tsx) |
+| The Item panel's Icon field | `ItemIconField` in [`ItemIconField.tsx`](../src/managers/ItemIconField.tsx) |
+| Isolated reference | [`ItemIconPickerReference.tsx`](../src/components/design-system/ItemIconPickerReference.tsx) |
+
+Open `#dev?modal=designSystem&tab=icon-grid-picker`. The reference uses local state. It never reads or writes a world.
 
 ## Pattern: Lists With Controls or Metadata
 
@@ -1037,6 +1103,38 @@ The live reference draws the World Editor's registry as the rail beside sample p
 - Tab names come from the production registry, so the reference and the editor cannot drift.
 - **Collapse** and **Expand** are labels in Title Case.
 - **Unverified:** the reference's tab bodies, description, and option labels have terminology review only; vocabulary and grammar evidence is not recorded.
+
+## Pattern: Allowance Ring
+
+**Approved by the user on 2026-11-02.** A small ring between Help and Send fills as the week's Formamorph AI allowance is used. Selecting it opens a popover with the usage lines and the breakdown, or the state's reason and actions.
+
+**Density:** Compact. A 40px outline icon button holding a 24px ring. Help and the ring share the plain outline. Help's icon and Send's icon are 20px in this row.
+
+**Breakdown bars:** Approved by the user on 2026-11-02. Each group in `HostedBreakdown` has a 4px primary bar over a muted track, as wide as its percent. Nested prompt rows have no bar.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The ring and its popover | `AllowanceRing` in [`AllowanceRing.tsx`](../src/components/game/AllowanceRing.tsx), with `AllowanceRingGlyph` in [`AllowanceRingGlyph.tsx`](../src/components/game/AllowanceRingGlyph.tsx) |
+| The figure, its hold and its color | [`allowanceFigure.ts`](../src/lib/hostedAi/allowanceFigure.ts) |
+| Popover content | `HostedPresetStatus` in [`HostedPresetStatus.tsx`](../src/components/modals/HostedPresetStatus.tsx) |
+| Breakdown rows and bars | `HostedBreakdown` in [`HostedBreakdown.tsx`](../src/components/modals/HostedBreakdown.tsx) |
+| Isolated reference | [`AllowanceRingReference.tsx`](../src/components/design-system/AllowanceRingReference.tsx) |
+
+### Responsive behavior
+
+The ring keeps its size at every width. The popover opens above the input, aligned to the ring's end, and scrolls when the height runs out.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Below the first threshold | Primary arc over a muted track. |
+| From a lower threshold | Warning arc. |
+| From the highest threshold, and at 100% | Destructive arc. |
+| No usage figure (paused, locked, app-derived) | The track alone. The accessible name holds no percent. |
+| During a turn | The figure holds, and moves when the turn ends. |
 
 ## Pattern: Surface App Bar
 
@@ -2223,11 +2321,13 @@ Editor detail panels, the game's side panels, the library editors' headers and t
 ### Composition
 
 - 🗂️ **Owner card.** The played Persona's `PanelOwnerCard`, with the You pill. Under None it reads **You** with no pill.
-- 🛡️ **Equipped.** The [Body Layout](#pattern-body-layout) figure, with no labels, up to 320px tall and centered. Its width follows the Body's aspect, up to the panel's width.
+- 🛡️ **Equipped.** The [Body Layout](#pattern-body-layout) figure, with no labels, up to 320px tall. It takes a third of the width, between 120px and its full width, with the Equipped list beside it at every panel width. A Body wider than tall stacks: the figure centered, up to the panel's width, over the list.
+- 📋 **Equipped list.** One row per Item Copy in a box: the same icon or image as the box, the name on one line with its full text in a tooltip while cut, and the slot names as the second line. Use (when it applies) and Unequip act in one click. The name's button covers the row and opens the item popup. With nothing equipped it reads "Nothing is equipped."
 - 🖼️ **Filled box.** The item's icon, with its name in the tooltip. An item set to None shows its image at its own aspect, in a frame that fits it. With no image, or one that fails, None is a plain filled box. An All of item draws in each box it fills. The frame opens a popover with the item's row, and only the frame takes the pointer, so a tap on the margin reaches the box below.
 - ⬜ **Empty box.** A blank outline. Hover or tap shows the slot's name.
 - 🎒 **Carried.** One row per Item Copy: the same icon or image as the box, the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
 - ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one use, and turns off at zero uses.
+- 💰 **Money.** Above Carried, while the played Persona has a Currency with coins or a visible stat. One row per Currency, built like an Effects row: the Currency's name, and its amount in meta text at the end.
 - ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Use effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
 - 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the entities in the scene, each under its label, as `CompactSelectionRow`s, or "Nobody is in the scene."
 - 🔒 **Bound.** Drop and Give stay in place, disabled, with the reason in their tooltips.
@@ -2257,11 +2357,11 @@ The tab fills the right panel on desktop and the **Status** sheet on mobile. Row
 | Turn running or past page | Every action button is disabled, and an open count popover closes. A figure's boxes still open, with their actions disabled. |
 | Bound | Drop and Give disabled; Equip still works. |
 | Hidden Item Copy | Never shown. A hidden equipped item takes capacity but draws in no box, so its box reads as empty. |
-| Equipped row | In a filled box's popover: Use (when it applies) and Unequip. Drop and Give act on carried rows. |
+| Equipped row | In the list and in the popover: Use (when it applies) and Unequip. Drop and Give act on carried rows. The popover's row wraps its name, keeps the uses line, and its name opens the item popup. |
 | No boxes on the Body, or no Body | No **Equipped** section. An equipped item with no box lists under **Carried**, with Unequip. |
 | Zero uses | Use stays in place, disabled: "Use Ash Wand: no uses left". |
 | Nothing carried | "You carry nothing." |
-| No items in the world | No Inventory tab. |
+| No items and no **Money** rows in the world | No Inventory tab. |
 
 ### Writing review
 

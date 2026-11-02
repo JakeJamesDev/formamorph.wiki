@@ -17,6 +17,16 @@ While the AI writes, the **Send** button turns red and becomes **Stop generating
 
 > 💡 Success isn't guaranteed. The narrator decides how your attempt goes, and your stats shape it.
 
+## How to Check Your Formamorph AI Allowance
+<!-- keywords: ring, circle, allowance, usage, how much left, turns left, percent used, weekly, reset, breakdown, where did it go, formamorph ai, ran out -->
+<!-- route: gameViewer#action-box -->
+
+When any prompt uses **Formamorph AI**, a ring sits beside **Send**. It fills as you use this week's allowance, and it turns amber and then red as the allowance runs low. The ring updates when a turn ends.
+
+Select the ring to see the percent used, about how many turns are left, when the allowance resets, and where this week's use went.
+
+If Formamorph AI can't serve you right now, the ring stays empty. Select it to see why and what to do.
+
 ## How to Use a Choice
 <!-- keywords: options, suggestions, pick, select, buttons, ready-made, click, combine, suggested actions, multiple choice, quick replies, prewritten, ctrl click, append, long press, tap answer -->
 <!-- route: gameViewer#action-box -->
@@ -255,7 +265,7 @@ The **Logs** tab lists what the game changed. That includes your starting traits
 | Persona row | Shows who you play. **Change** opens **Change Persona**. See [Change It in Game](Personas#change-it-in-game). |
 | **Stats** | The global stats under **Global**, and your persona's stats under its name. **Edit Stats** lets you drag them; **Regenerate Stats** asks the AI again. A picker shows the stats of one entity in the scene. Shows only when the world has stats you can see. |
 | **Traits** | Your active traits. A **Global** section holds the global traits you picked. Your persona's section is marked **You**. Entities in the scene follow. Filter them, or switch one on or off. |
-| **Inventory** | What you wear and what you carry. See [How to Use Your Inventory](#how-to-use-your-inventory). Shows only when the world has items. |
+| **Inventory** | What you wear and what you carry. See [How to Use Your Inventory](#how-to-use-your-inventory). Shows only when the world has items or money. |
 | **Location** | Where you are, its description and the places it connects to |
 
 ## How to Use Your Inventory
@@ -263,8 +273,8 @@ The **Logs** tab lists what the game changed. That includes your starting traits
 <!-- route: gameViewer.inventory -->
 
 1. In the right panel, open the **Inventory** tab. On mobile, open **Status** first.
-2. **Equipped** draws a figure with an icon for each item you wear. **Carried** lists the rest below it. A second card, named for your location, lists the items lying there.
-3. Select an item's row to see its image and description. Hover over a filled box on the figure to see the item's name, or select the box to see the item's row. Hover over or select an empty box to see its slot's name.
+2. **Equipped** draws a figure with an icon for each item you wear. A list beside it names each item and its slots. A figure wider than tall sits above the list instead. **Carried** lists the rest below. A second card, named for your location, lists the items lying there.
+3. Select an item's row to see its image and description. Select the item's box on the figure to see its full name and buttons, then select the name to see its image and description. Hover over a filled box to see the item's name. Hover over or select an empty box to see its slot's name.
 4. Use the buttons on an item's row:
 
 | Button | What it does |
@@ -280,11 +290,12 @@ The buttons are icons. Their tooltips name the item, such as *Use Healing Potion
 
 Changes apply at once, and the next turn's narration sees them.
 
+- **Money** lists how much you have of each kind of money in the world, such as *1 Gold, 5 Copper*. Hidden and unidentified coins don't count.
 - **Effects** lists the effects you have running, with the time left. A second dose restarts an effect's timer; it doesn't stack.
 - An item with uses shows how many are left under its name.
 - An item can show a State word beside its name, such as *lit* or *sealed*. Copies with different States don't stack.
 - An unidentified item shows only its unidentified name and description until the story reveals what it is.
-- Each item shows an icon on its row and on the figure. The icon comes from the item's name, or from its slot when the name doesn't suggest one. A world's author can show the item's image instead, or nothing.
+- Each item shows an icon on its row, on the figure and in its popup. The icon comes from the item's name, or from its slot when the name doesn't suggest one. A world's author can show the item's image instead, or nothing.
 - An item that takes two slots shows in both boxes. When a slot holds several items, the rest move up after you take one off.
 - The location card shows items you can see. An item you haven't found yet stays out of the panel until the story reveals it.
 - On a stack, **Drop**, **Give** and **Pick Up** ask how many. Type a number or select **All**.
@@ -299,7 +310,9 @@ After each turn's narration, the **Inventory** prompt reads what happened and up
 
 - An item the world doesn't define gets a plain entry with no effects. You can still **Use** it.
 - The item's own effects come from the item, so the stat changes never count a potion twice.
-- Worlds with no items skip this step.
+- 💰 Paying works the same way. Pay a bribe or collect a bounty in the story, and your money changes once the turn ends. You hand over your smallest coins first and get change back.
+- 🚫 If you can't afford a payment, your money stays as it was, even when the story says you paid.
+- Worlds with no items and no money skip this step.
 
 ## The Entity Dialog
 <!-- keywords: npc profile, character sheet, portrait, bio, unknown name, who is this, click a name, cast details -->
@@ -315,13 +328,17 @@ An **Equipped** list shows what the entity wears, when you can see it. What the 
 <!-- keywords: item details, item picture, item image, item description, what does this item do, look at item -->
 <!-- route: item -->
 
-Select an item's row in the **Inventory** tab, or an item in an entity's **Equipped** list, to open its dialog. The dialog shows the item's image and description, with its State, count and uses left beside its name. An unidentified item shows only its unidentified name and description.
+Select an item's row in the **Inventory** tab, or an item in an entity's **Equipped** list, to open its popup. The popup shows the item's image and description, with its State, count and uses left beside its name. An unidentified item shows only its unidentified name and description.
 
-## Icon Credits
-<!-- keywords: icon credits, who made the icons, game icons, icon license, item icon artists -->
-<!-- route: iconCredits -->
+## Credits
+<!-- keywords: credits, who made the game, who made the icons, icon credits, game icons, icon license, item icon artists, llama.cpp, supporters, supporters list, patreon supporters, licenses, license text, third-party notices, open source licenses -->
+<!-- route: credits -->
 
-The line that starts **Icons by** at the bottom of the Main Menu names the artists of the item icons. Select it to see the full credit and the license. On mobile, it's in the **⋯** menu.
+Select **Credits** at the bottom of the Main Menu to see who made Formamorph. It names Jake James, FieryLionite, the artists of the item icons with their license, and, on desktop, llama.cpp. On mobile, it's in the **⋯** menu.
+
+If you've accepted the [adult content warning](Community-Creations#the-adult-content-warning), the **Supporters** tab lists the people who support the game on Patreon. Select a name to open that profile. The tab needs a connection.
+
+The **Licenses** tab lists the license text of everything the game ships with. Each entry is collapsed; select one to read it. Type in **Filter by Name** to find a package. The tab works offline.
 
 ## The Stranger Dialog
 <!-- keywords: stranger, hooded figure, unknown person, who is this, not met, alias -->
