@@ -33,8 +33,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Currencies:**
     - **World authors can define Currencies on the Items tab and price each item in one.** A Currency is a stat, items or a name only. A new item takes the first Currency, and the item popup shows its worth.
     - **Bribes, fees and bounties in the story now move your money when the turn ends.** The game makes exact change, and a payment you can't afford changes nothing.
-  - **First-Time Flow:**
-    - **The Levels scene shows real replies from the Demo AI and Formamorph AI to the same moment in Emberwatch.** Each level's line now states what it adds for your world and your story.
+  - **The Levels scene shows real replies from the Demo AI and Formamorph AI to the same moment in Emberwatch.**
   - **Scripts now run one by one, and each script reads what the scripts above it wrote.** Two scripts that each take 5 Health now take 10, so worlds with stacking writes play differently. To check a world, read the rows on the Test Bench's **Issues** tab in Advanced mode.
   - **Supporters can play on the new Formamorph AI endpoint preset with no key or setup.** Select it next to the Demo AI in Settings. Your Patreon support sets the context window.
 - **🛠️ Developer tooling**
@@ -69,13 +68,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Formamorph AI section on your formamorph.ai account page shows your allowance.** It shows your Patreon support, percent used, about how many turns are left and the reset date.
     - **Formamorph AI shows your allowance, warns you twice, and offers one click back when it runs out.** Settings shows the percent used, about how many turns are left and the reset date. A new Supporter device switches to it once.
     - **Your Formamorph AI allowance now resets every week, and Formamorph shows the reset in your local time.** Settings and your formamorph.ai account page name the weekday and time. One notice appears at the highest warning level each week.
-    - **AI settings shows where this week's Formamorph AI use went.** Seven groups appear by percent, and any single prompt with a large share is named under its group.
+    - **The ring beside Formamorph AI in AI settings shows where this week's use went.** Seven groups appear by percent, and any single prompt with a large share is named under its group.
     - **A ring beside Send shows how much of this week's Formamorph AI allowance you've used.** Select it for the percent used, about how many turns are left, the reset time and where your use went. A **?** in its header explains how the allowance works.
     - **Formamorph AI shows Reachable and Recheck in Settings, like other endpoints.** Checking it spends none of your allowance.
     - **On a phone, the action field now fills the row while you type.** Help and the allowance ring hide until you leave the field. Send stays in place.
     - **Formamorph AI now tells you when Patreon can't confirm your pledge.** The status, ring and account page say so, and service returns on its own.
     - **Scene images, diaries and character descriptions on Formamorph AI keep working after a turn's time runs out.** They start a new turn. Background requests pause when you've used this week's allowance, and the allowance display says so.
     - **Formamorph AI now has the same sampler sliders and Max Output as other endpoints in Settings.** They start on the model's recommended values. Max Output goes up to the server's limit, and Reset to Defaults brings the starting values back.
+    - **Fewer lost turns on Formamorph AI.** When a call fails before any reply text, the server now tries it once more, so you don't have to send the action again.
   - **Main Menu:**
     - **The Main Menu's library tabs show every label when they fit, and fold to icons when they don't.** With less room only the selected tab keeps its label, then icons alone show. A highlight slides to each new pick. Hover an icon to see its name.
     - **The Main Menu top bar folds library tabs first, then action buttons, then event badges, when space runs out.** Nothing overlaps or shrinks out of view. Event badges fold into one chip with a count, which lists them.
@@ -121,6 +121,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Set up your AI offers Formamorph AI first on desktop GPUs with 8 GB of memory or less.** See Levels opens the levels scene. The local model download stays below the card.
     - **Support on Patreon in the Levels scene now opens a checklist that takes you to Formamorph AI.** It covers sign-in, your pledge, linking Patreon and switching. Each step shows when it's done, and Finish Later keeps your progress.
     - **Formamorph AI in AI settings shows Morphie and the three levels when you can't use it yet.** A fire changes with the level you pick. See Levels opens the scene, and Support on Patreon opens the checklist.
+    - **Every Formamorph AI offer now leads with sharper narration and no setup.** The levels screen says higher levels add more turns each week, then more room for large worlds. It also says your pledge helps fund updates.
   - **Listing Comment Links:**
     - **Listing comments in Community Creations show `@name`, `#123` and pasted listing links as chips.** Old comments show them too, and a new or edited comment shows them at once. On the website, author and commenter names now open their profile pages.
     - **Typing @ or # in a listing comment lists matching players and threads.** Pick one to insert `@name` or `#12`. It works when you write a comment and when you edit one.
