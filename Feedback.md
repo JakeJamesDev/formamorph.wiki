@@ -105,10 +105,12 @@ The mention shows as a chip with the player's image and name. Select the chip to
 
 On a suggestion or a question, a mention adds the thread to that player's feedback badge until they open it. Their later replies badge them too. Take the mention out, and the badge goes with it. On a bug report, a mention links but never badges.
 
+[Listing comments](Community-Creations#comments) show mentions, thread numbers and listing links as chips too. A mention in a listing comment sends no alert.
+
 ### Suggestions While You Type
 <!-- keywords: autocomplete, suggest a name, suggest a thread, find a player, find a thread number, at sign list, hash list -->
 
-When you type `@` and a letter in a report or a reply, a list of players opens. Players who already posted in the thread come first. In a reply, `@` alone lists those players. When you type `#` and a number or a word, a list of threads you can read opens.
+When you type `@` and a letter in a report, a reply or a listing comment, a list of players opens. Players who already posted in the thread come first. In a reply, `@` alone lists those players. When you type `#` and a number or a word, a list of threads you can read opens.
 
 - Press the arrow keys to move, then press **Enter** or **Tab** to insert the pick. You can also select a row.
 - Press **Escape** to close the list without inserting anything.

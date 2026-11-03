@@ -208,14 +208,28 @@ The game applies your picks and gives out the world's starting items: yours, the
 Then, in order, these can open:
 
 1. A setup dialog, when the game can't reach your AI. See [The Set Up Your AI Dialog](Connect-Your-Own-AI#the-set-up-your-ai-dialog).
-2. **You're Playing on the Demo AI**, on your first game on the Demo AI. See [The Demo AI Notice](How-to-Play#the-demo-ai-notice).
-3. The world's **Readme**, when it has one.
+2. The world's **Readme**, when it has one.
+
+On your first game on the Demo AI, a short line at the top of the story tells you which AI you're on. See [The Demo AI Notice](How-to-Play#the-demo-ai-notice).
 
 ## The Welcome Animation
 <!-- keywords: splash screen, logo, startup, title sequence, boot screen, see it again -->
 <!-- route: intro -->
 
 The first time you open Formamorph, a short animation spells out the name, then fades into the main menu. To see it again, select the **©** line at the bottom of the main menu. Its tooltip reads **Replay intro**.
+
+## The First Step
+<!-- keywords: first time, new player, welcome, play emberwatch, browse worlds, start fast, one click, what do i do first -->
+<!-- route: firstRun -->
+
+The first time the animation ends, **Welcome to Formamorph** opens over the main menu. It shows once on a device.
+
+| Button | What it does |
+|---|---|
+| **Browse Worlds** | Closes the step and leaves you on the main menu. **Escape** does the same. |
+| **Play Emberwatch** | Starts Emberwatch at once, with no **Enter World** steps. Its readme still shows in the game. |
+
+If you deleted Emberwatch, only **Browse Worlds** shows. On the desktop app with no AI ready, **Set up your AI** opens first. Event news waits until the step closes.
 
 ## Related
 
