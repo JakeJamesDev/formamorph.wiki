@@ -32,13 +32,16 @@ To see your allowance in settings, open Settings → **Endpoints** → **Text** 
 - Each turn on any device counts against one shared allowance.
 - The allowance resets every week. The panel shows the day and time in your local time.
 - A notice appears after a turn when you reach the highest warning level, with a **Support on Patreon** link. It shows once a week across all your devices.
-- When the allowance runs out, Formamorph AI stops until the reset. A notice says so after the turn and stays until you close it. Select **Switch Back** to return to your last preset, or **Support on Patreon** to open the Patreon page.
+- When the allowance runs out, Formamorph AI stops until the reset, including background requests such as diaries. A notice says so after the turn and stays until you close it. Select **Switch Back** to return to your last preset, or **Support on Patreon** to open the Patreon page.
 
-If you are not a Supporter, the preset shows a **Support on Patreon** button.
+If you are signed out, have not confirmed that you are 18 or older, or are not a Supporter, the preset shows Morphie, a fire and the three levels.
+
+Pick a level to see its fire change. **See Levels** opens the full scene. **Support on Patreon** opens a checklist that starts at the first step you have not finished.
 
 The panel also shows when Formamorph AI can't serve you:
 
 - **Paused for everyone:** select **Check Again**. A pause doesn't use your allowance.
+- **Your Patreon pledge can't be confirmed:** Formamorph AI works again as soon as it's confirmed. Select **Check Again**, or **Switch Back** to use your own AI.
 - **Your app is out of date:** select **Update**.
 - **The allowance can't be read:** select **Check Again**. Your turns still send.
 - **Your account is suspended:** the preset can't be used.
@@ -203,6 +206,7 @@ When the desktop engine has no model, the title stays **Set up your AI**.
 
 | Part | What it does |
 |---|---|
+| Formamorph AI card | Shows above the model list on the desktop app when your GPU reports 8 GB of memory or less and your Patreon support does not include Formamorph AI. **See Levels** opens the levels scene. The model download stays below it. |
 | Detected line | Shows your GPU, its memory and its class |
 | Recommended model | One model that fits your GPU, with a download button |
 | **Show all models** | Lists every model under **Best for Your GPU**, **Also Fits** and **Too Big for Your GPU** |
