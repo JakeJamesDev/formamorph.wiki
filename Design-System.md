@@ -18,7 +18,7 @@ Use semantic values from the app. Do not sample colors from screenshots; HDR and
 | Borders and radius | [`src/index.css`](../src/index.css) | Use `border`, `input`, and `--radius`; use `h-hairline` or `w-hairline` for dividers. |
 | Spacing | Production component classes | Compose the existing 4-unit rhythm: 1rem between rows and 1.5rem between sections in settings surfaces. |
 | Focus | Production controls in [`src/components/ui`](../src/components/ui) | Keep the shared two-pixel inset `ring` treatment. Do not replace it with a palette-specific outline. |
-| Element icons | [`src/lib/elementIcons.ts`](../src/lib/elementIcons.ts) | Read the icon for a world element type from `ELEMENT_ICONS`. Never import it from `lucide-react`. One type wears one icon on every surface. `elementIcons.test.ts` fails on a direct import of a mapped icon. |
+| Element icons | [`src/lib/elementIcons.ts`](../src/lib/elementIcons.ts) | Read the icon for a world element type from `ELEMENT_ICONS`. Never import it from `lucide-react`. One type wears one icon on every surface. The `formamorph/element-icon-import` lint rule fails on a direct import of a mapped icon. |
 
 Cards use `card` rather than inventing a second panel color. Destructive, success, warning, and information states keep their semantic colors across palettes.
 
@@ -813,7 +813,7 @@ The [scrollbar and list inventory](../docs-internal/designs/design-system/rich-l
 
 ### Scroll guard
 
-A test, [`scrollGuard.test.ts`](../src/lib/scrollGuard.test.ts), fails when a source file under `src` holds a native overflow scroller (`overflow-auto`, `overflow-y-auto`, `overflow-x-auto`, `overflow-scroll`, or the inline style). The file passes only when it carries one allow comment. Importing `ScrollArea` exempts nothing, so a file that mixes both needs the comment too. The check works per file, so one comment covers every native scroller in that file. Put the comment on its own line. The end of the file keeps it clear of other edits:
+A lint rule, [`formamorph/no-native-scroller`](../eslint.no-native-scroller.js), fails when a source file under `src` holds a native overflow scroller (`overflow-auto`, `overflow-y-auto`, `overflow-x-auto`, `overflow-scroll`, or the inline style). The file passes only when it carries one allow comment. Importing `ScrollArea` exempts nothing, so a file that mixes both needs the comment too. The check works per file, so one comment covers every native scroller in that file. Put the comment on its own line. The end of the file keeps it clear of other edits:
 
 ```ts
 // scroll-guard: allow popover-list: popover-hosted; dialog scroll lock can intercept wheel input
@@ -2327,7 +2327,7 @@ Editor detail panels, the game's side panels, the library editors' headers and t
 - ⬜ **Empty box.** A blank outline. Hover or tap shows the slot's name.
 - 🎒 **Carried.** One row per Item Copy: the same icon or image as the box, the name, ×count for a stack, a lock for Bound, and a uses line ("2 of 3 uses" for Uses 2+, "No uses left" for a spent Uses 1 copy). Icon buttons on the right: Use (only for an item with Uses, After Use effects or a When Used script), Equip (only for an item with a slot), Drop and Give.
 - ✨ **Use.** A sparkles icon button on carried and equipped rows. It spends one use, and turns off at zero uses.
-- 💰 **Money.** Above Carried, while the played Persona has a Currency with coins or a visible stat. One row per Currency, built like an Effects row: the Currency's name, and its amount in meta text at the end.
+- 💰 **Money.** Above Carried, while the played Persona has a Currency with Items or a visible stat. One row per Currency, built like an Effects row: the Currency's name, and its amount in meta text at the end.
 - ⏳ **Effects.** Between Carried and Here, only while an effect runs. One row per running After Use effect, soonest end first: the item name, the effect under it in meta text ("Strength +2", or the trait's name), and "1 h 20 min left" on the right. A hidden Item Copy's effect reads **An item**.
 - 🔢 **Count.** Drop on one Item Copy acts at once. Drop on a stack and Give open a popover. It holds a number field that starts at 1, an **All** button and "of N". Give adds the entities in the scene, each under its label, as `CompactSelectionRow`s, or "Nobody is in the scene."
 - 🔒 **Bound.** Drop and Give stay in place, disabled, with the reason in their tooltips.

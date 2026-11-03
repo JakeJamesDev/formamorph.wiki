@@ -223,10 +223,10 @@ To save your own, select **New Template** or **Duplicate** in a world script's m
 <!-- route: worldEditor.scripts -->
 
 1. In the World Editor, select **Advanced** in the mode switch. Open the **Scripts** tab in the **Logic** group.
-2. Read the tree. It has one group for each timing. Each script is a row, in run order.
+2. Read the tree. It has one group for each timing, in the order a turn reaches them: At Game Start, Before the AI, During AI Output, After the AI, When a Trait Switches. Each script is a row. A row's place is where it runs. A Blueprint script is one row that runs for each owner that uses it.
 3. Select a row to edit its script, in the same box its owner shows. **Open** followed by the owner's name opens the owner's **Scripts** tab. A world script has no owner to open.
 4. To change when a script runs in its timing, drag its row. A drop sets the **order** of the scripts in that timing. The tree refuses a drag to another timing. To change a script's timing, use its **Timing** menu.
-5. To add a world script, select **Add Script** and pick a timing. The script belongs to the world. The text in the search box becomes its name.
+5. To add a world script, select **Add Script** and pick a timing. The script belongs to the world and goes to the bottom of its timing. The text in the search box becomes its name.
 
 ## How to Debug Scripts
 <!-- keywords: error, console, log, fix, broken, not working, test, script, print values, devtools, f12, trace, inspect, wrong number, canceled prompt -->
@@ -316,15 +316,15 @@ A timing adds names to the ones every script reads. The editor's **Variable** me
 | 4 | The AI's stat changes apply |
 | 5 | Regen applies |
 | 6 | **After the AI** runs |
-| 7 | **When a Trait Switches** runs right after any step above that switches a trait |
+| 7 | **When a Trait Switches** runs right after any step above that switches a trait. After a script's switch, it runs before the next script |
 
 **Before the AI** runs before the prompt is built. The prompt for that turn holds each value it sets, each placeholder it pins and each trait it switches. A value it sets shows on the bar while the AI writes.
 
 **After the AI** is the timing of a stat's code in a world file with a single code box per stat. It reads the AI's change, this turn's regen, and the values the Before the AI scripts set.
 
 > ⚠️ **A Before the AI script has no turn behind it yet.**
-> - `previous` reads as the stat itself.
-> - `delta.ai`, `delta.regen`, `delta.total` and `delta.actual` all read zeros.
+> - `previous` reads as the stat when the timing began.
+> - `delta.ai`, `delta.regen` and `delta.total` read zeros. `delta.actual` holds what earlier scripts wrote.
 > - The clock reads turn start, so `clock.deltaHours` is `0`.
 >
 > Code that scales the AI's change belongs in an After the AI script. At Game Start and During AI Output read the same turn start.
@@ -363,7 +363,7 @@ The script runs once for each trait that turns on or off during a game, whatever
 - A requirement that stops holding
 - A persona change
 
-Setup picks and a loaded save skip these scripts. So does a trait that switches and switches back inside one action.
+Setup picks and a loaded save skip these scripts. So does a trait that switches and switches back inside one script, or across one reply in During AI Output.
 
 - A script in this timing reads `trait`: the trait that switched, with `enabled` set to its new state (see [Trait](Scripts-Reference#trait)).
 - A trait's own script also has `self`. It runs on its own switch-off too. That is the one time a trait's script runs while the trait is off.
@@ -395,15 +395,19 @@ An item's scripts use five timings of their own. Each one runs once for each eve
 
 ### Run Order
 
-Within one timing, scripts run in this order:
+Within one timing, scripts run in the order the world's **Scripts** tab lists them, from the top row down:
 
-1. Scripts with an **order**, from the lowest. To set it, drag a row in the world's **Scripts** tab.
+1. Scripts with an **order**, from the lowest. To set it, drag a row in the **Scripts** tab.
 2. Scripts with no order:
-   - World scripts first, then each owner's scripts.
-   - Global stats and traits come first, then each entity.
-   - Inside one owner, its stats' scripts run in stat order. Then its active traits' scripts run in the order of the **Traits** tab.
+   - World scripts first.
+   - Global stats, then global traits.
+   - Each entity in turn. Its stats' scripts run in stat order. Then its active traits' scripts run in the order of the **Traits** tab.
+   - Blueprint stats, then Blueprint traits.
+3. Scripts of library entities, which you add at Enter World. They run after every row, in the order you picked them. They ignore any **order** they carry.
 
-A later write to a field overwrites an earlier one, so the order decides which write wins. When a world script is ordered before a stat script, the stat script overwrites the world script's write. Swap their orders, and the world script wins. See [Writing to Other Stats](Scripts-Reference#writing-to-other-stats).
+A Blueprint script is one row. It runs once for each owner that uses it, one owner after another, at the row's place in the list.
+
+Each script reads what the scripts above it wrote, so you can build an effect in steps. Two scripts that each take 5 Health take 10. A hub's write to Health is in Health's own script on the same turn, if Health is lower in the list. Drag a row to change what later scripts read. See [Order of Effects](Scripts-Reference#order-of-effects).
 
 A [World Tool](#world-tools) the AI called runs before all of these, in its timing.
 
@@ -429,6 +433,7 @@ The script reads and writes everything a world script does: stats, traits, place
 - **`player` works in On Call and After the AI only**, as in the script timings.
 - **A regenerate or a cancel discards everything a Tool did that turn**, On Call writes included. A stop that keeps its narration keeps the On Call writes, because they shaped the kept text.
 - **A stat re-roll keeps a Tool's effects.** An After the AI Tool runs again with the AI's call. An On Call Tool's writes come back unchanged, so a random result still matches the story. A During AI Output Tool is skipped, the same as a During AI Output script.
+- **An On Call Tool's item changes come back too.** On a stat re-roll, the items it gave and the Currency items it paid change once, and their item scripts run again. If the Tool changed an item that a script gave earlier in that turn, the change is skipped and the log says so.
 - **A During AI Output Tool makes the reveal show only complete sentences**, on every turn that offers the Tool.
 
 World Tools need two things: a text endpoint that supports Tools, and **Tools** on in Settings → **Output**, in **Advanced** mode. Without them, the AI gets no World Tools, and the game goes on without them. Write the world so it still works without its Tools. See [Endpoints Without Tool Support](Tools#endpoints-without-tool-support).
@@ -466,7 +471,7 @@ The sketch matches the exact name only. The drone world has the full **lock_targ
 
 - A run has a timeout of 1 second, so an endless loop stops. A run also has a 16 MB memory limit and a 512 KB stack limit.
 - Code has no access to external resources: no network, no files.
-- Two stats that read each other never loop. Each reads the turn's snapshot.
+- Two stats that read each other never loop. Each script runs once in its timing, and the lower one reads the upper one's write.
 - The code is plain JavaScript in a sandbox. Its only globals are the script objects, `console.log` and the standard built-ins, such as `Math`, `JSON` and `Object`.
 - Code writes `value`, `min`, `max`, `regen` and `hidden` only. Every other field of a stat entry is read-only on every path.
 - A write is ignored and reported when its target is an entity that is not in the game, an unknown stat, or a stat a trait switched off.
@@ -485,7 +490,7 @@ Most scripts are **formulas**. A formula reads other stats and returns an answer
 
 Formamorph runs it once per turn. A re-roll of a turn's stat changes runs it again, by design. The re-roll rebuilds the turn from its starting values, so the total does not count twice. A running total is still more fragile than a formula. Use a formula where one does the job.
 
-**A Blueprint stat's write to a global stat applies once, not once for each owner.** The code runs once for each owner, but every run reads one snapshot. Two owners that each write `stats.Alert.value += 5` both write the snapshot's Alert plus 5. The later write wins, so Alert rises by 5, not by 10. To count each owner, write to `owner.stats`, where each owner has its own copy. The [Test Bench](Test-Bench#issues) warns on a Blueprint box that writes a global stat's field when two or more owners run it.
+**A Blueprint stat's write to a global stat counts once for each owner.** The code runs once for each owner, and each owner reads what the one before it wrote. Two owners that each write `stats.Alert.value += 5` raise Alert by 10. To keep a total for each owner, write to `owner.stats`, where each owner has its own copy. The [Test Bench](Test-Bench#issues) warns on a Blueprint box that writes a global stat's field when two or more owners run it.
 
 ## Troubleshooting
 <!-- keywords: no effect, value never changes, nan, silent failure, checklist, capital letters matter, ignored writes -->

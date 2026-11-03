@@ -263,9 +263,9 @@ Every stat entry on every path takes writes to the same five fields as `self`: `
 
 | Rule | What it means |
 | --- | --- |
-| Owner order, last write wins | Two writes to one field apply in owner order, and the later write wins. The order is the global stats first, then the world's entities in authored order, then the library entities in the order the player picked them. The played persona has its place in that order like any entity, so a library persona applies last |
-| Stat order inside one owner | Writes from one owner's stats apply in the order of that owner's stat list. A write through `self` and a write through any other path count the same. The target's own box is one of the writers |
-| One snapshot per run | Every box of every owner reads the snapshot the run started from. A hub's write to Health is not in Health's own box on that run, or in its `delta.actual`. It is in Health's `previous` on the next turn |
+| Scripts tab order | Writes apply in the order of the **Scripts** tab, and a later write to a field overwrites an earlier one. A Blueprint script's row runs for all its owners, one after another. A library entity's scripts run after every row, in the order the player picked them |
+| Stat order inside one owner | With no **order** set, one owner's stats run in the order of that owner's stat list. A write through `self` and a write through any other path count the same. The target's own box is one of the writers |
+| Each script reads the one before it | If Health is lower in the list than a hub, Health's own script reads the hub's write on the same turn, in `value` and `delta.actual`. If Health is higher, its script reads the write on the next turn |
 | Blueprint stats | A Blueprint stat's code runs once for each owner. In it, `owner` is the entity the run is for, and `owner.stats.Mana.value` sets that owner's own copy of Mana. A write through `stats` sets the global stat |
 | Unknown or switched-off stats | A write to an unknown name, or to a stat a trait switched off, is ignored and reported. The editor underlines an unknown name |
 | An entity not in the game | A write through `entities.<Entity>.stats` to an entity that is not in the game is ignored and reported |
@@ -282,7 +282,7 @@ A stat that a hub set shows the change on its bar, as with any code change. The 
 
 #### Two Scripts, One Field
 
-The [Test Bench](Test-Bench#issues) warns when more than one box writes the same field of one stat. The warning shows in **Advanced** mode. The finding names the field and the box of each writer. A writer whose owner is not the target's owner shows with its stat and owner.
+The [Test Bench](Test-Bench#issues) warns when more than one box writes the same field of one stat. The warning shows in **Advanced** mode. The finding names the field and each writer's box, in the order of the **Scripts** tab. Each script reads what the one before it wrote. A writer whose owner is not the target's owner shows with its stat and owner.
 
 - It counts a box that assigns the field, such as `self.max = 10`, `stats.Health.value -= 5` or `stats.Health.value++`. It counts the target's own box too.
 - It compares scripts of one timing only. A **Before the AI** box and an **After the AI** box that write one field raise no finding.
@@ -293,7 +293,7 @@ The [Test Bench](Test-Bench#issues) warns when more than one box writes the same
 - `persona.stats` resolves to every entity that the player can play, because the world does not know which one the player picks.
 - A Blueprint stat's box counts once for each owner. The check reads each owner's own copy of the stat separately, so two owners do not clash on their own stats. A Blueprint box that writes a global stat's field gets the warning when it has two or more owners (see [A Note on Accumulating Stats](ScriptsGuide#a-note-on-accumulating-stats)).
 
-A warning is not an error. Owner order, then stat order, already decides which write wins. The finding shows two boxes that can overwrite each other by mistake.
+A warning is not an error. The finding shows who writes a field and in what order, so you can check how the writes add up. Drag the rows in the **Scripts** tab to change the order.
 
 ### Hiding and Showing a Stat
 <!-- keywords: reveal a stat, unhide, unlock a stat, show a stat later, secret stat, stat appears mid story, hide a stat, remove from panel, hidden stat, show to the player -->
@@ -309,7 +309,7 @@ if (stats.Anger.value >= 50) {
 }
 ```
 
-- **It applies with the other stat writes.** It applies after the run, in run order, so a later write wins. Later in the same run, the entry reads what you set.
+- **It applies with the other stat writes.** It applies after the script, and a later write wins. Later in the same script, and in later scripts, the entry reads what you set.
 - **A During AI Output write waits.** It applies with the writes of the After the AI scripts, before those scripts run.
 - **A shown stat shows this turn's changes.** It appears with its change chips for this turn.
 - **The game adds no notice.** To tell the player, call `player.tell` or `player.toast`.
@@ -325,7 +325,7 @@ This section is about After the AI scripts. Every stat has the turn's state from
 - `previous` holds the stat's fields at the start of the turn (see the `previous` row in [Stat Properties](#stat-properties)).
 - `delta` holds every change the turn made to the stat, by source.
 
-In a Before the AI script, the turn has done nothing yet. `previous` reads as the stat itself, and every `delta` below reads zero.
+In a Before the AI script, the AI and regen have done nothing yet. `previous` reads as the stat when the timing began, and `delta.ai`, `delta.regen` and `delta.total` read zero. `delta.actual` holds what earlier scripts wrote.
 
 Each `delta` member has the same four fields: `value`, `min`, `max` and `regen`. A field that a source cannot change reads `0`.
 
@@ -467,7 +467,7 @@ A write to an unknown placeholder name is ignored. **Test Code** and the **Test 
 
 `enabled` and `acquired` read the player's state only. An entity that holds the same trait does not change them. To see why a switch had no effect, read `mode`, `available` and `group`.
 
-A write to `enabled` switches the trait after the run, with the same effect as the player's checkbox:
+A write to `enabled` switches the trait when the script ends, with the same effect as the player's checkbox:
 
 - A switch on turns off the trait's siblings in an Up to One group.
 - Code never switches an Automatic or Hidden trait. It ignores pick counts.
@@ -614,7 +614,7 @@ The player sees an entity with a **Stranger Name** under that name until the pla
 - It works on any entity in the game, at the player's location or not.
 - On an entity whose `met` is already true, the call is ignored.
 
-- A later read of `met` in the same run returns true.
+- A later read of `met` in the same run returns true, in this script and in the scripts below it.
 - The change applies when the turn ends.
 - A user Tool script can read `met` but has no `meet()`.
 
@@ -677,7 +677,7 @@ if (stats.Gate.value === 0) dictionaries["Chapter Two"].enabled = true;
 - **The list holds the world's dictionaries, then the library dictionaries.** The world's dictionaries are the ones that the player left on at **Enter World** and the ones you ship off. The library dictionaries are the ones that the player picked there. Of two that share a code name, the later one is the entry.
 - **A dictionary you ship off reads `enabled: false`.** To keep its entries from the AI, clear the dictionary's **Enabled** checkbox, in **Advanced** mode. A script can switch it on later in the story.
 - **A dictionary that the player turned off at Enter World reads as an unknown dictionary.** A write to it is ignored and reported.
-- **A write applies as an entry write does.** It applies after the run, and later in the same run the dictionary reads what you set. An undo or a re-roll clears it with the turn. A Before the AI write changes this turn's narration.
+- **A write applies as an entry write does.** It applies after the script, and later in the same script, and in later scripts, the dictionary reads what you set. An undo or a re-roll clears it with the turn. A Before the AI write changes this turn's narration.
 - **A library dictionary that the player picked takes writes like any other.** The player's library copy never changes.
 - **Test Code reads each dictionary's own Enabled setting,** because it has no **Enter World**.
 - **An unknown dictionary name reads as a blank entry.** Its `name` and `id` are `''`, and every placeholder under it reads as blank. A pin through it is ignored.
@@ -711,7 +711,7 @@ if (traits["Vault Key"].enabled) dictionaries.Lore.entries["Sealed Vault"].enabl
 - **An entry with no name is left out.** A name of only spaces counts as no name. Scripts can't read it or write to it. It still works in the story.
 - **Of two entries with one name, the name resolves to the enabled one.** Between two enabled or two disabled entries, it resolves to the later one. A write through the name sets that entry.
 - **A name with no entry in the dictionary reads as a blank entry.** Its `id`, `name` and `value` are `''`, `keys` is an empty list, and `enabled` and `constant` are false. A write through it is ignored and reported.
-- **A write applies after the run.** Writes apply in run order, so a later write wins. Later in the same run, the entry reads what you set. Its name still resolves to the entry it named at the start of the run.
+- **A write applies after the script.** A later write wins. Later in the same script, and in later scripts, the entry reads what you set. Its name still resolves to the entry it named at the start of the script.
 - **A Before the AI write shapes this turn.** The narration reads the entry this turn. An After the AI write shapes the next turn. A During AI Output write waits for the writes of the After the AI scripts.
 - **It persists for the playthrough.** The save keeps it. An undo or a re-roll reverts it with the turn. The dictionary itself never changes.
 - **Keywords find a newly enabled entry at once.** Meaning-based recall can miss it until the game has indexed it. The index starts at once and does not delay the turn.
@@ -759,8 +759,15 @@ Change the inventory through verbs. A target is an entity, the persona or a loca
 | `copy.setState(word)` | Sets its **State**. `''` clears it |
 
 - **The writes apply when the script ends**, in run order, through the same checks as the panel. A check that fails skips that write and logs the reason.
+- **The next script reads the Item Copies with these writes applied.** A `give` in one script is in `items` and `persona.items` in the scripts below it. So is an equip, and any item that unequips as a result.
+- **The item scripts a write fires run before the next script.** **When Gained** and the other item timings run at once, up to 3 levels deep. One action runs item scripts at most 100 times in all, counting the runs it starts between turns. Past either limit, the write still applies and no item script runs. The log says so.
+- **During AI Output waits.** Scripts read the Item Copies from sentence to sentence, but item scripts run once, when the reply ends. A stopped reply applies none of it.
+- **An item's stat effects and granted traits wait for the end of the turn.** A later script reads the new Item Copy, but not the effects it brings.
+- **An equip's requirement reads what the scripts above it wrote.** A script can raise a stat, and the next script can equip the item that needs it.
+- **An equip fits the Body that a script above it wrote.** A script can set `persona.body`, then equip an item in a slot of that Body. Items the new Body has no slot for unequip at once.
 - **Bound stops the player only.** A script can remove or move a **Bound** Item Copy.
 - **A script can give to an entity that is not present.**
+- **Under a library persona, the Custom Persona entity means the player.** A `give` or a `pay` that names it reaches the player.
 - **An unknown target stops the script with an error.** So does `give` on an unknown item name.
 - **A bad argument to a verb throws a TypeError.**
 
@@ -770,32 +777,35 @@ if (location.name === 'Shrine') for (const copy of persona.items) if (copy.item 
 ```
 
 ### Currencies
-<!-- keywords: currencies, money, balance, pay, toll, gold, coins, price, afford, fee, bribe, income, change, refuse -->
+<!-- keywords: currencies, money, balance, pay, toll, gold, items, price, afford, fee, bribe, income, change, refuse -->
 
-`currencies` holds every Currency of the world by code name. Each entry has `id`, `name`, `kind` (`"stat"`, `"coins"` or `"name"`) and two calls. The world's **Currencies** entry on the **Items** tab sets them up.
+`currencies` holds every Currency of the world by code name. Each entry has `id`, `name`, `kind` (`"stat"`, `"items"` or `"name"`) and two calls. The world's **Currencies** entry on the **Items** tab sets them up.
 
 | Call | What it does |
 | --- | --- |
-| `currencies.<Currency>.balance(owner)` | What an entity or the persona holds. A coin Currency counts visible, identified coins as one number. It is `null` when the owner has no balance, and for a name-only Currency |
+| `currencies.<Currency>.balance(owner)` | What an entity or the persona holds. An Items Currency counts visible, identified items as one number. It is `null` when the owner has no balance, and for a name-only Currency |
 | `currencies.<Currency>.pay(payer, payee, amount)` | Moves money as a payment in the game does, and answers `{ paid, reason }` at once |
 
-The `owner`, `payer` and `payee` are an entity or the persona, as an entry or by name. A `payer` of `null` is income. A `payee` of `null` takes the money out of the world. The `amount` is a whole number of the Currency's smallest unit, or text such as `"1 Gold, 5 Copper"`.
+The `owner`, `payer` and `payee` are an entity or the persona, as an entry or by name. A `payer` of `null` is income. A `payee` of `null` takes the money out of the world. The `amount` is a whole number of the Currency's base unit, or text such as `"1 Gold, 5 Copper"`.
 
 ```javascript
-// The toll gate takes 5 coins, or says why not.
+// The toll gate takes 5, or says why not.
 const toll = currencies.Coin.pay(persona, "Gatekeeper", 5);
 if (!toll.paid) player.toast("You can't pay the toll.");
 ```
 
-- **A payment follows the game's rules.** It spends the smallest coins first, makes change in the fewest coins, and refuses what the payer can't afford. A stat with **No Decrease** or **No Increase** refuses it too.
+- **A payment follows the game's rules.** It spends the smallest items first, makes change in the fewest items, and refuses what the payer can't afford. A stat with **No Decrease** or **No Increase** refuses it too.
 - **A refused payment changes nothing.** `paid` is `false` and `reason` says why.
 - **The result is in the run.** The script can read `paid` and the next `balance`. The money lands when the script ends.
-- **`balance` leaves out the script's own `give` calls and stat writes.** It counts the starting state and the payments this script made.
+- **`balance` counts every write so far.** That covers the scripts above this one and this script's own payments, `give` calls and stat writes.
+- **Two scripts that pay from one balance each charge in full.** The second script pays from what the first left, and it can spend the first script's change.
 - **A payment adds to your own write of the same stat.** After `stats.Funds.value = 100`, a payment of 30 leaves 70.
-- **A later payment can't spend change an earlier one made.** It refuses instead.
-- **Stat writes and `give` still work** on a stat or coin that backs a Currency.
+- **A payment can't spend items this script just made:** its own `give` calls and the change from its earlier payments. `balance` counts those items, so `pay` can refuse money that `balance` shows. The `reason` says the next script can spend them.
+- **A script that fails moves no money.** A `pay` before the error adds nothing, and later scripts read the balance as if the script never ran.
+- **Stat writes and `give` still work** on a stat or item that backs a Currency.
 - **An unknown Currency or party stops the script with an error.**
-- **A user Tool has no `currencies`.**
+- **A user Tool reads `balance` and can't pay.** Calling `pay` stops the Tool with an error.
+- **Test Code and the Test Bench apply nothing.** **Test Code** lists each `pay` with its result. With no persona in play, `persona` holds only what the world places on the player, and a Global Stat. A payment it can't afford is refused. To test with a persona's own money, select a persona in the Test Bench.
 
 ### Bodies
 <!-- keywords: body, bodies, transform, wolf form, change slots, set body from code, body in force, base body, unequip on transform, unknown body name -->
@@ -876,7 +886,7 @@ placeholders.Route.pin(path);
 - **A prompt needs a screen.** With no game screen to answer, `ask`, `confirm` and `input` fail as canceled at once. `tell` and `toast` do nothing.
 - **A bad call throws a TypeError in the script.** A bad call is a message, question or placeholder that is not text, an `ask` with no options, or an option that is neither text nor `{ label, value }`.
 - **A multiple pick with nothing chosen** returns an empty list. A single `ask` always returns one value.
-- **Prompts show one at a time.** An open prompt holds every other script that prompts, until you answer it. A script that never names `player` is not held.
+- **Prompts show one at a time.** An open prompt holds every later script in its timing until you answer it, including a script that never names `player`.
 - **The timeout pauses** while a prompt is open. The one-second limit counts the script's own work.
 - **Write `player.` by name.** A script that reads `player` another way, such as `const p = player;`, fails with "player is not defined".
 
@@ -908,34 +918,39 @@ if (trait.name === 'Wounded' && trait.enabled) stats.Vigor.value -= 5;
 
 A stat or world script sees every switch through `trait`. A trait's own script sees its own switches, with `self` as the trait and `trait` as the same entry.
 
+When a script switches a trait, its **When a Trait Switches** scripts run at once, before the next script in the list. The next script reads their full result. A switch that one of these scripts makes runs the same way, up to 8 levels deep. One action runs these scripts at most 100 times in all, counting the runs it starts between turns. Past either limit, the switch still applies, its scripts are skipped, and the console reports it. See [Order of Effects](#order-of-effects).
+
 **Test Code** reads a sample. In a trait's own script, `trait` is that trait. In other scripts, it is the world's first trait in tree order, read as switched on, or a blank trait.
 
 ### Order of Effects
 <!-- keywords: which script wins, priority, precedence, conflict, race condition, execution sequence, overwrite each other, see other scripts changes -->
 
-Each timing is a separate run. Within one run, every script reads the same snapshot. No script sees another script's writes from that run, with two exceptions:
+Each timing is a separate run. Within one run, scripts run one by one, in the order of the **Scripts** tab (see [Run Order](ScriptsGuide#run-order)). Each script reads what the scripts above it wrote: stats, trait switches, placeholder pins, dictionary entries, Item Copies, Currency balances, the sentence in During AI Output and `turn.choices` in After the AI.
 
-- The sentence in During AI Output
-- `turn.choices` in After the AI
+Two scripts that each write `stats.Health.value -= 5` take 10 from Health.
 
-Each script reads those two as the script before it left them.
-
-After each run, effects apply in this order:
+After each script, its effects apply in this order:
 
 1. Trait switches
 2. Bounds
 3. Values
 4. Placeholder pins
 
-A bound that a stat writes applies at the written number, after the run's trait switches have changed the bounds.
+A bound that a stat writes applies at the written number, after that script's trait switches have changed the bounds.
 
-Each run covers the global stats and every entity's stats over that one snapshot. When two stats write the same placeholder, trait or stat field in one run, this order decides:
-
-1. Scripts with an **order** run first (see [Run Order](ScriptsGuide#run-order)).
-2. Then owner order decides.
-3. Then the later stat in the owner's list wins.
-
-The last write to a field wins. See [Writing to Other Stats](#writing-to-other-stats) for the order.
+- **Later writes overwrite earlier ones.** The last write to a field wins. See [Writing to Other Stats](#writing-to-other-stats).
+- **A failed script adds nothing.** The scripts below it still run, and they read the state as if it never ran.
+- **A switch applies to the scripts below it.** A script that an earlier script switched off is skipped. A script that an earlier script switched on runs if it is lower in the list.
+- **`previous` holds the start value.** In After the AI, it is the value at the start of the turn. In every other timing, it is the value when the timing began. `value` and `delta.actual` include earlier scripts' writes. `delta.ai` and `delta.regen` keep their meaning.
+- **During AI Output scripts read each other's writes on each sentence.** The writes still land with After the AI, and a stopped turn applies none.
+- **A World Tool's writes come first.** On a re-roll, its saved writes apply before the list, and every script reads them.
+- **During AI Output scripts read an On Call Tool's writes.** When the AI calls a Tool during the reply, the Tool's writes apply at once, and scripts on later sentences read them. Item scripts and Currency payments read them too.
+- **A switch runs its When a Trait Switches scripts at once.** They run before the next script in the list, and the next script reads their result. A World Tool's switch does the same. Two scripts that switch one trait on and then off run these scripts twice, in that order.
+- **During AI Output switches wait.** A switch in this timing runs its scripts once, with After the AI. A later script on the sentence doesn't read their result.
+- **An inventory write runs its item scripts at once.** They run before the next script in the list, and the next script reads their result. See [Items](#items).
+- **A later script reads the earlier scripts' Body, location, clock, memory, discovery and entity writes.** `location` with its `present` and `exits`, `clock`, `memories`, `entities` and `body` read as the earlier scripts left them.
+- **A failed script still adds nothing.** Later scripts read none of its writes.
+- **A script can write to the diary of an entity that an earlier script discovered.** The diary has no value to read, so only the write applies.
 
 The timings run in order against each other. Everything a Before the AI script wrote is in place when an After the AI script reads. On the opening turn, an At Game Start script's writes are in place when Before the AI reads.
 
@@ -968,7 +983,7 @@ The timings run in order against each other. Everything a Before the AI script w
 `clock.advance(<n>)` sets how long the turn takes, in story minutes. It replaces what the AI measured, or the Time Per Turn when the clock is off.
 
 - **Calls add up.** Two scripts that each call `clock.advance(30)` make the turn take one hour.
-- **The clock reads the same for the rest of the run.** A call changes the turn, not the `clock` your script reads.
+- **Later scripts read the new time.** After a call, the scripts below it read the later `clock.day`, `clock.hour` and `clock.elapsedHours`. `clock.previous` keeps the turn's start. The rest of the same script reads the clock as it was.
 - **The number must be 0 or more.** A negative or non-finite number stops the script with an error, and its writes are discarded.
 
 ```js
@@ -1012,8 +1027,9 @@ An After the AI script can change the choices the player sees. Edit `turn.choice
 - **A bad item fails the run.** Every item must be text that is not blank. Otherwise the script fails, and none of its writes apply. The list stays as the scripts before it left it.
 - **An empty list is allowed.** The turn then shows no choices, and the player types an action.
 - **It is read-only at other timings.** Before the AI, At Game Start, During AI Output, When a Trait Switches, Tools and runs between turns read the list. A change there is ignored and reported. With the player's choices off, a change is ignored too.
-- **A stats re-roll starts again.** It runs the scripts on the AI's own choices. Edits never stack. The save keeps both lists.
+- **A stats re-roll starts again.** It runs the scripts on the AI's own choices. Edits never add up. The save keeps both lists.
 - **Regenerate Choices runs the scripts again.** They read the new list and the AI's stat changes for the turn. Only their choice edits apply. The new list shows once they finish.
+- **Regenerate Choices reads items as the turn did.** The scripts read the items from Before the AI, On Call Tools and the story's item changes. They don't read an item that a During AI Output script wrote.
 - **A `player` call shows nothing on that run.** `tell` and `toast` show nothing, `confirm` answers `false`, `ask` answers `null` (`[]` with `multiple`), and `input` answers `""`. The script runs on.
 
 ```js
@@ -1053,7 +1069,7 @@ const exit = location.exits[Math.floor(Math.random() * location.exits.length)];
 if (exit) location.move(exit.name);
 ```
 
-`location` and its `exits` keep reading the location where the turn started, even after `location.move` in the same script.
+`location` and its `exits` keep reading the location where the script started, even after `location.move` in the same script. The scripts below it read the new location, with its `present` and `exits`.
 
 In **Test Code** and the **Test Bench**, no entity has a position. Each entity is in `present` at every location it lists, and the persona is at the starting location.
 
@@ -1075,7 +1091,7 @@ if (stats.Energy.value <= 0) location.move("Camp");
 `discover(<text>)` adds a new entity to the turn, as if the AI had introduced it.
 
 - **`discover("<Name>")`** adds the name to the entities in the turn's scene. The AI then describes the entity, as it does for an entity the narration invents. With **Describe New Characters** off, nothing more happens. See [How to Get Descriptions for New Entities](Entities#how-to-get-descriptions-for-new-entities).
-- **`discover("<Name>", "<Description>")`** creates the entity at once with that description, with no AI call.
+- **`discover("<Name>", "<Description>")`** creates the entity at once with that description, with no AI call. The scripts below it read the entity in `entities`, and can write its `diary`.
 - **A name that an entity already has is skipped.**
 - **A blank name or a blank description throws a TypeError.** Both are trimmed.
 - **The entity clears with its turn.** A regenerate or a stopped turn discards it.
@@ -1112,7 +1128,7 @@ Each memory in the list has these fields. All are read-only.
 | `pinned` | True when the memory is pinned to stay |
 | `forgotten` | True when the memory is pinned to go |
 
-Four calls on a memory write the Memory panel's verdicts. The writes apply when the turn ends. A later call in the same turn overwrites an earlier one.
+Four calls on a memory write the Memory panel's verdicts. The writes apply when the turn ends. A later call in the same turn overwrites an earlier one. A line that `memories.add` made reads in the scripts below it as the turn's own memory, and a line that `memories.pin` made reads as a Custom memory. A verdict or an edit on either one applies to it when the turn ends.
 
 | Call | What it does |
 | --- | --- |
