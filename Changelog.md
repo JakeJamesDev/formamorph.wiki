@@ -12,6 +12,47 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.6.0** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Edge To Edge Window:**
+    - **The Windows desktop app now fills the whole window, with its minimize, maximize and close buttons over the content.** Drag the window by the empty parts of the header. Every screen's top row now lines up at one height, on the web too, and toasts start below it. The window stops shrinking at 800×600.
+    - **The game's panels reach the top, with Save, Load and Settings as direct buttons.** Back and Music move to the left panel's top row. Edit World, AI Context and Send Feedback move to a `...` menu.
+    - **The main menu has Load Game and Settings buttons, and the Settings Data tab has Back Up and Restore buttons.** A narrow window folds the action buttons, Load Game and Settings into one **More Actions** menu at the right. On mobile they stay in the menu at the left. The World Editor's search centers whenever both sides have room.
+    - **The Windows desktop app's window buttons stay readable over bright world art, and fade behind popups.** A soft shade sits behind them in game. They return to full color once every popup closes.
+    - **The Entity View slides open and shut in game.** Its arrow turns as the section moves, and the tabs below follow. With reduced motion, it changes at once.
+    - **Full screen in the Windows desktop app now uses the whole width, with Exit Full Screen in More Actions.** The room held for the window buttons goes away in full screen, so the layout matches the browser. **F11** still works.
+  - **A Getting Ready bar shows whenever Formamorph takes a moment to start, and before the first launch's welcome animation.** On a fast computer it never appears.
+  - **An entity's Relationships field in the World Editor has a `?` with a worked example.** It shows which way a row reads, so *son* beside Tom on Mara means Tom is Mara's son.
+  - **The Supporters list in Credits and on the Supporters page shows names in a grid under each tier's badge.** The grid fits as many columns as there is room for. Point at a name to see how long that person has supported.
+- **🛠️ Developer tooling**
+  - **Enter World and help answer tests now mount their panels instead of the menu or window, halving their time.** 76 of 89 tests moved with coverage held. Age gate tests stay on the menu.
+  - **`scripts/selectionReplay.mjs` scores affected-test selection with injected bugs.** It replays landings on their older tests and samples mutants, then reports misses, precision and an upper bound on the miss rate.
+  - **Six World Editor tabs' tests now mount the panel, not the whole editor, and take half the worker time.** 124 of 177 test rows moved with coverage held. The tabs are Entities, Dictionary, Placeholders, Locations, Overview and Tools.
+
+#### ➖ Removed
+
+- **🛠️ Developer tooling**
+  - **Rename guards and parity tests for released changes no longer run in the gates.** 122 tests go, with three always-run entries, and coverage held on every module that stays.
+
+#### 🔧 Fixed
+
+- **👤 User-facing**
+  - **The game's last choices and a script's question no longer hide behind the status strip.** You can always scroll the last row clear of it. A script's question stays in view as text appears, and the strip shows **Waiting for your answer…** until you answer.
+  - **One save, entity, dictionary or avatar with a missing or damaged file no longer empties its list.** The others keep loading, and Backup & Restore can still back them up.
+  - **A world your library can't read now shows one notice with a way to fix it.** Review lists each damaged world, and you can restore, download again or remove it. Your other worlds keep loading, including when a world's stored file is missing.
+  - **Popup titles, their icons and the close button now line up on one line.** Controls in the title row, such as the Simple and Advanced select in **Settings**, line up too.
+  - **A script's `inScene` now matches In Scene on the Entities tab.** An entity also listed at your new location no longer reads true after you move.
+  - **The welcome animation at first launch no longer stutters in the desktop app.** Your local model now loads after it ends, and it starts once the main menu behind it has loaded.
+  - **Picking a level on the Formamorph AI levels screen no longer stutters the first time.** Morphie's look for every level loads while you read, most visibly on mobile.
+  - **Windows and popups on Android no longer sit under the status bar or the gesture bar.** This fixes the World Editor, full-screen editors, Edit Text, bottom sheets and windows that fill the screen. Popups stay clear when the keyboard opens.
+  - **In the Windows desktop app, dialogs and the Avatar screen no longer slide under the window buttons.** Tall dialogs in a small window keep their close button clear. Avatar Customization and the supporter road start below the buttons.
+- **🛠️ Developer tooling**
+  - **Items tab tests now mount the panel, not the whole World Editor, and take half the worker time.** 82 of 88 tests moved with coverage held. `src/test/panelBench.tsx` is the helper for the next batches.
+  - **Media, Stats and Traits tab tests now mount the panel, not the World Editor, and use half the test time.** 159 tests moved with coverage held; the editor view keeps the cross-tab cases.
+
 ---
 
 <details>

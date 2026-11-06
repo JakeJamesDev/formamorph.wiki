@@ -833,6 +833,20 @@ The name after `allow` is one row of the table below. The text after the colon s
 
 Remove the comment when the file holds no native scroller.
 
+## Standard: Dialog Title Line
+
+The title, its icon and the close button share one center line, 34px below the top of the dialog. The X icon's top and right gaps match the 24px content padding.
+
+| Header | Use |
+| --- | --- |
+| Title alone | [`DialogHeader`](../src/components/ui/dialog.tsx) and `DialogTitle` on a `p-6` dialog. Nothing else is needed. |
+| Title with controls beside it | `dialogTitleRow`. The title sets the line's height, and taller controls stay centered on it. |
+| Icon or small control inside the title | Use a 16px icon. A control in the title takes `dialogTitleControl`. |
+| Bordered bar on a `p-0` dialog | `dialogHeaderBar` on the header and `dialogHeaderBarTitle` on the title. |
+| Plain header on a `p-0` dialog | `px-6 pt-6` on the header. |
+
+`AlertDialogTitle` uses the same line metrics, so an alert's title sits at the same height. Full-screen shells and windows that draw their own bar keep their own close placement.
+
 ## Pattern: Paired Footer Actions
 
 **Purpose:** Make acceptance predictable by keeping a negative action before its affirmative partner.
@@ -1136,6 +1150,119 @@ The ring keeps its size at every width. The popover opens above the input, align
 | No usage figure (paused, locked, app-derived) | The track alone. The accessible name holds no percent. |
 | During a turn | The figure holds, and moves when the turn ends. |
 
+## Pattern: Usage Report
+
+**Approved by the user on 2026-11-05.** A staff report that reads top to bottom: a row of figure tiles, charts for change over time and rank, then the tables that hold the exact figures.
+
+**Density:** Compact. Tiles use the `text-display` figure with `Meta` lines. Sections use `SectionHeading`, not cards.
+
+**Color:** Every bar uses `bg-primary`, so it follows the selected theme. Never use the fixed `--chart-*` tokens here. They only change between light and dark.
+
+**Contrast:** `--primary` reads at 1.5 to 2:1 in the pale light themes. A chart never stands alone, so a table beside it holds the same figures.
+
+### Composition
+
+| Part | Treatment |
+| --- | --- |
+| Figure tile | Label, one large figure, and one line of context. Six across on a wide panel. |
+| Day chart | One column per day on a round axis, with a line at the top and at the midpoint. The readout above names the day under the pointer. |
+| Second figure | A 2px `muted-foreground` tick across the column, named in a legend. One axis only. |
+| Ranked bars | Label, a 12px bar, and the figure. Rows sort longest first. |
+| Table | Figures align right and words align left. A wide table scrolls sideways inside its own frame. |
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The report, its charts and tables | `UsagePanel` in [`UsageTab.tsx`](../src/components/menu/UsageTab.tsx) |
+| Figure formats and CSV export | [`usageReport.ts`](../src/lib/usageReport.ts) |
+| Isolated reference | [`UsageReportReference.tsx`](../src/components/design-system/UsageReportReference.tsx) |
+
+### Responsive behavior
+
+Tiles drop to three columns, then two. Paired sections stack on mobile. Charts keep their height and narrow their columns.
+
+### State reference
+
+| State | Treatment |
+| --- | --- |
+| Column under the pointer | Full opacity, and the readout names its day. |
+| Other columns | 75% opacity. The latest day stays full while the pointer is away. |
+| Before the first answer | A `Skeleton` block. |
+| Report cannot be read | One `Meta` line, and an error toast. |
+| No rows in a section | One `Meta` line in place of the bars or table. |
+| A figure has no value | An em dash. A share under 1% reads `<1%`, never `0%`. |
+
+### Writing review
+
+Labels use title case. Times state their zone once, at the top of the report.
+
+## Pattern: Header Line
+
+**Purpose:** Line every Surface's top row up on one height, so the app reads as one header and nothing sits under the window buttons.
+
+**Rule:**
+
+- 📏 At `md` and wider, a Surface's top row centers on `y=28`, in a 56px line (`--header-line`). The World Editor bar may sit at `y=29`, because of its border.
+- 🪟 The Windows desktop app hides the title bar. Content reaches the top edge, and Windows draws its own minimize, maximize and close buttons over it, 56px tall.
+- ↔️ The room for those buttons is `--window-buttons-width`, added to the right end of the row. It's 0 on web, macOS and Linux, because only the desktop flag reads the overlay's `env()` values.
+- 🖱️ Empty parts of the line drag the window, including over a dialog's dimming layer. Controls take clicks, and a modal's hidden page never blocks the drag.
+- 🔔 Top-right toasts start below the line.
+- 🖼️ A full screen editor's top row and its corner button share the line. The row clears the button and the window buttons.
+- 🪟 On the desktop flag, a centered dialog never rises above the line, so its close button clears the window buttons. It keeps its size. A scrolling card or scene that reaches the top edge starts below the line.
+- 📱 Mobile keeps its own layout.
+
+### Production mapping
+
+| Piece | Where |
+|---|---|
+| The flag, the drag area and the symbol color | [`windowChrome.ts`](../src/lib/windowChrome.ts) |
+| The window options | [`windowChrome.cjs`](../electron/windowChrome.cjs) |
+| The tokens and the drag rules | [`index.css`](../src/index.css) |
+
+### In the game
+
+- 🪜 The left and center panels start at the top margin, at `y=16`. The right column starts below the line, and the buttons above it read as its header.
+- 📐 In the Windows desktop app, the right column is at least 312px wide (`--game-right-column-min`), so those buttons never reach the center panel.
+- 🖱️ Only the top margin and the strip above the right column drag the window, so panel text stays selectable.
+
+## Pattern: Window Corner
+
+**Purpose:** Keep the window buttons readable over any world art, and let them fade with the page behind a popup.
+
+**Rule:**
+
+- 🌅 **Corner gradient.** In game, a soft gradient in the theme's background color sits in the top-right corner. It's above the location art and behind the panels and buttons, and it has no hard edge.
+- 🧱 Other screens get no gradient, because each has a solid background under the corner.
+- 🌫️ **Dimming.** While a dimming layer reaches the window buttons, their symbols fade to white at 25%, in step with the page. They return to the theme color when the popup closes.
+- 🪟 A full-window dialog covers its own dimming layer, so the symbols keep full color over it. While a nested dialog closes, its parent's layer keeps them dim.
+- 🪟 Both apply only in the Windows desktop app. A dimming layer carries `data-dim-layer`; the dialog, alert dialog and drawer overlays already do.
+
+### Production mapping
+
+| Piece | Where |
+|---|---|
+| The dimming check and fade | [`windowChrome.ts`](../src/lib/windowChrome.ts) |
+| The gradient | `.window-corner-gradient` in [`index.css`](../src/index.css), placed by [`GameViewer.tsx`](../src/views/GameViewer.tsx) |
+| The live reference | [`WindowCornerReference.tsx`](../src/components/design-system/WindowCornerReference.tsx) |
+
+## Pattern: Two-Segment Button
+
+**Purpose:** Show two related actions as one control, while each still takes one click.
+
+**Rule:**
+
+- 💊 One round pill, 40px tall, with a thin line between the halves. Each half is its own button with its own tooltip.
+- 🧩 Use it for a pair a player reads together, such as **Save Game** and **Load Game**. An action with its own meaning gets its own round button.
+- 🚫 Don't use it to pick an option. A choice between states is a [segmented option](#pattern-aligned-settings-stack).
+
+### Production mapping
+
+| Piece | Where |
+|---|---|
+| The button | `TwoSegmentButton` in [`two-segment-button.tsx`](../src/components/ui/two-segment-button.tsx) |
+| The showcase | [`TwoSegmentButtonReference.tsx`](../src/components/design-system/TwoSegmentButtonReference.tsx) |
+
 ## Pattern: Surface App Bar
 
 **Purpose:** Put a surface's identity, its everyday tools and its whole-surface actions in one row above everything they act on.
@@ -1144,7 +1271,7 @@ The ring keeps its size at every width. The popover opens above the input, align
 
 - The bar spans the window above the surface's panels. Anything that belongs to the bar, such as the Authoring Tour bar, sits under it.
 - Left to right: back, the title, then the surface's subject; the search field; the mode; the surface actions; the primary action last.
-- The search field sits on the window's center line when space allows, and never overlaps the side columns. The bar splits into three equal columns, and the field is at most 26rem wide.
+- The search field sits on the window's center line when space allows, and never overlaps the side columns. The bar measures its end cell and keeps the side columns equal while the field has room. The field is at most 26rem wide and at least 10rem wide.
 - The end column always fits its controls. When it needs more than a third of the bar, the field narrows to a floor of 10rem and moves off center.
 - A plain line splits the mode from the actions after it.
 - The bar shows no save-state text beside Save. The Save face is the only save signal: it shows Save, Saving…, Saved or Failed.
@@ -2254,12 +2381,12 @@ Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in 
 
 ✅ Approved by the user on 2026-10-30.
 
-The top bar folds its parts together, in a fixed order, by whether its three cells fit side by side. No part folds by its own leftover room.
+The top bar folds its parts together, in a fixed order, by whether its three cells fit side by side. No part folds by its own leftover room. The room for the window buttons (see Header Line) counts against the bar's width.
 
 | Order | Part | Steps |
 |---|---|---|
 | 1 | Library tabs | Every label → selected label → icons |
-| 2 | Action buttons | A row → one menu button. The right menu joins that menu. |
+| 2 | Action buttons | A row, with direct **Load Game** and **Settings** at the right → one **More Actions** menu at the right that holds all of them |
 | 3 | Event badges | One chip per event → one chip with a count, which opens the chips in a list |
 
 - 🎯 **Center drifts first.** The action buttons sit at the bar's center while there is room. They slide toward the side with free space before anything folds.
