@@ -26,7 +26,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Full screen in the Windows desktop app now uses the whole width, with Exit Full Screen in More Actions.** The room held for the window buttons goes away in full screen, so the layout matches the browser. **F11** still works.
   - **Merge Your Other Data:**
     - **Windows now tells you when you start Formamorph from the file inside the app folder.** A message box shows the main Formamorph.exe path and offers Show in Folder, then the game opens.
-    - **On Windows, the main menu offers to merge worlds, saves, entities and dictionaries left from starts outside the app folder.** Where both copies hold an item, the newer one stays. Choose **Merge**, **Not Now** or **Don't Merge**. Nothing is deleted, and a stopped merge is offered again.
+    - **On Windows, the main menu offers to merge worlds, saves, entities and dictionaries left from starts outside the app folder.** Where both copies hold an item, the newer one stays. Choose **Merge**, **Not Now** or **Don't Merge**. A stopped merge is offered again.
     - **On Windows, the merge brings over your settings, sign-in and chosen model folder.** A setting you already have stays. Restart Formamorph when the merge asks, to use the settings that came over.
     - **On Windows, the merge offer now brings over Avatars, stat templates and Mascot images left in the AppData profile.** The newer Avatar stays. Stat templates and Mascot images you already have stay as they are.
     - **The profile merge now moves your downloaded local models.** Models in the other copy's folder move beside the main exe, smallest first. A model you already have stays.
@@ -46,6 +46,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **An entity the narration names in a location just inside yours now joins your scene.** Its Movement decides, for a location inside yours or beside it. Stays Put never comes, and Moves Between Its Locations comes only into its own locations.
   - **With Move Automatically on, the game moves you when the narration ends with you somewhere new, the opening included.** Followers come along, and an entity told to stay stays. Without it, the **Move to…?** offer reads the narration too.
   - **When the narration takes you somewhere the game can't follow, you stay where you are.** With Move Automatically on, you and your followers stay. Without it, no **Move to…?** offer appears.
+  - **In play, the story can now move you up to three steps away in one turn.** "Walk to town and step into the store" puts you in the store, with your followers. A place four or more steps away, or back through a one-way Connection, leaves you where you are.
+  - **Community Creations places up to three well-liked worlds with few downloads on page 1 of the Worlds tab.** Each one carries a **Hidden Gem** badge, and the picks change every 12 hours. Turn them off with the **Hidden Gems** checkbox next to the sort control.
+  - **The app tells the Formamorph server once a day that it was opened, with a Settings switch to stop it.** It starts after you accept the adult-content warning and holds no play, worlds or account. Turn off **Daily Check-In** under **Settings → Data → Privacy**.
 - **🛠️ Developer tooling**
   - **Enter World and help answer tests now mount their panels instead of the menu or window, halving their time.** 76 of 89 tests moved with coverage held. Age gate tests stay on the menu.
   - **`scripts/selectionReplay.mjs` scores affected-test selection with injected bugs.** It replays landings on their older tests and samples mutants, then reports misses, precision and an upper bound on the miss rate.
@@ -53,6 +56,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Game view tests for bundled saves and the Demo AI card now take under half the worker time.** Every bundled save loads and settles in `GameplayContext.bundledSaves.test.tsx`, and five cases still play a turn in the view.
   - **Test files now spend about 14% less time importing and 30% less in setup.** Node-environment tests skip Testing Library. The date field's calendar loads when a pointer or focus reaches its button.
   - **The Focus Classifier probe scores entity tiers and trimmed narration against hand labels.** It reports Focus recall, tier match, parse failures and tokens saved, and compares full and trimmed rosters on continuity.
+  - **`npm run title-card -- --layout cover` captures a 1260x1000 itch.io cover image.** It uses the title card's wordmark and app shots, with the model on the right.
 
 #### ➖ Removed
 
@@ -79,6 +83,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Waiting at a place's door, steps or ladder no longer moves you inside it.** You move once your action goes in. Calling across to a place, pointing at it or waving someone over from it also keeps you where you are.
   - **Update & Restart in the Windows desktop app now works when you start Formamorph from a taskbar pin or shortcut.** Formamorph opens through its main `Formamorph.exe`, so your saves and models stay in its folder.
   - **The update window now says whether checking, downloading or installing failed.**
+  - **Placeholder pins on an entity's own stat bands now apply in play.** They apply in every text, whoever the player plays. An entity's trait pins now reach every text too, not only its own. A Blueprint stat's band pins each owner's own copy.
 - **🛠️ Developer tooling**
   - **Items tab tests now mount the panel, not the whole World Editor, and take half the worker time.** 82 of 88 tests moved with coverage held. `src/test/panelBench.tsx` is the helper for the next batches.
   - **Media, Stats and Traits tab tests now mount the panel, not the World Editor, and use half the test time.** 159 tests moved with coverage held; the editor view keeps the cross-tab cases.
