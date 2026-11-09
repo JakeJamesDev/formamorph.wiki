@@ -78,7 +78,7 @@ You get the file as you imported it: a `.vrm` file, or `.glb` for a file with no
 <!-- keywords: shape keys, shapekeys, blend shapes, morph targets, custom avatar, slider not showing, key missing, body mesh, wings, horns, tail, transform during play, grow, ctrl+j, join mesh, weight paint, vertex group, ponytail, hair length key, vrm addon, basis, object data properties, part left behind, floating horns -->
 <!-- route: modelDetails -->
 
-Formamorph makes a body slider from each shape key on the object named `Body`. A world's stats can change these sliders. Formamorph reads no other object for body sliders.
+Formamorph makes a body slider from each shape key on the object named `Body`. A world's stats can change these sliders. Formamorph reads no other object for body sliders. A stat can also change a head feature, such as Ear Shape. The stat's list shows these under **Head Features**.
 
 You need the VRM Add-on for Blender. **Shape Keys** and **Vertex Groups** are in the **Object Data Properties** tab, the green triangle.
 
@@ -100,10 +100,12 @@ Keep these rules or the sliders can fail:
 - Don't parent other objects to `Body`.
 - Give every vertex a bone. A vertex with no bone follows the hips, so the part stays behind when the Avatar moves.
 
-To tie a slider to a stat, open a world stat in the World Editor and pick the key in **Body Sliders**. See [World Editor Stats](World-Editor-Stats).
+To tie a slider to a stat, open a world stat in the World Editor and pick the key in **Body Sliders**. The list has two groups for each model, **Body Sliders** and **Head Features**. See [World Editor Stats](World-Editor-Stats).
 
-- The stat's Min sets the key to 0, and its Max sets it to 1.
-- Each key belongs to one stat only.
+- Each picked key has a **Change By** number, 1 by default. At the stat's Min, the stat adds nothing to the key. At its Max, it adds the **Change By**.
+- A negative **Change By** makes the key smaller as the stat rises.
+- A number stat above its Max keeps changing the key. A percentage stat stops at 100%.
+- Several stats can change one key. Their changes add up.
 - An entity's own stats list the keys of its 3D model, not its Avatar.
 - The **Initial Body Features** value adds to the stat's value.
 
@@ -131,6 +133,14 @@ Drag the viewer to turn the Avatar. Scroll to zoom.
 
 **Colors** always shows. **Hair**, **Initial Body Features** and **Other Colors** show only when the model supports them, so a plain `.glb` file may show few of them or none.
 
+#### Locked Controls
+
+A trait can set a slider or a color. When you checked such a trait on the trait step, that control is locked here. It shows the trait's value and the note **Set by** with the trait's name. You can't change it.
+
+- Your own value stays saved. If you go **Back**, uncheck the trait and return, the control is free and holds the value you picked.
+- Traits that switch on by themselves during the game, and traits from items, do not lock anything here.
+- The customization controls in the library's Avatar details have no world, so nothing is locked there.
+
 ### In the Game
 
 The entity view shows the selected entity's Avatar.
@@ -142,6 +152,17 @@ The entity view shows the selected entity's Avatar.
 See [The Game Screen](How-to-Play#the-game-screen).
 
 A world author can tie body sliders to a stat. As the stat changes, the Avatar's shape changes. Your Avatar follows your stats. Each other entity's Avatar follows that entity's stats. The sliders you set in **Initial Body Features** are the start point for your Avatar.
+
+A trait can also set a slider while it is active, such as Ear Shape for an Elf. It replaces your own setting until the trait ends, and stats still add on top. See [Body Sliders](World-Editor-Traits#body-sliders).
+
+Stats and traits can change the skin, eye and hair colors too:
+
+- 🎨 A stat shifts a color toward its target as it rises. It starts from the color you picked, or the model's own colors if you picked none.
+- 🧝 A trait sets a color while it is active, such as gray skin for a Drow. Stats then shift on from that color.
+- 🧍 On a model with separate face and body skin, each part shifts from its own color.
+- 🧊 Colors work on Avatars only. An entity's 3D model keeps its colors.
+
+See [the stat fields](World-Editor-Stats#the-fields) and [trait Colors](World-Editor-Traits#colors).
 
 ## The Avatar Details Dialog
 <!-- keywords: model info, metadata, properties, inspect file, vrm version, remove a model, saves using it, right click options -->
