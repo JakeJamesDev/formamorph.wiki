@@ -22,10 +22,15 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Stat edits you make in the Stats tab now list in the Since Last Turn tray.** Each shows the old and new value. It starts hidden from the AI, and you can show it or undo it.
     - **When you send, the AI hears what Since Last Turn lists, so the story reacts to those actions.** Hidden rows stay with you. Send works with an empty action box, and each page keeps its list under your action.
     - **Trait switches, map travel and persona changes now list in the tray above the action box.** Undo puts the game back as it was. Turning, traveling or switching straight back clears the row. These controls wait while a turn runs.
+    - **Saves keep the Since Last Turn tray, so a loaded game shows the same rows and can still undo them.** Hidden rows stay hidden. Manual saves and autosaves both keep it.
+    - **What you do in the Inventory tab is not repeated when the story describes it.** A second use you type still counts when the story describes both. A hidden row never blocks the same action typed in the box.
+    - **Regenerating a turn now keeps the actions its Since Last Turn tray listed, and the tray comes back.** Your action returns to the box. Hide or undo rows, then press Send. Regenerate Stats keeps those actions too.
+    - **The Since Last Turn tray comes back when a turn fails or you stop it before the story appears.** Send again and the AI hears its rows once. Regenerating your last finished turn still keeps its listed actions.
   - **Website:**
     - **The formamorph.ai pages use a violet-to-rose accent and the same Formamorph wordmark as the game's title screen.** The home, privacy, sign-in and community pages share it in light and dark.
     - **The formamorph.ai home page plays an example turn on a real game screen, then tours six features.** An action types in, the story appears word by word, Faith and Renown change, and a map lands in the inventory. A tour below shows six features and sweeps through the color themes. Reduced motion holds everything still.
   - **Avatar customization and the model library show Head Features sliders for a model's face and hair shapes.** A slider such as Ear Shape runs from 0 to 1 and moves the face and the hair together. Expression and lip-sync shapes stay hidden.
+  - **Choices cost less on Formamorph AI in worlds with many stats.** The choices prompt now keeps its fixed parts first and the stat lines last, so the AI reuses more of it each turn. Choice quality held in testing.
 
 ---
 
