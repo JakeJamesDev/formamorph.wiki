@@ -89,23 +89,35 @@ The **Persona** control has four choices: **Cast**, **Playable**, **Persona-Only
 Each entity in the list has **Duplicate** and **Delete** actions.
 
 ## Routine
-<!-- keywords: schedule, daily routine, where does the npc start, npc moves, wander, patrol, stays at, follow the player, called over, one location, every location -->
+<!-- keywords: schedule, daily routine, where does the npc start, npc moves, wander, patrol, stays at, follow the player, called over, unique, generic, crowd, herd -->
 <!-- route: worldEditorEntity.routine -->
 
 The **Routine** tab sets where the entity stands in the world.
 
 **Placement** has two choices:
 
-- **One Location**: one body in one location. A new entity is in **One Location**. During the game it can move, follow the player and be left waiting.
-- **Every Location**: at every picked location at once, such as a crowd or a fixture. It never moves and never follows. Pick its **Locations** under the switch.
+- **Unique**: one character in one location at a time. A new entity is **Unique**. During the game it can move, follow the player and be left waiting.
+- **Generic**: a type of character, such as a crowd or a herd. One begins at every start at the same time, and each moves on its start's routine. It never follows and is never called over.
 
 ### Starts
 
-An entity in **One Location** has one or more starts. Each start is a location and a routine kept from there.
+Every entity has one or more starts. Each start is a location and a routine kept from there.
 
-- 🎲 With several starts, each new game picks one at random. Each start's tab shows its chance.
-- ✏️ Click the location in **Starts at …** to change it. With several starts, click the percent to set the start's **Weight**.
+- 🎲 A **Unique** entity begins at one start, picked at random in each new game. Each start's tab shows its chance.
+- 👥 A **Generic** entity begins at every start at the same time. Its tabs show no chance, its rows have no lock, and it has no **Can Also Go**.
+- ✏️ Click the location in **Starts at …** to change it. For a **Unique** entity with several starts, click the percent to set the start's **Weight**.
 - ➕ Use **+** beside the tabs to add a start. A start's own delete button removes it. The last start can't be deleted.
+
+Switching between the two keeps every start and row. Chances, locks and **Can Also Go** come back as they were.
+
+#### Player's Starting Location
+
+Pick **Player's Starting Location** at the top of a start's location list. The entity then begins wherever the player begins, in a world with one starting location or many. It adds no location to the entity's list.
+
+- 🤝 For a **Unique** entity, tick **Follows the Player** to make a companion. In a game that picks this start, it travels with the player from the first turn, even through a locked row. **Can Also Go** still applies: it waits outside a location it can't enter.
+- 👥 A **Generic** entity begins beside the player and then keeps its routine. It never follows.
+- 📍 The start's rows can use any location. In play, the game skips a location the player's real start doesn't connect to.
+- 🔁 Moving the start to a fixed location clears **Follows the Player**.
 
 ### The routine
 
@@ -138,6 +150,18 @@ Two timed rows can't share an hour. Times another row uses are unavailable in th
 
 - **Anywhere**: any location.
 - **Only Listed Locations**: its routine locations and the ones you list. A listed location doesn't include the locations inside it.
+
+### On the Locations Canvas
+
+On the full-screen Locations Canvas, choose the entity and pick **Routine**. The map shows the routine of the start whose tab is open. Each location takes its action's color, a bar shows when the entity is there, and a flag marks **Starts Here**. A start at the **Player's Starting Location** has no flag, and every location shows as one its rows can use. A key at the bottom lists what the map shows.
+
+- 👆 Select a row to edit its locations: click a location, or drag from one. The line over the map says what a click does.
+- 📍 Under **Only Listed Locations** with no row selected, a click adds the location to **Can Also Go** or removes it.
+
+A **Generic** entity shows the same view for the start whose tab is open, with no **Can Also Go**.
+
+- ⭕ A ring marks each location where another start begins. The key calls it **Is Here**.
+- ➕ With no row selected, click a location to add a start there with no rows. Click a location where starts begin to remove them. The last start can't be removed.
 
 ## What reaches the AI
 <!-- keywords: npc secret, hidden motive, character ignored, npc never appears, spoilers, does ai see image, private notes -->
