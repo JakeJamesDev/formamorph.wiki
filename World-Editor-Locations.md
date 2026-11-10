@@ -98,7 +98,7 @@ With **Move Automatically** on in Settings, the game moves the player itself:
 
 - 🚶 **The player's action** moves them before the scene is written, so the scene happens in the new place. A place more than one step away counts only when the AI answers with its name alone. An answer that mentions it in a sentence moves the player nowhere.
 - 📖 **The narration** moves them too. When the action moves them nowhere but the narration ends with them in a connected place, the game moves them there after the narration. This includes the opening narration.
-- 👥 Followers come along either way, and an entity told to stay stays. On a walk of several steps they arrive at the last place. A **Moves Between** entity comes along only when that last place is one of its locations.
+- 👥 Followers come along either way, and an entity told to stay waits where it is. On a walk of several steps they arrive at the last place. A follower that may not go there stays behind and waits.
 
 Two results to know:
 
@@ -157,7 +157,7 @@ Select a location in the list to open its panel. The tab you pick stays open whe
 | Tab | Holds | Mode |
 |---|---|---|
 | **Details** | **Name**, **Starting Location** and the descriptions | Simple and Advanced |
-| **Presence** | **Entities**, **Known Here** and **Connections** | Simple and Advanced |
+| **Presence** | **Entities**, **Entities Here**, **Known Here** and **Connections** | Simple and Advanced |
 | **Items** | The location's [Starting Items](World-Editor-Items#starting-items) | Simple and Advanced |
 | **Media** | **Background Image**. In Advanced mode, also **Image Tags** and **Ambient Sound**. | Simple and Advanced |
 | **Pins** | **Placeholder Pins** | Advanced only |
@@ -211,31 +211,40 @@ The default prompt gives the **narrator** the current location in full. It gives
 <!-- keywords: who is here, npcs in room, assign characters, populate, residents, occupants, put npc here -->
 <!-- route: worldEditorLocation.presence -->
 
-The **Entities** picker on the **Presence** tab lists the entities at this location. Each entity stores its own locations, so an edit here changes the entity's **Locations** field. It's the same link, and you can set it from either side.
+The **Entities** picker on the **Presence** tab lists the entities that stand at **Every Location** they list, such as a crowd or a fixture. Each one stores its own locations, so an edit here changes the entity's **Locations** field. It's the same link, and you can set it from either side.
 
-- **Entities Here** gives each entity at this location a **Movement** select. An entity at more than one location also gets a **Presence** switch: **Everywhere Listed** or **One, at Random**.
+An entity that stands in **One Location** isn't in this picker. Set where it starts on the entity's **Routine** tab, or click a location on the full-screen Locations Canvas.
+
+**Entities Here** lists every entity that can be at this location, one line each, with the reason. The list is read-only. Select the route icon on a line to open that entity's **Routine** tab and change it there.
+
+| Reason | Means |
+|---|---|
+| **Group** | The entity stands at every location it lists. |
+| **Begins here** | One of the entity's Starts is at this location. With several Starts, the line gives the chance as a percent. |
+| **Stays here**, **wanders here**, **patrols here** | A routine row uses this location. The line gives the row's time. |
+| **Can be led here** | The entity's **Traversable** list names this location. An entity that can go **Anywhere** isn't listed for that reason. |
+
+An entity with several reasons shows them on one line.
+
 - **Known Here** lists entities that aren't at this location but that the entities here may speak of. Their summaries reach the AI anywhere inside this location. Add one with **Make an entity known here**.
 
 ### Who Joins the Scene
 <!-- keywords: npc walks in, character comes over, pulled into scene, joins the player, comes down, comes from next room, wont come, stays at counter -->
 
-When the narration names an entity that stands close by, that entity comes to the player's location. Close by means one of two places:
+When the narration names an entity that stands one **Nearby** link away, that entity comes to the player's location. One link away means one of these places:
 
+- The location the player's location sits **inside**: one level up.
 - A location **beside** the player's: it shares the same parent.
 - A location **directly inside** the player's: one level down. Two levels down is too far.
+- The other end of a **Connection** from the player's location, in either direction.
+
+A **Far** link never brings anyone over, even a nested one. See [Nearby and Far](#nearby-and-far).
 
 The narration must use the entity's full Name, a full alias, or the full **Stranger Name**. A name said only inside dialogue doesn't count.
 
-The entity's **Movement** decides whether it comes:
+Only an entity in **One Location** comes, and only to a location it may go to. An entity at **Every Location** never comes over. One that is following the player, or waiting where it was left, doesn't come either. Nor does one in a part of its routine that can't be interrupted.
 
-| Movement | Comes to the player |
-|---|---|
-| **Free** | Always |
-| **Stays Put** | Never |
-| **Moves Between Its Locations** | Only when the player's location is one of its locations |
-| **Can Follow the Player** | Always |
-
-The entity stays at the player's location after that turn. Undo the turn, and it goes back.
+The entity goes back to its usual places later: when the player leaves, or after a while. Undo the turn, and it goes back at once.
 
 ## Connections
 <!-- keywords: no way back, both directions, trip description, how you get there, return trip wording, arrow labels, trapdoor, shortcut across branches -->
@@ -263,7 +272,7 @@ Every link between two places is **Nearby** or **Far**. The AI receives the enti
 
 Only places one link away count. A place two links away is never nearby.
 
-To set it, select a Connection's arrow on the **Canvas** and pick **Nearby** or **Far**. A Far arrow draws as a dotted line, on the Canvas and on the player's Map.
+To set it, pick **Nearby** or **Far** on the Connection's row in the **Presence** tab, or select the Connection's arrow on the **Canvas**. Both set the same value. A Far arrow draws as a dotted line, on the Canvas and on the player's Map.
 
 To make a nested link Far, select its dashed arrow on the Canvas. That turns it into a two-way Connection. Then pick **Far**. Delete the Connection to make the link Nearby again.
 
