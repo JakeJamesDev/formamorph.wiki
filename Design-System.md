@@ -763,6 +763,7 @@ Open `#dev?modal=designSystem&tab=icon-grid-picker`. The reference uses local st
 | Edit records that hold their own ordered rows | Use an expandable `EditorRow` (chevron, grip, name, meta summary, delete) with an attached bordered body below it. The body holds the record's fields and a nested `EditorRowList` that is its own drag boundary. Morphie's layers and the World Editor's Bodies use it. |
 | Show some owners inside their real nesting | Draw the listed owners as `EditorRow`s at their tree depth. A parent location or folder that holds no listed owner, but has one below it, shows as a dim context row: its icon and name at 60–70% opacity, no selection, no actions except its fold chevron. The Openings tab uses it. |
 | Switch a few fixed options on and edit one at a time | Use status rows in one bordered list: a checkbox, the name, and a status word (**Custom** when on, **Default** when off). Clicking the row selects it and shows its editor below the list, with an accent fill and a chevron on the selected row. The checkbox never changes the selection. The Overview's **Custom Prompts** tab uses it. |
+| List what can be edited and edit one at a time | Use selectable rows in one bordered list: the name, a muted reason line cut off at the row's end, and trailing icon actions. Clicking the row selects it and shows its editor below the list, with the accent fill and a medium-weight name. There is no chevron: the editor region under the list shows the selection. Clicking the row again closes it, and the arrow keys move between rows. A location's **Presence** tab uses it. |
 | Choose and manage saved progress | Use `SaveList`; preserve the save name, timestamp, game time, Auto state, ordering, load/select action, export, and delete. |
 
 Keep controls that change the collection outside its scrolling pane when they must remain reachable. The live Save/Load reference keeps Save Name and Save above the list; the World Editor reference keeps the selected item's editor beside or below the list. Do not nest a second vertical scroller merely to imitate a scrollbar.
@@ -1155,6 +1156,20 @@ The ring keeps its size at every width. The popover opens above the input, align
 | From the highest threshold, and at 100% | Destructive arc. |
 | No usage figure (paused, locked, app-derived) | The track alone. The accessible name holds no percent. |
 | During a turn | The figure holds, and moves when the turn ends. |
+
+## Pattern: Here Mark
+
+**Approved by the user on 2026-11-11.** A 14px map-pin icon in the primary color marks the parts of an entity's routine that name the location whose Presence tab holds the editor. It sits on a Start button, before a routine row's sentence, and after a **Can Also Go** entry. The mark has the accessible name "Names <location>".
+
+The mark shows only inside that tab. The entity panel's Routine tab and the full-screen entity card show none.
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| The mark | `HereMark` in [`HereMark.tsx`](../src/components/HereMark.tsx) |
+| What names a location | [`hereMarks.ts`](../src/lib/hereMarks.ts) |
+| Isolated reference | [`HereMarkReference.tsx`](../src/components/design-system/HereMarkReference.tsx) |
 
 ## Pattern: Usage Report
 
