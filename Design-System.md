@@ -483,6 +483,7 @@ New reference instructions name the visible “Open Code Templates” action and
 | Work area and fullscreen | [`LocationCanvas.tsx`](../src/managers/LocationCanvas.tsx): embedded view with zoom/fit controls; fullscreen adds the toolbar, search, and minimap. Drag, nesting, and the context menu's Auto Arrange work in the embedded view. |
 | Nested Groups | [`locationCanvas.ts`](../src/lib/locationCanvas.ts): measured frames around child locations, including nested Groups. Containment is the frame itself, never a line. |
 | Connection hierarchy | [`FloatingEdge.tsx`](../src/components/FloatingEdge.tsx) and [`canvasEdges.ts`](../src/lib/canvasEdges.ts): muted dashed arrows for implicit sibling travel; solid primary-colored arrows for authored Connections, one arrow per direction. An authored Connection replaces that pair's implicit navigation. |
+| Known In marks | [`canvasMarks.ts`](../src/lib/canvasMarks.ts), drawn by [`CanvasKey.tsx`](../src/managers/CanvasKey.tsx), in the Nearby view: the full mark is the entity-location tint with a ring, on a place the entity is known in; the lighter mark is a tinted dashed outline, on a place one Nearby link away. |
 | Floating tool groups | `CanvasToolbar` in the canvas: arrangement, alignment/distribution, grid/snap, Connection Style, then undo/redo, separated by hairlines. |
 | Search and reveal | `LocationSearch`: names plus ancestry, keyboard result selection, and viewport reveal of deeply nested locations. |
 | Zoom and orientation | [`CanvasControls.tsx`](../src/components/CanvasControls.tsx): zoom in, zoom out, and fit; the canvas supplies the fullscreen button. The fullscreen minimap also pans and navigates. |
@@ -760,7 +761,7 @@ Open `#dev?modal=designSystem&tab=icon-grid-picker`. The reference uses local st
 | Edit or order authored items | Use `SortableList`, `SortableRow`, and `EditorRow`; preserve selection, metadata, duplicate/delete controls, and the detail editor. |
 | Open settings for a whole list | Pin one `EditorRow` above the list, with no grip, no actions and a divider under it, through the List Editor adapter's `pinned` rows. It never drags, stays under any search, and shows when the list is empty. The Items tab's **Equipment Settings** uses it. |
 | Edit records that hold their own ordered rows | Use an expandable `EditorRow` (chevron, grip, name, meta summary, delete) with an attached bordered body below it. The body holds the record's fields and a nested `EditorRowList` that is its own drag boundary. Morphie's layers and the World Editor's Bodies use it. |
-| Show some owners inside their real nesting | Draw the listed owners as `EditorRow`s at their tree depth. A parent location or folder that holds no listed owner, but has one below it, shows as a dim context row: its icon and name at 60–70% opacity, no selection, no actions. The Openings tab uses it. |
+| Show some owners inside their real nesting | Draw the listed owners as `EditorRow`s at their tree depth. A parent location or folder that holds no listed owner, but has one below it, shows as a dim context row: its icon and name at 60–70% opacity, no selection, no actions except its fold chevron. The Openings tab uses it. |
 | Switch a few fixed options on and edit one at a time | Use status rows in one bordered list: a checkbox, the name, and a status word (**Custom** when on, **Default** when off). Clicking the row selects it and shows its editor below the list, with an accent fill and a chevron on the selected row. The checkbox never changes the selection. The Overview's **Custom Prompts** tab uses it. |
 | Choose and manage saved progress | Use `SaveList`; preserve the save name, timestamp, game time, Auto state, ordering, load/select action, export, and delete. |
 
@@ -1170,7 +1171,7 @@ The ring keeps its size at every width. The popover opens above the input, align
 | Part | Treatment |
 | --- | --- |
 | Figure tile | Label, one large figure, and one line of context. Six across on a wide panel. |
-| Day chart | One column per day on a round axis, with a line at the top and at the midpoint. The readout above names the day under the pointer. |
+| Day chart | One column per day on a round axis, with a line at the top and at the midpoint. The readout above names the day under the pointer. A day with no value draws no column. Above 60 days, the columns touch. |
 | Second figure | A 2px `muted-foreground` tick across the column, named in a legend. One axis only. |
 | Ranked bars | Label, a 12px bar, and the figure. Rows sort longest first. |
 | Table | Figures align right and words align left. A wide table scrolls sideways inside its own frame. |
@@ -1179,7 +1180,7 @@ The ring keeps its size at every width. The popover opens above the input, align
 
 | Need | Component |
 | --- | --- |
-| The report, its charts and tables | `UsagePanel` in [`UsageTab.tsx`](../src/components/menu/UsageTab.tsx) |
+| The report, its charts and tables | `UsagePanel` and `DayChart` in [`UsageTab.tsx`](../src/components/menu/UsageTab.tsx) |
 | Figure formats and CSV export | [`usageReport.ts`](../src/lib/usageReport.ts) |
 | Isolated reference | [`UsageReportReference.tsx`](../src/components/design-system/UsageReportReference.tsx) |
 
@@ -1201,6 +1202,32 @@ Tiles drop to three columns, then two. Paired sections stack on mobile. Charts k
 ### Writing review
 
 Labels use title case. Times state their zone once, at the top of the report.
+
+## Pattern: Segmented Bar
+
+> 📝 **Proposal.** The look was settled with the user in the Storage Tab spec (rulings Q2 and Q11). The user has not yet approved it in the showcase. Production already uses it, so approval is the next step.
+
+One flat bar that shows the parts of one whole: what fills a disk, or what fills a free tier.
+
+| Part | Treatment |
+| --- | --- |
+| Track | 22px high, rounded ends, `muted`. Its full width is the scale. What the segments leave is empty track. |
+| Segment | One per part, with a 2px gap between segments. Largest first, then the remainder. |
+| Remainder | The part of the whole that no named part explains, in `muted-foreground` at 50%. |
+| Mark | A dashed vertical line with a small percent label above the bar. |
+| Legend | A grid under the bar: a small square swatch, the name, and the size of every segment. When a table under the bar has a row per segment, the table's first cell carries the swatch and the bar draws no legend. |
+
+**Color:** Each part has its own `--chart-*` hue, and keeps it when the order changes. This is the one exception to the Usage Report's `bg-primary` rule, and it applies only to a part-to-whole bar: steps of one hue cannot tell eight parts apart. With more parts than hues, the extra parts share one segment.
+
+**Over the scale:** When the parts pass the scale, the bar is full and the segments keep their shares.
+
+**Access:** The bar is hidden from assistive technology. The legend and a table nearby hold the figures.
+
+| Need | Component |
+| --- | --- |
+| The bar and its legend | `SegmentedBar` in [`segmented-bar.tsx`](../src/components/ui/segmented-bar.tsx) |
+| A disk's or the R2 buckets' segments | [`storageReport.ts`](../src/lib/storageReport.ts) |
+| Isolated reference | [`SegmentedBarReference.tsx`](../src/components/design-system/SegmentedBarReference.tsx) |
 
 ## Pattern: Header Line
 
@@ -1675,7 +1702,7 @@ The same levels work on desktop and on a phone. Nothing opens to the side, so a 
 **Purpose:** Edit a two-way Connection's two Travel Hints, one for each direction, or use one hint for both.
 
 - 📚 **Two stacked boxes.** Each box edits one direction and carries that direction in its label. A link copies the top box into the bottom box.
-- 🔗 **Vertical link toggle.** A ghost button sits to the right of both boxes and spans their full height. Its icon, turned upright, is a chain (`link`) when linked and a broken chain (`unlink`) when unlinked. Its tooltip names what a click does: **Link Travel Hints** or **Unlink Travel Hints**.
+- 🔗 **Vertical link toggle.** A ghost button sits to the right of both boxes. It spans from the top of the first box to the bottom of the second, so it never covers the first label. Its icon, turned upright, is a chain (`link`) when linked and a broken chain (`unlink`) when unlinked. Its tooltip names what a click does: **Link Travel Hints** or **Unlink Travel Hints**.
 - 🔒 **Linked.** The top box writes both directions. The bottom box is read-only, muted, and shows the top box's text. Screen readers hear that it copies the first Travel Hint.
 - ✏️ **Unlinked.** Both boxes are editable. Unlinking restores the text the bottom box had before the last link.
 - ➡️ **One-way.** One box and no toggle. Switching to two-way adds the second box, linked.
@@ -1693,11 +1720,50 @@ The link state is never saved. The pair opens linked when both hints are equal, 
 | --- | --- |
 | Boxes, toggle, link memory | `TravelHintPair` in [`TravelHintPair.tsx`](../src/components/editor/TravelHintPair.tsx) |
 | Link and unlink rewrites, opening state | `withLink`, `withUnlink` and `hintsLinked` in [`connectionEditing.ts`](../src/lib/connectionEditing.ts) |
-| Canvas inspector | `ConnectionInspector` in [`LocationCanvas.tsx`](../src/managers/LocationCanvas.tsx) |
+| Canvas inspector | `ConnectionInspector` in [`ConnectionInspector.tsx`](../src/managers/ConnectionInspector.tsx) |
 | Location panel | [`LocationConnections.tsx`](../src/managers/LocationConnections.tsx) |
 | Isolated reference | [`TravelHintPairReference.tsx`](../src/components/design-system/TravelHintPairReference.tsx) |
 
 Open `#dev?modal=designSystem&tab=travel-hints` for linked, unlinked, and one-way samples in local state. The **Locations** tab's quay-to-garden pair has different hints, so its arrow labels sit on their outer sides.
+
+## Pattern: Distance Mark
+
+**Purpose:** Show a Connection's distance, Nearby or Far, as a small picture and its word.
+
+- 📏 **Line, then word.** The mark has one fixed width. The shorter word gets the longer line, so marks line up in a list.
+- ➖ **Nearby** is a short straight line. Nearby always shows its mark; it is never blank.
+- 〰️ **Far** is a dotted sine wave with few humps, one every 8 px.
+- 🎨 **Current text color.** The mark has no color of its own. It follows the text around it, so it works in both themes and in a muted row.
+
+| Instance | Where |
+| --- | --- |
+| Distance choices | Both choices of the Connection widget's **Distance** control |
+
+## Pattern: Connection Widget
+
+**Purpose:** Edit one Connection's Travel, Distance and Travel Hints, the same way on every surface.
+
+- ↔️ **Travel.** A label, then a three-choice segmented control: both ways, one way out, one way in. No line under it.
+- 📐 **Distance.** A label with an **ⓘ**, then a two-choice segmented control of [distance marks](#pattern-distance-mark). It is as wide as the first two Travel choices, which sit right above its two choices; the third slot stays empty. The **ⓘ** holds the full explanation. No line under it.
+- 💬 **Travel Hints.** The [Travel Hint Pair](#pattern-travel-hint-pair), with no group label above it.
+- ↩️ **Re-clicking the active choice changes nothing.** A Connection always has a direction and a distance.
+
+The widget takes a Connection and hands back the rewritten record. Each surface supplies its own wording:
+
+| Surface | Travel choices | Hint box labels |
+| --- | --- | --- |
+| Location panel | An icon and a word: **Both Ways**, **To There**, **To Here** | **To** *partner*, **From** *partner* |
+| Canvas inspector | An icon only. The tooltip names both ends. | An arrow plus the destination name |
+
+### Production mapping
+
+| Need | Component |
+| --- | --- |
+| Distance mark | `DistanceMark` in [`DistanceMark.tsx`](../src/components/editor/DistanceMark.tsx) |
+| Travel, Distance and hints | `ConnectionFields` in [`ConnectionFields.tsx`](../src/components/editor/ConnectionFields.tsx) |
+| Isolated reference | [`ConnectionFieldsReference.tsx`](../src/components/design-system/ConnectionFieldsReference.tsx) |
+
+Open `#dev?modal=designSystem&tab=connection-widget` for both values of the mark, muted and in full color, and for the widget in local state.
 
 ## Pattern: Routine Sentences
 

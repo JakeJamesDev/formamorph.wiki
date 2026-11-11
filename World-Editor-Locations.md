@@ -45,10 +45,10 @@ Without a fixed place, the narrator loses track of the scene. The tavern becomes
 
 **In the panel:**
 
-1. Select one of the two locations, then open its **Presence** tab.
-2. Under **Connections**, pick the other location in **Connect to…**.
-3. Select the **+** button (**Add Connection**). The new Connection is **Two-Way**.
-4. To make it one-way, pick **Outgoing** or **Incoming** on its row.
+1. Select one of the two locations, then open its **Connections** tab.
+2. Pick the other location in **Connect to…**.
+3. Select the **+** button (**Add Connection**). The new Connection travels **Both Ways**, and its row opens.
+4. To make it one-way, pick **To There** or **To Here** under **Travel** on its row.
 5. Optional: write a **Travel Hint**.
 
 **On the canvas:** drag from the handle on the right edge of one box (**Drag To Connect**) onto the other box.
@@ -118,9 +118,17 @@ The **Locations** tab has two views. Switch between them with the **List** and *
 | **List** | Edit a location's fields. Drag a location under another to nest it. |
 | **Canvas** | See how the world connects. Drag to nest, draw Connections, set their direction, distance and Travel Hint, and arrange the layout. It marks a location that no starting location can reach. |
 
+> 💡 In the List view, **Collapse all locations**, right of the filter box, closes every group of sub-locations. Select it again to open them all. Groups stay closed when you switch tabs, until you close the World Editor. The button is unavailable while you filter, in the Canvas view, and when no location has sub-locations.
+
 **Edit Full Screen** opens the canvas at full size, with undo and redo, search and a minimap. Right-click a box and select **Edit Location** to open its panel.
 
 In full screen, the toolbar and the right-click menus also align, distribute and snap boxes, and set the Connection style. An entity card there sets one entity's **Locations** or **Known In** by selecting boxes.
+
+With **Known In** set to **Nearby**, the canvas shows where the AI gets the entity's summary:
+
+- 📍 **Can Be Here.** Every location the entity's routine uses: where it begins and each location a row names.
+- 👂 **Known Here While It Is Nearby.** Every location one **Nearby** link from those. The AI gets its summary there only while the entity stands at the marked neighbor.
+- ⋯ A **Far** link draws dotted, and its other end stays unmarked. See [Nearby and Far](#nearby-and-far).
 
 Nothing on the canvas moves until you move it or ask for a layout:
 
@@ -157,7 +165,8 @@ Select a location in the list to open its panel. The tab you pick stays open whe
 | Tab | Holds | Mode |
 |---|---|---|
 | **Details** | **Name**, **Starting Location** and the descriptions | Simple and Advanced |
-| **Presence** | **Entities**, **Entities Here**, **Known Here** and **Connections** | Simple and Advanced |
+| **Presence** | **Entities**, **Entities Here** and **Known Here** | Simple and Advanced |
+| **Connections** | The location's [Connections](#connections), one row each | Simple and Advanced |
 | **Items** | The location's [Starting Items](World-Editor-Items#starting-items) | Simple and Advanced |
 | **Media** | **Background Image**. In Advanced mode, also **Image Tags** and **Ambient Sound**. | Simple and Advanced |
 | **Pins** | **Placeholder Pins** | Advanced only |
@@ -211,9 +220,9 @@ The default prompt gives the **narrator** the current location in full. It gives
 <!-- keywords: who is here, npcs in room, assign characters, populate, residents, occupants, put npc here -->
 <!-- route: worldEditorLocation.presence -->
 
-The **Entities** picker on the **Presence** tab lists the entities that stand at **Every Location** they list, such as a crowd or a fixture. Each one stores its own locations, so an edit here changes the entity's **Locations** field. It's the same link, and you can set it from either side.
+The **Entities** picker on the **Presence** tab lists your Generic entities, such as a crowd or a herd. An edit here adds or removes where an entity begins, the same as on its **Routine** tab.
 
-An entity that stands in **One Location** isn't in this picker. Set where it starts on the entity's **Routine** tab, or click a location on the full-screen Locations Canvas.
+A Unique entity isn't in this picker. Set where it begins on the entity's **Routine** tab, or click a location on the full-screen Locations Canvas.
 
 Pick a Generic entity to make it begin at this location. It gets a new place to begin here with no rows, and you add rows on its **Routine** tab. Clear it to remove every place it begins at here, with their rows. Its other places stay as they are. **Undo** brings them all back in one step.
 
@@ -253,18 +262,35 @@ The entity goes back to its usual places later: when the player leaves, or after
 
 ## Connections
 <!-- keywords: no way back, both directions, trip description, how you get there, return trip wording, arrow labels, trapdoor, shortcut across branches -->
+<!-- route: worldEditorLocation.connections -->
 
 Nesting lets the story move the player between nested places, always in both directions. A **Connection** is a link you make between *any* two locations, at any place in the tree.
 
-The **Connections** section lists every link this location is part of, from this location's point of view:
+The **Connections** tab lists every link this location is part of, from this location's point of view. Each link is one row: an arrow for its **Travel**, the other place, and its **Distance** mark.
 
-| Direction | Means |
+Every row starts closed. Select a row to open it. A Connection you add opens on its own. With two or more rows, **Collapse all connections** above the list closes every open row. When none is open, it reads **Expand all connections** and opens them all.
+
+An open row has three fields: **Travel**, **Distance** and its Travel Hints.
+
+**Travel** sets which way the story can move the player:
+
+| Travel | Means |
 |---|---|
-| **Two-Way** | The story can move the player in both directions. A new Connection starts as this. |
-| **Outgoing** | The story can leave here for the other place. It can never bring the player back. |
-| **Incoming** | The story can arrive here from the other place. It can't go the other way. |
+| **Both Ways** | The story can move the player in both directions. A new Connection starts as this. |
+| **To There** | The story can leave here for the other place. It can never bring the player back. |
+| **To Here** | The story can arrive here from the other place. It can't go the other way. |
+
+On the Canvas, the Travel choices show only arrows. Point at one to see which place it leads from and to.
 
 Pick a place in **Connect to…**, then select the **+** button (**Add Connection**).
+
+### Automatic Links
+
+A location always connects to its parent, its children and its siblings, with no Connection. The **Automatic Links** group under the picker lists them. It starts closed and shows how many there are. A location with none shows no group.
+
+Each row has the other place, and what it is to this location: it contains this one, it is inside this one, or it is beside this one. Travel works both ways, and each link is Nearby.
+
+Select **+** on a row to make it a two-way, Nearby Connection. The new Connection opens in the list above, and the row leaves the group. Delete that Connection and the row comes back.
 
 ### Nearby and Far
 
@@ -277,7 +303,7 @@ Every link between two places is **Nearby** or **Far**. The AI receives the enti
 
 Only places one link away count. A place two links away is never nearby.
 
-To set it, pick **Nearby** or **Far** on the Connection's row in the **Presence** tab, or select the Connection's arrow on the **Canvas**. Both set the same value. A Far arrow draws as a dotted line, on the Canvas and on the player's Map.
+To set it, pick **Nearby** or **Far** under **Distance** on the Connection's row in the **Connections** tab, or select the Connection's arrow on the **Canvas**. Both set the same value. Each choice shows a mark: a short line for Nearby, a dotted wave for Far. Select the **ⓘ** beside **Distance** for the full explanation. A Far arrow draws as a dotted line, on the Canvas and on the player's Map.
 
 To make a nested link Far, select its dashed arrow on the Canvas. That turns it into a two-way Connection. Then pick **Far**. Delete the Connection to make the link Nearby again.
 
@@ -289,8 +315,8 @@ Each direction has its own hint. The AI gets the hint for the direction the play
 
 | Connection | Hint boxes |
 |---|---|
-| **Two-Way** | Two boxes, one for each direction. A **link toggle** is to the right of both. |
-| **Outgoing** or **Incoming** | One box. There is no toggle. |
+| **Both Ways** | Two boxes, one for each direction. A **link toggle** is to the right of both. |
+| **To There** or **To Here** | One box. There is no toggle. |
 
 On a location's panel, the boxes read **To** *place* and **From** *place*. On the Canvas, each box shows an arrow and the place it leads to.
 
