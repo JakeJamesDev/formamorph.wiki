@@ -88,7 +88,13 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Map Strangers:**
     - **The Map counts entities you haven't met, under the name you've heard nearby and as unknowns elsewhere.** A box's count splits into named entries and unknowns marked ?. An entity with no heard name stays unknown everywhere. The tip lists names, then unknowns.
     - **Each entity has an On Map setting, under Placement, that sets how the Map shows it.** Choose Always, Once Met, When Nearby or Never. Once Met applies only to an entity with a Stranger Name. Entity cards carry it.
-    - **Bundled worlds hide their hidden hazards and roaming threats on the Map.** Hazards, scenery and secrets use Never. Wandering threats use When Nearby, so the Map cannot track them.
+    - **Bundled worlds hide hazards on the Map and show roaming threats only nearby.** Hazards use Never. Wandering threats use When Nearby.
+  - **Persona Start Locations:**
+    - **A Persona-Only entity and the Custom Persona show one Start Locations field on their Presence tab.** Pick where the player can start as that persona. Changing an entity's Persona keeps its places, and undo brings the routine back.
+    - **Enter World offers a persona's Start Locations.** Pick a Persona-Only entity, or None or a library persona in a world with a Custom Persona, and its places join Starting Location with the first one selected.
+  - **Prompts:**
+    - **The Traits chip can send Global Trait names without their descriptions.** In Chip Options, set Content to Name. Names list one per line under their group headings.
+    - **Stat chips can send stat names only.** In Chip Options, uncheck Range, Descriptor and Description on the Stats, Persona and Entities chips. Owned stats then read as one line: `stats: Nerve, Patience`.
   - **In the World Editor, an entity with only a Stranger Description now starts as a stranger.** In play, you see its Name and that description until you meet it. Stranger Name now sits beside Name, and Stranger Description under Player-Facing Description. Items' Unidentified fields match, and each field has its own help button.
   - **Avatar customization and the model library show Head Features sliders for a model's face and hair shapes.** A slider such as Ear Shape runs from 0 to 1 and moves the face and the hair together. Expression and lip-sync shapes stay hidden.
   - **Aurelia, the default Avatar in release builds, now has Ear Shape, Tusks, Fox Ears and Fox Tail sliders.** Worlds can set them from traits, such as Fox Ears and Fox Tail for a Kitsune.
@@ -124,6 +130,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The story no longer moves you to a nearby place when you stay where you are.** Before, a place whose name held a nearby place's name, such as "Academy Dorms" next to "Academy", could send you to that nearby place on a turn where you never moved.
     - **A turn that fails now puts your action and images back in the action box.** Before, an endpoint error emptied the box, so a failed first turn lost the opening text.
     - **With Measured Clock on, a scene that runs until a time of day now ends the clock at that time.** Sleeping until dawn costs nine hours from 21:00 and four from 02:00. Where the endpoint allows it, the AI also answers in a fixed form, so a short conversation rarely jumps the clock an hour.
+    - **The narrator and the choices no longer read stat numbers for you or the characters around you, only their descriptors.** This applies to the built-in prompt presets and the Open Chat world. Your own presets and other worlds' own prompts keep their text.
   - **World Editor:**
     - **Templates, hover cards and the Time of Day picker now say "time of day" instead of "daypart".** The templates are now Time of Day Modifier and Placeholder by Time of Day. Scripts still read `clock.daypart`.
     - **The Sliders list on an entity's stat and trait now shows the entity's Avatar sliders.** An entity with only an Avatar can bind its Body Sliders and Head Features.

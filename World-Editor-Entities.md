@@ -80,7 +80,7 @@ Select an entity to open its panel.
 | **Placeholders** | The entity's own [placeholders](World-Editor-Placeholders#placeholders-that-belong-to-an-entity-or-a-dictionary) | Advanced only |
 | **Openings** | The entity's own openings, including Self openings for a playable entity | Advanced only |
 
-The **Persona** control has four choices: **Cast**, **Playable**, **Persona-Only** and **Custom Persona**. It decides whether the player can play as the entity. See [Personas for Authors](Persona-Authoring#how-to-make-an-entity-playable). The player can start as a **Playable** or **Persona-Only** entity at any of its [starts](#starts).
+The **Persona** control has four choices: **Cast**, **Playable**, **Persona-Only** and **Custom Persona**. It decides whether the player can play as the entity. See [Personas for Authors](Persona-Authoring#how-to-make-an-entity-playable). The player can start as a **Playable** entity at any of its [starts](#starts). A **Persona-Only** entity and the **Custom Persona** list **Start Locations** instead.
 
 **Relationships** lists how the entity relates to others. Pick a target, **Persona** or another entity, then type what the target is to this entity. See [Relationships](#relationships).
 
@@ -91,6 +91,8 @@ Each entity in the list has **Duplicate** and **Delete** actions.
 <!-- route: worldEditorEntity.presence -->
 
 The **Presence** tab sets where the entity begins, where it goes, and where the AI knows of it. A location's **Presence** tab has the same routine editor for each entity that can be there.
+
+For a **Persona-Only** entity and the **Custom Persona**, the tab shows one **Start Locations** field. Pick the locations where the player can start as that persona. An empty field leaves the world's own starting locations. The routine, **Known In** and **Placement** are hidden.
 
 **Placement** has two choices:
 
@@ -104,7 +106,7 @@ The **Presence** tab sets where the entity begins, where it goes, and where the 
 | On Map | The player's map shows the entity |
 |---|---|
 | **Always** | At every location where it stands. This is the default. |
-| **Once Met** | Only after the player meets it. It applies only to an entity with a [Stranger Name](#stranger-name). An entity with no **Stranger Name** shows as with **Always**. |
+| **Once Met** | Only after the player meets it. Without a [Stranger Name](#stranger-name), it works like **Always**. |
 | **When Nearby** | Only at the player's location and the locations **Nearby** it, met or not. |
 | **Never** | Nowhere, met or not. |
 
@@ -382,7 +384,7 @@ The **Entities** chip lists each entity's stats under its entry. Each stat shows
 - **Hidden stats are sent.** **Hidden** hides a stat from the player, and the AI still reads it.
 - **A stat that is switched off isn't sent.**
 - **Clear Include → Stats to leave them out.**
-- **Stat Detail picks which parts of each stat the AI reads:** **Range**, **Descriptor** and **Description**. At least one stays checked.
+- **Stat Detail picks which parts of each stat the AI reads:** **Range**, **Descriptor** and **Description**. With all three off, the chip sends stat names only.
 - **Only With keeps the entities that own stats or traits.** To send only entities with stats, check **Stats** under **Only With**. See [How to Send Only Entities With Stats](Prompt-Chips#how-to-send-only-entities-with-stats).
 
 ## Openings
