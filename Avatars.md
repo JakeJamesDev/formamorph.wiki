@@ -52,7 +52,7 @@ See [Avatar Customization](#avatar-customization).
 1. On the **Avatars** tab, right-click the Avatar's tile.
 2. Select **Set as Default Avatar**.
 
-The tile gets a **Default** badge. To go back, right-click the tile and select **Clear Default Avatar**. With no default, **User's Default** shows the bundled Avatar. The default stays on this device. Exports and saves do not carry it as a setting.
+A new install starts with the bundled Avatar as its default. The tile gets a **Default** badge. To go back, right-click the tile and select **Clear Default Avatar**. With no default, **User's Default** shows another Avatar in your library, starting with the one that came with Formamorph. With an empty library, it shows none. The default stays on this device. Exports and saves do not carry it as a setting.
 
 ## How to Check an Avatar's License
 <!-- keywords: allowed, permission, rights, terms of use, copyright, share, redistribute, commercial, credit, vroid hub, legal to upload, who made it, attribution needed, ownership, usage rules, says not shareable, am i allowed -->
@@ -100,7 +100,7 @@ Keep these rules or the sliders can fail:
 - Don't parent other objects to `Body`.
 - Give every vertex a bone. A vertex with no bone follows the hips, so the part stays behind when the Avatar moves.
 
-To tie a slider to a stat, open a world stat in the World Editor and pick the key in **Body Sliders**. The list has two groups for each model, **Body Sliders** and **Head Features**. See [World Editor Stats](World-Editor-Stats).
+To tie a slider to a stat, open a world stat in the World Editor and pick the key in **Sliders** on the stat's **Appearance** tab. The list has two groups for each model, **Body Sliders** and **Head Features**. See [World Editor Stats](World-Editor-Stats).
 
 - Each picked key has a **Change By** number, 1 by default. At the stat's Min, the stat adds nothing to the key. At its Max, it adds the **Change By**.
 - A negative **Change By** makes the key smaller as the stat rises.
@@ -128,8 +128,12 @@ Drag the viewer to turn the Avatar. Scroll to zoom.
 | **Animate Avatar** | Plays the idle animations. Clear it to stop the Avatar. |
 | **Hair** | A hair style, when the model has more than one, and **Hair Length** |
 | **Initial Body Features** | One slider for each body shape the model has. The world's stats can change these during the game. |
-| **Colors** | **Hair Color**, **Eye Color** and **Skin Color**. **Revert to original** restores the file's color. |
+| **Colors** | **Hair Color**, **Eye Color** and **Skin Color**. Each color has an **Undo** button that puts back the model's own color. It is disabled while the color is unchanged. |
 | **Other Colors** | Pick a part, such as clothing, and change its color |
+
+Every slider has an **Undo** button beside its name too. It puts the slider back to the model's own value.
+
+A color picker has a **Pick From Screen** button where the app can sample the screen. Click it, then click any pixel on the screen to take that color. The Avatar holds still during the pick, so the color you take stays put. Press Escape to cancel and keep the color you had. The button is hidden where the app cannot sample the screen.
 
 **Colors** always shows. **Hair**, **Initial Body Features** and **Other Colors** show only when the model supports them, so a plain `.glb` file may show few of them or none.
 
@@ -153,7 +157,7 @@ See [The Game Screen](How-to-Play#the-game-screen).
 
 A world author can tie body sliders to a stat. As the stat changes, the Avatar's shape changes. Your Avatar follows your stats. Each other entity's Avatar follows that entity's stats. The sliders you set in **Initial Body Features** are the start point for your Avatar.
 
-A trait can also set a slider while it is active, such as Ear Shape for an Elf. It replaces your own setting until the trait ends, and stats still add on top. See [Body Sliders](World-Editor-Traits#body-sliders).
+A trait can also set a slider while it is active, such as Ear Shape for an Elf. It replaces your own setting until the trait ends, and stats still add on top. See [Sliders](World-Editor-Traits#sliders).
 
 Stats and traits can change the skin, eye and hair colors too:
 
@@ -194,9 +198,9 @@ Right-click a tile for **Set as Default Avatar** (or **Clear Default Avatar**), 
 
 ### Deleting an Avatar
 
-**Delete Avatar** asks you to confirm. You can't delete your last Avatar.
+**Delete Avatar** asks you to confirm. You can delete your last Avatar. The bundled Avatar does not come back after you delete it.
 
-- If saves use the Avatar, the dialog names them. Those saves use the Default Avatar after you delete it.
+- If saves use the Avatar, the dialog names them. Those saves use your Default Avatar after you delete it, or the first Avatar in your library. With no Avatars left, they show none.
 - If library entities use the Avatar, the dialog names them too. Those entities show no Avatar after you delete it.
 
 ## The Permissive License
@@ -240,7 +244,7 @@ Select an Avatar's card to rename it, replace its file, download it or delete it
 
 See [World Editor Media](World-Editor-Media).
 
-A library entity whose Avatar isn't in your library on this device reads **Missing Avatar** in its **Avatar** dropdown. In the game it shows the bundled Avatar. Pick another option to replace it.
+A library entity whose Avatar isn't in your library on this device reads **Missing Avatar** in its **Avatar** dropdown. In the game it shows what **User's Default** shows. Pick another option to replace it.
 
 Each entity picks its Avatar in its **Avatar** dropdown, in Simple and Advanced mode:
 

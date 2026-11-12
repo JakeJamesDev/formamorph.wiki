@@ -203,6 +203,8 @@ In your own template, `{{name:param(number)=amount}}` is a parameter input:
 
 A world script has no stat or trait of its own. Its templates never read `self` and never return a value.
 
+**Opening Location** moves the player at game start. It does not change **Player's Starting Location**: an entity that begins there without **Follows the Player** stays at the location the player started at in **New Game**.
+
 | Timing | Built-in templates in its menu |
 |---|---|
 | ⏮️ **Before the AI** | **Advance Time While a Trait Is On**, **Placeholder by Daypart**, **Entity Stat Follows a Global Stat** |
@@ -483,6 +485,8 @@ The sketch matches the exact name only. The drone world has the full **lock_targ
 - After the AI runs as a one-hour turn on day one.
 - Every other timing runs as the opening turn, where `clock.deltaHours` and `clock.elapsedHours` are both `0`.
 - It shows a trait switch and never applies it to the world.
+- It places entities as a new game does at the first starting location. With no location marked as a start, it uses the first location. A Unique entity is at the location of its first start. An entity that begins at **Player's Starting Location** is at that location.
+- A location's card in a code box lists the same entities in its **Present** row.
 
 ### A Note on Accumulating Stats
 
