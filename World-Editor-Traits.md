@@ -189,6 +189,20 @@ When two active traits set the same slider, the one switched on last wins. A row
 
 When two active traits set the same color, the one switched on last wins. The row says **Also set by**, as for [Sliders](#sliders).
 
+## Preview
+<!-- keywords: preview trait look, see trait on avatar, set ears by eye, try trait sliders, avatar preview -->
+<!-- route: appearancePreview -->
+
+**Preview** shows the trait's look on its Avatar, so you can set sliders and colors by eye.
+
+- Select **Preview** at the top of the **Appearance** tab. The dialog opens the Avatar the trait plays on. With several, it opens the first and offers an **Avatar** menu to switch. Your changes stay when you switch. A control the other Avatar lacks is hidden there, and Save still writes its change.
+- Each slider shows its **Set To** value, or the Avatar's own value where the trait has no row. Colors work the same way. Only this trait's rows apply.
+- The dialog has the Avatar's **Head Features**, **Body Sliders**, and its hair, eye and skin colors.
+- Each control's **Undo** button returns it to the value it had when the dialog opened.
+- **Save** writes your changes to the trait. A changed row keeps its place. A slider or color you changed that has no row gets a new one. Save never removes a row. One **Undo** in the editor takes the whole change back.
+- Closing with unsaved changes asks before it discards them.
+- With no Avatar, **Preview** is disabled. An entity's 3D model has no Preview, so set an Avatar on its **Profile** tab first.
+
 ## Placeholder Pins
 <!-- keywords: appearance from choice, force a word, lock random text, returns when off, type custom text, hair by perk -->
 <!-- route: worldEditorTrait.pins -->
@@ -391,9 +405,9 @@ A **time condition** checks the story's time of day. *Night Hunter* requires *ev
 
 1. Open the trait's **Availability** tab.
 2. Under **Requires**, select **Add Requirement**, then pick **Time of Day**.
-3. Turn on each daypart that counts: **Night**, **Dawn**, **Morning**, **Midday**, **Afternoon** or **Evening**.
+3. Turn on each time of day that counts: **Night**, **Dawn**, **Morning**, **Midday**, **Afternoon** or **Evening**.
 
-| Daypart | On a 24-hour day |
+| Time of day | On a 24-hour day |
 |---|---|
 | 🌙 Night | 20:00 to 6:00 |
 | 🌅 Dawn | 6:00 to 8:00 |
@@ -403,7 +417,7 @@ A **time condition** checks the story's time of day. *Night Hunter* requires *ev
 | 🌆 Evening | 17:00 to 20:00 |
 
 - The narration's time of day uses the same split, so the condition matches what the story says.
-- At least one daypart stays on. To exclude a daypart, turn on the others. A time condition has no **Not**.
+- At least one time of day stays on. To exclude one, turn on the others. A time condition has no **Not**.
 - A row holds one time condition. It never checks the day number or an hour.
 - The game checks once per turn, after the turn's time passes, like a [stat condition](#when-the-game-checks). With the AI clock off, each turn is one hour.
 - Outside play, the [Test Bench](#test-bench-checks) reads the time the story opens at, which is morning.
