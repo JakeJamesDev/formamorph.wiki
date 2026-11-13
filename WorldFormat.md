@@ -98,6 +98,7 @@ The import adds a new world. It never replaces the world you exported. Import sk
 | `statUpdates` | ✓ | [StatUpdate](#stat-updates)[] | An older field. Write `[]` |
 | `scripts` | | [Script](#scripts)[] | Scripts no stat or trait owns. They run with no `self` |
 | `tools` | | [Tool](#world-tools)[] | The World Tools, in **Tools** tab order. Absent = none |
+| `options` | | [WorldOption](#world-options)[] | The World Options, in **Options** tab order. Absent = none |
 | `items` | | [Item](#items)[] | The world's items, in **Items** tab order. Absent = none |
 | `currencies` | | [Currency](#currencies)[] | The world's money, in order. The first is the **Default**. Absent = none |
 | `slots` | | [Slot](#slots-and-bodies)[] | Where items equip, such as Hand. Absent = none |
@@ -436,6 +437,7 @@ A connection needs at least one leg. Both legs = two-way. A leg has one optional
 | `model` | | [MediaAsset](#media-fields) | A 3D model |
 | `vrmPick` | | [Avatar pick](#avatar-picks) | The entity's Avatar. Absent = none |
 | `locations` | | String[] | Only for the Persona-Only entity and the Custom Persona, which have no `kind`: the `id`s of the locations where the player can start as it. A Unique or a Generic entity has none; its `starts` and `traversable` say where it can be |
+| `enabledWhen` | | [Requirement Row](#trait-requirements)[] | The **Enabled** rows: the entity is in the game while any row holds. A condition with no `owner` reads the entity itself. Absent or empty = always on |
 | `kind` | | `"unique"` \| `"generic"` | A Unique entity is one body in one place. A Generic entity runs every Start at once, one presence each. Absent for the Persona-Only entity, the Custom Persona and an entity with no locations |
 | `starts` | | [Start](#starts)[] | The entity's beginnings, in author order. A Unique entity picks one by `weight` in each new game. A Generic entity runs all of them |
 | `traversable` | | `"anywhere"` \| String[] | Where a Unique entity may be led or called beyond its schedule: anywhere, or exact location `id`s. Absent = an empty list: its schedule places only. A Generic entity ignores it |
@@ -835,6 +837,27 @@ A trait's `body` row overrides this while the trait is active. A world trait set
 | `hidden` | | Boolean | `true` = the player doesn't see the copies until the story reveals them |
 | `equipped` | | Boolean | `true` = the copies start equipped. Never on a location |
 | `source` | ✓ | Object | `{ "kind": "item", "itemId": "<item id>" }` |
+
+## World Options
+<!-- keywords: options key, world option json, choice boolean number, values, default, onPins offPins, shownToPlayer, midGame -->
+
+`options` lists the world's [Options](World-Editor-Options).
+
+| Field | Req. | Type | Meaning |
+|---|---|---|---|
+| `id` | ✓ | String | Unique id. A save keys its value by it |
+| `name` | ✓ | String | The name the player reads |
+| `type` | ✓ | String | `choice`, `boolean` or `number` |
+| `default` | ✓ | String, Boolean or Number | A choice's value `id`, `true` or `false`, or a whole number |
+| `shownToPlayer` | ✓ | Boolean | `false` keeps the Option off every player screen |
+| `midGame` | ✓ | Boolean | `true` lets the player change it during play |
+| `playerDescription` | | String | Shows under the Option at new game. Never sent to the AI |
+| `values` | choice | Value[] | The named values: `id`, `name`, optional `placeholderPins` |
+| `onPins`, `offPins` | | Pin[] | A boolean's [placeholder pins](#placeholder-pins) for each state |
+| `min`, `max` | number | Number | The whole-number range |
+| `step` | | Number | The slider's step. Absent = 1 |
+
+A save holds the values under `worldOptionValues`, by Option `id`. A missing value, or one the Option no longer accepts, reads the `default`.
 
 ## World Tools
 <!-- keywords: tools key, world tool json, function object, params array, handler object, lookup, template, script handler, offered to, call limit -->
