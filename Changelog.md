@@ -20,16 +20,56 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **World Options:**
     - **Worlds can offer World Options at new game.** Authors add choices, switches and number sliders on the new Options tab; the player sets them above the traits, and choices and switches pin placeholder text.
     - **Players can change a World Option during play on a new World Options tab.** It lists the Options the author allows to change. A change applies at once and **Undo** reverses it.
-    - **Authors can switch an entity on and off during a game with its new Enabled rows.** Set them on the entity's Presence tab. While off, it's hidden from the player and the AI, and its stats, scripts and routine pause until it returns.
+    - **Authors can switch an entity on and off during a game with its new Enabled rows.** Set them on the entity's Presence tab. While off, it's hidden from the player and the AI, and its stats, scripts and routine pause until it returns. Rows read each entity's starting traits, in the Test Bench too.
     - **Traits and images can require a World Option, and scripts can change one.** A Requires row checks a Choice value, On or Off, or a Number. Scripts read and write `options`, and the Test Bench lets you pick each value.
     - **Authors can switch a location and the locations inside it on and off during a game with Enabled rows.** Set them on the location's Presence tab. While off, it's gone from the map, the list and the AI, and no new game starts there.
     - **Authors can lock a location with Unlocked rows, so the player can't travel in until a row holds.** Set them on the location's Presence tab. The map and the list show a lock and the reason. The AI never moves the player in; a script still can.
+    - **Open Chat sets Reply Length, Style and Pacing as World Options.** They show at new game and change in the World Options tab. Old saves start on the defaults.
   - **Entity Routines:**
     - **World files keep each entity's Starts and Can Also Go inside a Routine.** A world from 3.7.0 opens with one Routine per entity and plays as before.
     - **An entity's routine row can be Away, taking it off the map and out of every scene for those hours.** Its stats and scripts keep running, and the AI still knows of it where Known In says. Saves can now hold a Generic entity at no place.
     - **An entity's Presence tab in the World Editor can hold several Routines, each with its own starts, schedule and Requires.** Add, rename, reorder and delete them in a list above the starts. Library updates list each Routine's changes.
     - **An entity switches routine in play when the world changes.** The first routine whose Requires holds applies. Each routine keeps the start it picked at new game, and saves now keep every routine's start. A follower parts ways when the new routine can't reach the player.
+  - **Supporter Worlds:**
+    - **A Supporter world plays and edits like any world, but its export, Duplicate, Publish and media Download are disabled.** Point at a disabled button to see why. Backups leave Supporter worlds out. Their saves can't be exported, and AI Context export stays disabled for them in any world.
+    - **A character, dictionary or Avatar saved from a Supporter world stays in that world.** Its Export, Publish and Duplicate are disabled, and it can only be added back to that world. AI Context export in Formaquestion is disabled while a Supporter world is open.
+    - **Supporters can download a Supporter-only world from its listing.** It lands in your Worlds list as a Supporter world. A newer revision shows Update Available. A plain copy you already have stays as it is. Public sources download with it; Supporter-only ones are left out and named.
+    - **Patreon items wear a heart where a lock used to show.** Supporter Mascots in the Mascot tab and Formamorph AI in every endpoint list now carry the Patreon heart.
+    - **Supporter-only listings can show when they open to everyone.** Community Creations cards and details windows say "Supporter-only until" and the date. After it, the listing shows the normal Download.
+    - **Supporter worlds leave your Worlds list when your support ends.** Copies of listings that opened to everyone stay while you support. Your saves stay. Copies from another account are hidden, then removed.
+    - **An installed Supporter Mascot stays after its listing opens to everyone.** Support checks no longer remove it while you support.
+    - **Optimize Images is disabled in a Supporter world.** Point at the button to see why.
+  - **Scripts:**
+    - **Scripts now add a turn's memory line with `memories.append`, which replaces `memories.add`.** It works as `add` did, and worlds with `memories.add` are rewritten when they load.
+    - **Item scripts can tell who caused an item event, and where the item came from or went.** `args.by` reads story, player, script or rule. `args.from === persona` means the player gave it, so a gift script can skip shop buys and pickups.
+    - **When a Trait Switches scripts can tell what switched the trait.** `args.by` reads player for a Traits tab switch, script for a script's write, and rule for gates, group picks and persona or World Option changes.
+    - **Item scripts read `args.purchase` when an item is bought, with its price and Currency.** A gift script can skip shop buys and sales. Item boxes get a **Templates** menu, with a **Gift Raises a Stat** template.
+    - **Item scripts read their event's Item Instance as `instance`, and its quantity and use target from `args`.** Every script has `args`; it's empty where nothing passes one. Worlds that use `self.event` or `.copies` are rewritten when they load.
+  - **Named Memories:**
+    - **Scripts can keep one Custom memory up to date under a name.** `memories.pin("Nursery", text)` adds it or replaces its text, and `memories["Nursery"]` reads it. A rewind brings back the earlier text.
+    - **Your Memory Manager edits to a named memory stay when you rewind a turn.** The script's next update starts from your text. After you delete the memory, the script starts a new one.
+  - **Character Mentions:**
+    - **A new setting works out who each “she”, “he” or “the courier” in English narration means.** Turn on Character Mentions under Display › Accessibility. It downloads a model once and runs on your device. Turning it off deletes the download.
+    - **With Character Mentions on, each character's quotes show in their own color.** A character keeps one color in every turn. Quotes with no known speaker keep your Quote Color, and turning Quote Color off turns these off too.
+    - **Names and pronouns in narration open a card when you hover, tap or focus them.** The card shows the name, description and picture you know, and a hidden picture stays hidden. Clicking a colored quote opens its speaker's card.
+    - **A card in the story offers to turn on Character Mentions after your first few turns.** It shows once, when AI Language is English. Show Me opens a sample passage, and Turn On shows the download's progress in the card. Signed-in adults are asked once whether to contribute corrections.
+    - **A character the story calls only “she” or “the courier” now counts as in the scene.** The stat picker, Traits tab and Give list them, and they get diary entries. Memory summaries name who acted.
+    - **Authors can pick an entity's quote color in the World Editor.** Quote Color offers 20 colors that read well in light and dark themes. Auto keeps the color Character Mentions gives it.
+    - **"Wrong character?" on a card lets you pick who a name or quote really means, or choose Not Listed.** The quote color, card and In Scene change at once, and your save keeps the fix. A quote with no speaker opens the list straight away. Press Enter on a name to reach its card from the keyboard.
+    - **Signed-in adults can send their "Wrong character?" fixes to help train the mentions model.** Turn on Contribute Corrections under Character Mentions. Each fix sends the whole passage, and accepted passages are kept for training. It's off until you turn it on.
+    - **Your character's quotes and mentions in narration now get a color and a card, like the rest of the cast.** On Auto, your quotes use your Quote Color. The "Wrong character?" list puts you first and shows each character's picture. A character you can't name yet gets no color or card.
+    - **With Fade-in Narration on, each quote now shows in its speaker's color as it first appears.** The reveal slows a little ahead of a quote whose color isn't ready. If your device can't keep up, the reveal keeps its usual pace and colors fade in when ready.
+    - **A new character who speaks now shows in the Entities tab sooner when the story calls them "she" or "he".** Character Mentions counts those pronouns toward the name. A misspelled name counts as the same character.
+    - **"Wrong character?" on a name now offers Not a Character.** The pick removes the link and the card from that word. Your save keeps it, and it counts as a fix when you contribute corrections.
+  - **Worlds that reuse a picture are smaller: each entity and location picture is stored once.** Several entities or locations showing the same picture now share one copy in the world file.
+  - **Entity and location image slots in the World Editor can reuse any image the world already has.** An empty slot offers Import, Choose and an image URL. A filled slot names its image, with Remove and Delete From World.
+  - **Item, map, body backdrop and world cover pictures in the World Editor can reuse any image the world already has.** Their slots offer Import, Choose and an image URL, and share one stored copy with the entities and locations that show the same picture.
+  - **Entity sounds, ambient sounds and background music in the World Editor can reuse any sound the world already has.** Import a file, Choose one by name, or paste a sound URL. Two rooms can share one ambience, stored once. A link that can't load shows as broken.
+  - **The World Editor's Media tab imports images, sounds and Avatars, and Group by Type shows each shared file once.** Each card lists the places that use it, with Delete From World. Files nothing uses show as Unused, and a filter finds them.
+  - **Scripts can now switch an entity's, location's or item's picture, or any sound, by naming a Media List entry.** Set `image`, `sound`, `ambience` or `world.music`, and assign `null` to go back to the Visibility rules. The change saves with the game and rewinds with its turn.
+  - **Renaming a Media List entry now offers to update the scripts that name it.** Update Code rewrites `image`, `sound`, `ambience` and `world.music` assignments and comparisons. The Test Bench now flags scripts that name an entry the world lacks.
 - **🛠️ Developer tooling**
+  - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
   - **A mention-tag probe measures whether the narrator can mark each name, pronoun, and description of a character inline.** It compares two tag shapes and a user-turn reminder against untagged narration, scoring coverage, wrong pronouns, and broken tags.
 
 #### 🔧 Fixed
@@ -37,6 +77,13 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **👤 User-facing**
   - **In Game:**
     - **A stat change at Start or Before that renames an entity now reaches the AI on that turn.** Before, the AI read the old name and Stranger Name until the next turn.
+    - **Choices no longer give away the real name of someone you haven't met.** They see that person only by their Stranger Name. In Custom Prompts, any Entities chip can do the same with **Known Name Only** in Chip Options.
+    - **Narration that fits Max Output Tokens now keeps its last paragraph.** Before, the app cut long replies short, even when the AI finished inside the limit.
+    - **Narration keeps its line breaks when the words finish fading in.** Words wrap the same way while they appear as after. With Move or Scale on, a line can still shift now and then.
+    - **"The Captain's Hall" no longer links to or counts as Captain Hall in narration.** A possessive now closes only the last word of a name, so "Captain Hall's sword" still matches.
+    - **Scripts now run faster on worlds with many entities and placeholders.** Each script pays only for the entities and placeholders it reads, so a large world no longer slows every turn.
+  - **At new game, a trait group fills again when another pick locks its trait.** It takes the group's default, or else the first trait you can pick. Before, the group stayed empty and Begin stayed off.
+  - **The Test Bench no longer calls a placeholder unused when its only chip is in a stranger field.** That covers Stranger Name and Stranger Description, which play already fills in.
 
 ---
 
