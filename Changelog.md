@@ -81,6 +81,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **🛠️ Developer tooling**
   - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
   - **A mention-tag probe measures whether the narrator can mark each name, pronoun, and description of a character inline.** It compares two tag shapes and a user-turn reminder against untagged narration, scoring coverage, wrong pronouns, and broken tags.
+  - **`npm test` now warns when a new test runs past its level's time budget.** A test is new when it is missing from the merge base with main. Budgets are each level's slowest 1% today. The warning never fails a run.
 
 #### 🔧 Fixed
 
@@ -94,6 +95,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Narration no longer adds a duplicate entity when it calls someone by an alias or Stranger Name.** Before, a name like "the Kangaskhan" could become a new entity next to the character it already belonged to.
     - **A new character whose name is one of a placeholder's values now shows in the Entities tab.** Before, a townsperson who introduced herself with a rolled name, such as "I'm Cinder," was never added.
     - **Scripts now run faster on large worlds.** Each script pays only for the entities, placeholders, items, locations, dictionaries and currencies it reads, so a large world no longer slows every turn.
+    - **Each autosave now holds the turn it is named for.** Before, when the next turn finished before an autosave was written, that autosave held the newer turn. With Autosaves Kept above 1, you then had one fewer turn to go back to.
   - **At new game, a trait group fills again when another pick locks its trait.** It takes the group's default, or else the first trait you can pick. Before, the group stayed empty and Begin stayed off.
   - **At new game, a default trait gated on a World Option now starts on when the Option's default allows it.** Before, the trait started off until you changed the Option.
   - **In Enter World, a click anywhere in a trait, option or location box now selects it.** Before, the box's edges and corners lit up on hover but ignored the click.
