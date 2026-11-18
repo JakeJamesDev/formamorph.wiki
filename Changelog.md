@@ -25,6 +25,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Authors can switch a location and the locations inside it on and off during a game with Enabled rows.** Set them on the location's Presence tab. While off, it's gone from the map, the list and the AI, and no new game starts there.
     - **Authors can lock a location with Unlocked rows, so the player can't travel in until a row holds.** Set them on the location's Presence tab. The map and the list show a lock and the reason. The AI never moves the player in; a script still can.
     - **Open Chat sets Reply Length, Style and Pacing as World Options.** They show at new game and change in the World Options tab. Old saves start on the defaults.
+    - **Preset Options set several World Options in one click at new game.** Authors list the values each Preset value sets, and choose whether it resets the other Options or keeps them. The selected value shows while the setup still matches it.
+    - **Preset Options can turn traits on or off at new game, including an entity's traits.** A value applies in one click even when your current picks would block it. A notice names what it turned on and off.
+    - **Preset Options can choose the persona and Starting Location at new game.** A value picks a world persona and a Starting Location, and the notice names both. Reset to Defaults keeps yours unless it sets them. An entity's trait now reads "Wolf: Feral" there.
+    - **The Options tab warns on a Preset value with rows that can't apply at new game.** It names each row, such as an Always On trait, a full category or a deleted trait.
   - **Entity Routines:**
     - **World files keep each entity's Starts and Can Also Go inside a Routine.** A world from 3.7.0 opens with one Routine per entity and plays as before.
     - **An entity's routine row can be Away, taking it off the map and out of every scene for those hours.** Its stats and scripts keep running, and the AI still knows of it where Known In says. Saves can now hold a Generic entity at no place.
@@ -70,6 +74,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The World Editor's Media tab imports images, sounds and Avatars, and Group by Type shows each shared file once.** Each card lists the places that use it, with Delete From World. Files nothing uses show as Unused, and a filter finds them.
     - **Scripts can now switch an entity's, location's or item's picture, or any sound, by naming a Media List entry.** Set `image`, `sound`, `ambience` or `world.music`, and assign `null` to go back to the Visibility rules. The change saves with the game and rewinds with its turn.
     - **Renaming a Media List entry now offers to update the scripts that name it.** Update Code rewrites `image`, `sound`, `ambience` and `world.music` assignments and comparisons. The Test Bench now flags scripts that name an entry the world lacks.
+  - **Enter World:**
+    - **Clicking an entity or a group opens one page with every trait inside it.** Each group within it sits under a labeled divider with its own rules. A row's count covers everything inside it, and a dot marks a group that needs more picks.
+    - **The category list folds an entity or group with its arrow, and folds itself to fit your screen.** Clicking a folded row still opens its page. Collapse All and Expand All sit on the Starting Traits line. Once you fold a row yourself, the list keeps your choice.
 - **🛠️ Developer tooling**
   - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
   - **A mention-tag probe measures whether the narrator can mark each name, pronoun, and description of a character inline.** It compares two tag shapes and a user-turn reminder against untagged narration, scoring coverage, wrong pronouns, and broken tags.
@@ -84,9 +91,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Narration keeps its line breaks when the words finish fading in.** Words wrap the same way while they appear as after. With Move or Scale on, a line can still shift now and then.
     - **"The Captain's Hall" no longer links to or counts as Captain Hall in narration.** A possessive now closes only the last word of a name, so "Captain Hall's sword" still matches.
     - **Narration no longer adds a duplicate entity when it calls someone by an alias or Stranger Name.** Before, a name like "the Kangaskhan" could become a new entity next to the character it already belonged to.
+    - **A new character whose name is one of a placeholder's values now shows in the Entities tab.** Before, a townsperson who introduced herself with a rolled name, such as "I'm Cinder," was never added.
     - **Scripts now run faster on large worlds.** Each script pays only for the entities, placeholders, items, locations, dictionaries and currencies it reads, so a large world no longer slows every turn.
   - **At new game, a trait group fills again when another pick locks its trait.** It takes the group's default, or else the first trait you can pick. Before, the group stayed empty and Begin stayed off.
+  - **At new game, a default trait gated on a World Option now starts on when the Option's default allows it.** Before, the trait started off until you changed the Option.
+  - **In Enter World, a click anywhere in a trait, option or location box now selects it.** Before, the box's edges and corners lit up on hover but ignored the click.
   - **The Test Bench no longer calls a placeholder unused when its only chip is in a stranger field.** That covers Stranger Name and Stranger Description, which play already fills in.
+  - **After an update from 3.2.0 or older, one damaged world no longer stops your world library from opening.** Before, every world failed to save with an AbortError. Now the damaged world shows in the repair notice.
+  - **A bug report from Error Details now names what failed, such as a save or an import.** Before, some reports showed only the browser's error.
 
 ---
 
