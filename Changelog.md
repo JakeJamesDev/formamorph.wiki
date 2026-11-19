@@ -30,6 +30,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Preset Options can choose the persona and Starting Location at new game.** A value picks a world persona and a Starting Location, and the notice names both. Reset to Defaults keeps yours unless it sets them. An entity's trait now reads "Wolf: Feral" there.
     - **The Options tab warns on a Preset value with rows that can't apply at new game.** It names each row, such as an Always On trait, a full category or a deleted trait.
     - **World Options can change stats, like a trait, without sending text to the AI.** A value can change a stat's starting value, range, regen and availability on a world or entity stat, and players see it before picking. A change during play moves the range at once, never the value.
+    - **On the Enter World dialog, a trait's stat condition counts the stat changes of your other picks.** Picking Bodybuilder (+3 Strength) now opens a trait that needs Strength 7. World Option values count too, and Starting Locations and Presets follow the same numbers.
   - **Entity Routines:**
     - **World files keep each entity's Starts and Can Also Go inside a Routine.** A world from 3.7.0 opens with one Routine per entity and plays as before.
     - **An entity's routine row can be Away, taking it off the map and out of every scene for those hours.** Its stats and scripts keep running, and the AI still knows of it where Known In says. Saves can now hold a Generic entity at no place.
@@ -97,6 +98,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A new character whose name is one of a placeholder's values now shows in the Entities tab.** Before, a townsperson who introduced herself with a rolled name, such as "I'm Cinder," was never added.
     - **Scripts now run faster on large worlds.** Each script pays only for the entities, placeholders, items, locations, dictionaries and currencies it reads, so a large world no longer slows every turn.
     - **Each autosave now holds the turn it is named for.** Before, when the next turn finished before an autosave was written, that autosave held the newer turn. With Autosaves Kept above 1, you then had one fewer turn to go back to.
+    - **Loading a save now sets each stat's limits from the world as it is now.** A stat's Max, Min and Regen follow the traits and World Options in force, and a value above the new max drops to it.
+  - **Test Bench:**
+    - **In the Test Bench, stats now start where a new game starts them, so Placeholder text matches play.** Your picked World Option values and every character's starting traits now count.
   - **At new game, a trait group fills again when another pick locks its trait.** It takes the group's default, or else the first trait you can pick. Before, the group stayed empty and Begin stayed off.
   - **At new game, a default trait gated on a World Option now starts on when the Option's default allows it.** Before, the trait started off until you changed the Option.
   - **In Enter World, a click anywhere in a trait, option or location box now selects it.** Before, the box's edges and corners lit up on hover but ignored the click.
