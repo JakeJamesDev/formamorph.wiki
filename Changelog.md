@@ -30,6 +30,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Preset Options can choose the persona and Starting Location at new game.** A value picks a world persona and a Starting Location, and the notice names both. Reset to Defaults keeps yours unless it sets them. An entity's trait now reads "Wolf: Feral" there.
     - **The Options tab warns on a Preset value with rows that can't apply at new game.** It names each row, such as an Always On trait, a full category or a deleted trait.
     - **World Options can change stats, like a trait, without sending text to the AI.** A value can change a stat's starting value, range, regen and availability on a world or entity stat, and players see it before picking. A change during play moves the range at once, never the value.
+    - **A World Option value can give items at new game, each with a quantity and who gets it.** Add them under Starting Items on a choice value, or When On or When Off on a switch. Players see them before picking. Changing the Option during play gives nothing.
   - **Entity Routines:**
     - **World files keep each entity's Starts and Can Also Go inside a Routine.** A world from 3.7.0 opens with one Routine per entity and plays as before.
     - **An entity's routine row can be Away, taking it off the map and out of every scene for those hours.** Its stats and scripts keep running, and the AI still knows of it where Known In says. Saves can now hold a Generic entity at no place.
@@ -55,7 +56,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Your Memory Manager edits to a named memory stay when you rewind a turn.** The script's next update starts from your text. After you delete the memory, the script starts a new one.
   - **Character Mentions:**
     - **A new setting works out who each “she”, “he” or “the courier” in English narration means.** Turn on Character Mentions under Display › Accessibility. It downloads a model once and runs on your device. Turning it off deletes the download.
-    - **With Character Mentions on, each character's quotes show in their own color.** A character keeps one color in every turn. Quotes with no known speaker keep your Quote Color, and turning Quote Color off turns these off too.
+    - **With Character Mentions on, each character's quotes show in their own color.** A character keeps one color in every turn. In “Wait.” Mira grins, the quote is Mira's. Quotes with no known speaker keep your Quote Color, and turning Quote Color off turns these off too.
     - **Names and pronouns in narration open a card when you hover, tap or focus them.** The card shows the name, description and picture you know, and a hidden picture stays hidden. Clicking a colored quote opens its speaker's card.
     - **A card in the story offers to turn on Character Mentions after your first few turns.** It shows once, when AI Language is English. Show Me opens a sample passage, and Turn On shows the download's progress in the card. Signed-in adults are asked once whether to contribute corrections.
     - **A character the story calls only “she” or “the courier” now counts as in the scene.** The stat picker, Traits tab and Give list them, and they get diary entries. Memory summaries name who acted.
@@ -111,8 +112,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **In Enter World, a click anywhere in a trait, option or location box now selects it.** Before, the box's edges and corners lit up on hover but ignored the click.
   - **The Test Bench no longer calls a placeholder unused when its only chip is in a stranger field.** That covers Stranger Name and Stranger Description, which play already fills in.
   - **After an update from 3.2.0 or older, one damaged world no longer stops your world library from opening.** Before, every world failed to save with an AbortError. Now the damaged world shows in the repair notice.
-  - **A bug report from Error Details now names what failed, such as a save or an import.** Before, some reports showed only the browser's error.
+  - **A bug report from Error Details now names what failed, such as a save, and where it failed.** Before, some reports showed only the browser's error.
   - **Regenerate Stats keeps the messages and images from a World Tool's On Call script.** Item and trait switch scripts replace their messages and images, so each shows once.
+  - **The World Editor's Starts On list shows a persona's placeholder name as a chip.** Before, a persona named with a placeholder showed its raw code.
 
 ---
 
