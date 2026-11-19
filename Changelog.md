@@ -79,6 +79,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Clicking an entity or a group opens one page with every trait inside it.** Each group within it sits under a labeled divider with its own rules. A row's count covers everything inside it, and a dot marks a group that needs more picks.
     - **The category list folds an entity or group with its arrow, and folds itself to fit your screen.** Clicking a folded row still opens its page. Collapse All and Expand All sit on the Starting Traits line. Once you fold a row yourself, the list keeps your choice.
     - **On the Enter World dialog, a trait's stat condition counts the stat changes of your other picks.** Picking Bodybuilder (+3 Strength) opens a trait that needs Strength 7, and a trait's own changes never count toward its own condition, in play too. Option values count, and Starting Locations, Routines, Presets and library characters follow the same numbers.
+  - **Script Images:**
+    - **Scripts can show Media List images in the story with `player.show`.** At Game Start and Before the AI put the image above the narration, and After the AI below it. Pick small, medium or large. The save keeps it, and selecting it opens it full size.
+    - **During AI Output scripts can now place an image right after the sentence they run on.** It appears as the narration reveals that sentence, in Pages and Chat. A stopped reply keeps none of its images.
+    - **Item and Tool scripts can show images in the story.** Item images appear below the turn, Tool images show when the Tool runs, and a reload keeps item messages and images.
+    - **A During AI Output image can float left or right with the text wrapping around it.** Set `wrap` to `'left'` or `'right'` in `player.show`. On a narrow screen it becomes a block.
   - **Supporter-only listings show when each tier can get them.** Cards and details windows list each tier's date and the public date. A Supporter whose tier isn't open yet sees an Upgrade button that opens Patreon.
 - **🛠️ Developer tooling**
   - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
@@ -107,6 +112,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The Test Bench no longer calls a placeholder unused when its only chip is in a stranger field.** That covers Stranger Name and Stranger Description, which play already fills in.
   - **After an update from 3.2.0 or older, one damaged world no longer stops your world library from opening.** Before, every world failed to save with an AbortError. Now the damaged world shows in the repair notice.
   - **A bug report from Error Details now names what failed, such as a save or an import.** Before, some reports showed only the browser's error.
+  - **Regenerate Stats keeps the messages and images from a World Tool's On Call script.** Item and trait switch scripts replace their messages and images, so each shows once.
 
 ---
 
