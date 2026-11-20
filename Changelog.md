@@ -63,7 +63,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Authors can pick an entity's quote color in the World Editor.** Quote Color offers 20 colors that read well in light and dark themes. Auto keeps the color Character Mentions gives it.
     - **"Wrong character?" on a card lets you pick who a name or quote really means, or choose Not Listed.** The quote color, card and In Scene change at once, and your save keeps the fix. A quote with no speaker opens the list straight away. Press Enter on a name to reach its card from the keyboard.
     - **"Wrong character?" now lists everyone at that turn's location, even a character the story only describes.**
-    - **Signed-in adults can send their "Wrong character?" fixes to help train the mentions model.** Turn on Contribute Corrections under Character Mentions. Each fix sends the whole passage, and accepted passages are kept for training. It's off until you turn it on.
+    - **Signed-in adults can send their "Wrong character?" fixes to help train the mentions model.** Turn on Share Corrections under Character Mentions. Each fix sends the whole passage, and accepted passages are kept for training. It's off until you turn it on.
     - **Your character's quotes and mentions in narration now get a color and a card, like the rest of the cast.** On Auto, your quotes use your Quote Color. The "Wrong character?" list puts you first and shows each character's picture. A character you can't name yet gets no color or card.
     - **With Fade-in Narration on, each quote now shows in its speaker's color as it first appears.** The reveal slows a little ahead of a quote whose color isn't ready. If your device can't keep up, the reveal keeps its usual pace and colors fade in when ready.
     - **A new character who speaks now shows in the Entities tab sooner when the story calls them "she" or "he".** Character Mentions counts those pronouns toward the name. A misspelled name counts as the same character.
@@ -85,11 +85,18 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **During AI Output scripts can now place an image right after the sentence they run on.** It appears as the narration reveals that sentence, in Pages and Chat. A stopped reply keeps none of its images.
     - **Item and Tool scripts can show images in the story.** Item images appear below the turn, Tool images show when the Tool runs, and a reload keeps item messages and images.
     - **A During AI Output image can float left or right with the text wrapping around it.** Set `wrap` to `'left'` or `'right'` in `player.show`. On a narrow screen it becomes a block.
+  - **What's New:**
+    - **The version number on the main menu opens What's New, a short summary of the installed release.** Big changes show as tiles with an icon, beside a related change. Recent Changes lists every change, and update controls stay in the same dialog.
+    - **The update banner links to a preview of the new version's summary.** Select Preview to read the newest release in the same layout, and Back to return to your own version. The link shows only when the summary loads.
+    - **What's New opens by itself once after each update.** It waits for the welcome intro and setup steps, and event posters and the main menu tutorial wait until you close it. A new install skips it.
+    - **What's New's Recent Changes tab lists the last three versions' changes and works offline.** It shows each change's short title under Added, Removed and Fixed, for your version and the two before it.
   - **Supporter-only listings show when each tier can get them.** Cards and details windows list each tier's date and the public date. A Supporter whose tier isn't open yet sees an Upgrade button that opens Patreon.
 - **🛠️ Developer tooling**
   - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
   - **A mention-tag probe measures whether the narrator can mark each name, pronoun, and description of a character inline.** It compares two tag shapes and a user-turn reminder against untagged narration, scoring coverage, wrong pronouns, and broken tags.
   - **`npm test` now warns when a new test runs past its level's time budget.** A test is new when it is missing from the merge base with main. Budgets are each level's slowest 1% today. The warning never fails a run.
+- **⚙️ Backend**
+  - **The release workflow publishes each version's Release Summary as its GitHub release notes, plus a Full changelog link.** It fails before anything publishes when `docs/whats-new/<version>.md` is missing or invalid, and prints its warnings.
 
 #### 🔧 Fixed
 
@@ -108,6 +115,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Test Bench:**
     - **In the Test Bench, stats now start where a new game starts them, so Placeholder text matches play.** Your picked World Option values and every character's starting traits now count.
   - **At new game, a trait group fills again when another pick locks its trait.** It takes the group's default, or else the first trait you can pick. Before, the group stayed empty and Begin stayed off.
+  - **On desktop, the main menu no longer shows "Your model didn't load" while the Built-In Engine is starting.** It waits until your model finishes loading, and shows the message only if the load fails.
   - **At new game, a default trait gated on a World Option now starts on when the Option's default allows it.** Before, the trait started off until you changed the Option.
   - **In Enter World, a click anywhere in a trait, option or location box now selects it.** Before, the box's edges and corners lit up on hover but ignored the click.
   - **The Test Bench no longer calls a placeholder unused when its only chip is in a stranger field.** That covers Stranger Name and Stranger Description, which play already fills in.
