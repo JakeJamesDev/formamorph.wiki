@@ -8,6 +8,14 @@ The **Media** tab shows every image, sound, 3D Model and Avatar in your world, w
 
 The world keeps one copy of each image and sound. Entities, locations, items, the Map Background, Bodies and the Overview show that copy. An image two entities share is stored once. 3D Models and dictionary cover images stay on what holds them.
 
+A **Layered Image** is a picture stacked from parts. Each part shows one image at a time, picked by its Visibility rule. These image slots can link a Layered Image:
+
+- 🧍 An entity's gallery.
+- 🏞️ A location's images. The game view draws it as the location background. A condition with no owner reads the persona.
+- 🎒 An item's images. The item popup, the Inventory and the equipped lists draw it. A condition with no owner reads whoever holds the item, and never holds while the item lies at a location.
+
+The Map Background, the world thumbnail and dictionary cover images take plain images only.
+
 With no card selected, the panel shows **World Media**. It holds the world's counts and sizes by kind, and its five largest items.
 
 ## How to Find the Heaviest Files
@@ -25,7 +33,7 @@ To find one file, type its entity, location or dictionary name, or its slot name
 <!-- keywords: publish size meter, group by type, largest first, filter, linked, embedded, visibility rules, over size budget, unused, sort, no images, missing image, empty gallery, blank card, import media -->
 <!-- route: worldEditor.media#list-toolbar -->
 
-The row above the search box holds the **Publish Size** meter and five buttons. The meter shows the same figure and color as the bar in the [Test Bench](Test-Bench).
+The row above the search box holds the **Publish Size** meter and four buttons. The meter shows the same figure and color as the bar in the [Test Bench](Test-Bench).
 
 - **Group by Type** sorts the cards into **Images**, **Sounds**, **3D Models** and **Avatars**. Each image and sound shows once, under its own name, however many places use it. See [Group by Type](#group-by-type).
 - **Largest First** puts the biggest cards first in each section. Turn it off to return to your order. A stack sorts by its total.
@@ -37,8 +45,12 @@ The row above the search box holds the **Publish Size** meter and five buttons. 
   - Blank cards show only their name, with no size. Dictionaries without a cover image have no blank card.
   - Select an entity or location card to open its image panel on the add tile.
   - Select the thumbnail card to upload a file. The card leaves the view after the upload, and one undo brings it back.
-- **Import Media** adds images, sounds and Avatars. See [Import Media](#import-media).
 - **Optimize Images** converts or shrinks the world's images. See [Optimize Images](#optimize-images).
+
+Two buttons sit at the bottom of the list:
+
+- **Import Media** adds images, sounds and Avatars. See [Import Media](#import-media).
+- **New Layered Image** adds an empty Layered Image and opens it. See [Layered Images](#layered-images).
 
 The tab remembers **Group by Type** and **Largest First** on this device. The filter resets when you close the editor.
 
@@ -76,7 +88,7 @@ With **Group by Type** on, each image and sound has one card, named as it is in 
 Select an image or sound card to open its panel:
 
 - ✏️ **Name.** Edit the name at the top. Every slot that uses it shows the new name.
-- 📎 **Used By** lists each place that uses it, such as "Wren, Image 2". Select one to go there. An unused file says so.
+- 📎 **Used By** lists each place that uses it, such as "Wren, Image 2". An image a Layer uses shows the Layered Image and the Layer, such as "Scout Rig · Face". Select one to go there. An unused file says so.
 - 🗑️ **Delete From World** lists every place that uses the file first, then takes it out of each of them. Undo brings it all back.
 - ⬇️ **Download** saves the file, or **Open Link** opens a linked one.
 
@@ -86,7 +98,7 @@ Visibility rules belong to each place, so you set them in the image panel with *
 <!-- keywords: import media, upload images, upload sounds, add files, bulk upload, add avatar, vrm -->
 <!-- route: worldEditor.media#list-toolbar -->
 
-**Import Media** in the header adds files before you decide where they go. Pick several at once.
+**Import Media** at the bottom of the list adds files before you decide where they go. Pick several at once.
 
 - 🖼️ Images and 🔊 sounds join the world under their file names, without the extension. They show as **Unused** until a slot uses them. Pick them with **Choose** in any slot.
 - 🧍 A `.vrm` file, or a `.glb` with VRM data, becomes an Avatar in **World › Avatars**. A `.glb` without VRM data isn't imported.
@@ -152,6 +164,46 @@ An entity's or location's images open in one panel. A stack opens on its primary
 - 🎚️ **Visibility rule.** The framed image shows its rule editor here, so the strip has no cog. A rule you set here shows on the entity's **Profile** tab or the location's **Media** tab, and a rule set there shows here. On a location, a condition with no owner reads the persona.
 
 Each change is one undo step.
+
+## Layered Images
+<!-- keywords: layered image, layers, variants, paper doll, outfit, expression, stacked picture, character parts, preview as, edit layers, size warning -->
+<!-- route: layeredEditor -->
+
+A **Layered Image** builds one picture from parts. Each **Layer** holds images called **Variants** and shows one at a time: the first Variant whose Visibility rule holds. A Layer with no Variant showing shows nothing. The list's top Layer draws on top.
+
+**To build one:**
+
+1. Select **New Layered Image** at the bottom of the Media tab's list. It joins the Media List as "Layered Image". Rename it at the top of its panel.
+2. Select **Edit Layers**. A full-screen editor opens around a large picture.
+3. Select **Add Layer** once for each part, such as Body, Face and Hat.
+4. Select a Layer, then **Choose** an image from the Media List or **Import** one. Each becomes a Variant of that Layer.
+5. Select a Variant's cog to give it a Visibility rule, as on a gallery image. A Variant with no rule always shows.
+
+**In the editor:**
+
+- 🧩 **Layers.** Drag a Layer by its handle to change what draws over what. The eye hides a Layer in the editor only. Each row shows what the Layer shows now.
+- 🖼️ **Variants.** The strip under the picture holds the selected Layer's Variants. Drag one to reorder: the first whose rule holds wins. The line under the strip says when the selected Variant shows.
+- 🎚️ **Layer settings.** Rename the Layer, set its **Opacity**, **Blend Mode**, **Tint** and **Transition**, or **Delete Layer**.
+- 🎨 **Tint.** Pick a color, and the Layer's pixels multiply by it. Transparent pixels stay transparent, and white means no tint. **Clear Tint** removes it. One gray drawing then serves any color, such as one hair drawing for every hair color.
+- 🔀 **Blend Mode.** **Normal** draws the Layer over the Layers below it. **Multiply** darkens them, **Screen** lightens them, and **Add** brightens them most, for glows and light. A mode acts on the Layers below it inside this picture only, never on the page behind it. The picture in the panel and in a game shows both settings. The small Layer and Variant thumbnails show the plain art.
+- 🎞️ **Transition.** Sets what a Layer does when it shows another Variant, in a game or in the editor.
+
+  | Mode | What it does |
+  |---|---|
+  | **None** | The new Variant shows at once. |
+  | **Dissolve** | The Layer fades from the old Variant to the new one. **Duration** sets how long. New Layers use Dissolve. |
+  | **Jelly** | The whole picture squashes and bounces once, and the new Variant shows at the bottom of the squash. **Duration**, **Squash**, **Overshoot** and **Settle Count** tune the bounce. |
+
+  When several Layers change at once, the picture bounces once, tuned by the highest Jelly Layer. Dissolve Layers fade during the bounce. With your system's reduced-motion setting on, Jelly fades like Dissolve. A change to Opacity or Tint shows at once.
+- ▶️ **Play**, beside the Transition modes, shows the selected Layer's next Variant with its transition. Press it again to step on. It only changes the picture in the editor.
+- 👁️ **Preview As** shows the picture as one of the world's entities at the start of a game. **Default Look** shows each Layer's first Variant, as the library and other places outside a game do.
+- ⚠️ **Size warning.** Every Variant stretches to the picture's size: the size of the first Variant in the lowest Layer that has one, usually the bottom Layer. A Variant of another size shows a warning, with both sizes.
+
+On mobile, the panel shows the picture beside the Layer list. The selected Layer sits below, with **Variants**, **Look** and **Motion** tabs. **Look** holds Opacity, Blend Mode and Tint. **Motion** holds the Transition.
+
+**To use one,** select **Choose** in an entity's, a location's or an item's image slot. Layered Images show beside the images. The gallery strip and frame show the picture the Layered Image draws with each Layer's first Variant. The gallery's order and Visibility rules work as they do for any image.
+
+Deleting an image that a Layer uses removes it from that Layer, and the confirm names each Layer first. Images that only Layers use sit in the **Layered Image Variants** section. Each change is one undo step.
 
 ## Map Background
 <!-- keywords: map background, world map, map image, map visibility rule, ruined map, map changes in game, go to locations -->

@@ -14,9 +14,44 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 ### Minor Changes
 
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Layered Images:**
+    - **A character's gallery can show a Layered Image, a picture stacked from parts that change with the story.** Each part shows its first version whose rule holds. The character panel, mention cards and full-size viewer draw the stack.
+    - **A location or item image slot can show a Layered Image.** The location background draws the stack. The Inventory, the equipped lists, the Inventory figure and the item popup draw an item's stack.
+    - **Build a Layered Image in the World Editor's Media tab and pick it in a character's gallery.** Add Layers, give each Layer images with Visibility rules, and preview the picture as any character. A warning marks an image whose size differs from the bottom Layer.
+    - **A Layer in a Layered Image has a Tint and a Blend Mode.** Tint a gray drawing any color. Blend with Normal, Multiply, Screen or Add. The Media tab editor and the game picture show both.
+    - **Scripts can set which image each Layer of a Layered Image shows, and its opacity and tint.** Each copy of a character and each item keeps its own settings. Setting `null` hands the Layer back to its rules.
+    - **A Layer in a Layered Image can fade or bounce when it shows another image.** Pick None, Dissolve or Jelly, with the Mascot's sliders, and press Play in the editor. Jelly fades instead under reduced motion.
+    - **A character keeps its Layered Images in the library, in published listings and in exported cards.** Its tile, listing and card show each Layer's first image.
+    - **Location and item image slots can choose a Layered Image, and every gallery shows it as a picture.** Choose lists Layered Images there. The strip and frame show each Layer's first image.
+    - **The Test Bench flags Layered Images that break.** Four findings name the image and the Layer: a size mismatch, a bottom Layer that can show nothing, a rule naming a missing trait or stat, and no Layers.
+    - **Renaming a Layer updates only the scripts that name its own Layered Image.** When another Layered Image has a Layer of that name too, **Update Code References** lists the references it can't tell apart, and you check the ones to change.
+  - **Weather:**
+    - **Worlds can turn on Weather and mark locations Sheltered.** Pick the allowed kinds and a Default Weather, and give an opening its own Weather. A save keeps the weather.
+    - **The current weather now shows behind the game panels.** Rain, snow, storm and bright sun play over the location image, except in Sheltered locations. Turn it off with Weather Background in Display settings.
+    - **The AI now changes a world's weather when the story does, and tells the narrator the weather every turn.** After each turn the AI picks the new weather from the world's allowed kinds. Bright Sun turns Clear at nightfall. With no Default Weather, the AI reads the start weather from page one.
+    - **Scripts can read and set the weather with `world.weather`.** A set from an item or switch script between turns changes the weather at once; a set during a turn lands when the turn ends. A kind the world doesn't allow stops the script with an error.
+    - **Traits and image Visibility rules can now require the weather.** Pick Weather under Add Requirement, then turn on the kinds that count. It shows while the world's Weather is on.
+    - **A short effect now plays over the game when the weather changes.** Raindrops run down the screen, snow piles up, lightning flashes or the sun breaks through, then it stops. Turn it off with **Weather Foreground** in Display settings.
+  - **Drawn Opening:**
+    - **Openings can have names.** Type a name in the new box on an opening's card. A blank name shows the owner and place, such as "Aki · Opening 2".
+  - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.
+- **⚙️ Backend**
+  - **Character Mentions:**
+    - **The Mention Reading now records how each quote speaker was found.** Each quote keeps its rule, rule mention and first-person spans, with a reading version.
+    - **A sent correction now carries the player, the cast and every quote's speaker.** It adds each quote's rule and mentions, and the client and reading versions. A save keeps the quote records, the reading version and the cast ids.
+
 #### 🔧 Fixed
 
 - **👤 User-facing**
+  - **In Game:**
+    - **A character who agrees to come along now follows you to any location in their routine, at any hour.** They no longer stay behind just because their routine has them elsewhere at that time. The story can also call them over to those locations. Can Also Go adds more, and a lock still keeps them in place.
+    - **Clicking Go on a suggested move before the story finishes now brings the characters who agreed to come along.**
+    - **With Character Mentions on, more quotes in the story now show in their speaker's color.** A quote with no "she says" takes the color of the quote before it in the same paragraph, or of the last character the paragraph names.
+  - **Renaming a stat, trait, placeholder or location in the World Editor now updates the item scripts that name it.** When another character that can hold the item has a stat of that name, you check which `owner` references to change.
+  - **Auto-Load in the desktop app now loads the top model in the Installed list.** Drag a model to the top to choose it, including a model from an Additional Search Folder.
   - **Large Supporter-only worlds, such as Sunmeadow Town, now download from Community Creations.** The download no longer times out, and the installed world stays close to the author's size.
 
 ---
@@ -65,6 +100,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Supporter worlds leave your Worlds list when your support ends.** Copies of listings that opened to everyone stay while you support. Your saves stay. Copies from another account are hidden, then removed.
     - **An installed Supporter Mascot stays while you support, even after its listing opens to everyone.**
     - **Optimize Images is disabled in a Supporter world.** Point at the button to see why.
+    - **Import Media and New Layered Image are now labeled buttons at the bottom of the World Editor's Media list.**
   - **Media List:**
     - **Worlds that reuse a picture are smaller: each entity and location picture is stored once.** Several entities or locations showing the same picture now share one copy in the world file.
     - **Entity and location image slots in the World Editor can reuse any image the world already has.** An empty slot offers Import, Choose and an image URL. A filled slot names its image, with Remove From Slot and Delete From World.
