@@ -28,6 +28,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Location and item image slots can choose a Layered Image, and every gallery shows it as a picture.** Choose lists Layered Images there. The strip and frame show each Layer's first image.
     - **The Test Bench flags Layered Images that break.** Four findings name the image and the Layer: a size mismatch, a bottom Layer that can show nothing, a rule naming a missing trait or stat, and no Layers.
     - **Renaming a Layer updates only the scripts that name its own Layered Image.** When another Layered Image has a Layer of that name too, **Update Code References** lists the references it can't tell apart, and you check the ones to change.
+    - **Edit Layers opens a Layered Image from an entity's gallery, in the Media tab and the entity editor.** In the Media tab its slot shows its name, Layer count, size and Download, like an image.
+    - **Deleting a Layered Image in the World Editor deletes the images only it uses.** The confirm names them first. An image stays when another Layered Image uses it or any slot or gallery links it. One undo brings it all back.
   - **Weather:**
     - **Worlds can turn on Weather and mark locations Sheltered.** Pick the allowed kinds and a Default Weather, and give an opening its own Weather. A save keeps the weather.
     - **The current weather now shows behind the game panels.** Rain, snow, storm and bright sun play over the location image, except in Sheltered locations. Turn it off with Weather Background in Display settings.
@@ -39,6 +41,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Openings can have names.** Type a name in the new box on an opening's card. A blank name shows the owner and place, such as "Aki · Opening 2".
     - **A saved game now remembers which opening started it.** Re-rolling page one onto another opening updates it. If the author later deletes that opening, the save reads it as none.
     - **Time and Weather conditions can now be Not.** Select Require it to be off on a time or weather chip. "Not night" holds at every other time of day.
+    - **Scripts can read which opening started the game with `opening`.** It holds the opening's name, owner, kind, time, weather and text on every turn. Pick the opening to test with beside Test Code or in the Test Bench.
   - **Scripts:**
     - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
   - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.

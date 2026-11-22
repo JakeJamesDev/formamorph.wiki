@@ -161,6 +161,7 @@ An entity's or location's images open in one panel. A stack opens on its primary
 - 🖼️ **Gallery.** The same gallery as the entity's **Profile** tab or the location's **Media** tab. Select a tile in the strip to frame it. Drag a tile to reorder; drag it to the front to make it the primary image. **Generate with AI** shows in both modes, and **Image Tags** in Advanced.
 - ➕ **Add tile.** It frames the empty slot. **Import** or **Choose** there, and the frame moves to the new image. See [Image slots](World-Editor-Entities#image-slots).
 - 📋 **Framed image.** Under the gallery: its slot name, size and budget, and **Download**. The slot above it holds the image's name, **Remove From Slot** and **Delete From World**.
+- 🧩 **Framed Layered Image.** It shows the Layered Image's name. The line under it gives its Layer count and the size of its images, with an image two Layers share counted once. **Edit Layers** is beside **Download**. **Download** saves the image as it shows outside a game.
 - 🎚️ **Visibility rule.** The framed image shows its rule editor here, so the strip has no cog. A rule you set here shows on the entity's **Profile** tab or the location's **Media** tab, and a rule set there shows here. On a location, a condition with no owner reads the persona.
 
 Each change is one undo step.
@@ -178,6 +179,8 @@ A **Layered Image** builds one picture from parts. Each **Layer** holds images c
 3. Select **Add Layer** once for each part, such as Body, Face and Hat.
 4. Select a Layer, then **Choose** an image from the Media List or **Import** one. Each becomes a Variant of that Layer.
 5. Select a Variant's cog to give it a Visibility rule, as on a gallery image. A Variant with no rule always shows.
+
+**To edit one from a gallery:** select **Edit Layers** on the slot that shows it. In the Media tab it is beside **Download**. On an entity's **Profile** tab, and in a location's or an item's image field, it is under the slot's name. On mobile, **Edit Layers** opens the Layer panel.
 
 **In the editor:**
 
@@ -204,6 +207,8 @@ On mobile, the panel shows the picture beside the Layer list. The selected Layer
 **To use one,** select **Choose** in an entity's, a location's or an item's image slot. Layered Images show beside the images. The gallery strip and frame show the picture the Layered Image draws with each Layer's first Variant. The gallery's order and Visibility rules work as they do for any image.
 
 Deleting an image that a Layer uses removes it from that Layer, and the confirm names each Layer first. Images that only Layers use sit in the **Layered Image Variants** section. Each change is one undo step.
+
+Deleting a Layered Image also deletes the images only it uses, and the confirm names them. An image stays when another Layered Image uses it or any slot or gallery links it.
 
 ## Map Background
 <!-- keywords: map background, world map, map image, map visibility rule, ruined map, map changes in game, go to locations -->
