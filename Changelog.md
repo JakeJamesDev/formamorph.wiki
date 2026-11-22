@@ -37,6 +37,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A short effect now plays over the game when the weather changes.** Raindrops run down the screen, snow piles up, lightning flashes or the sun breaks through, then it stops. Turn it off with **Weather Foreground** in Display settings.
   - **Drawn Opening:**
     - **Openings can have names.** Type a name in the new box on an opening's card. A blank name shows the owner and place, such as "Aki · Opening 2".
+    - **A saved game now remembers which opening started it.** Re-rolling page one onto another opening updates it. If the author later deletes that opening, the save reads it as none.
+    - **Time and Weather conditions can now be Not.** Select Require it to be off on a time or weather chip. "Not night" holds at every other time of day.
+  - **Scripts:**
+    - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
   - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.
 - **⚙️ Backend**
   - **Character Mentions:**
@@ -50,8 +54,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A character who agrees to come along now follows you to any location in their routine, at any hour.** They no longer stay behind just because their routine has them elsewhere at that time. The story can also call them over to those locations. Can Also Go adds more, and a lock still keeps them in place.
     - **Clicking Go on a suggested move before the story finishes now brings the characters who agreed to come along.**
     - **With Character Mentions on, more quotes in the story now show in their speaker's color.** A quote with no "she says" takes the color of the quote before it in the same paragraph, or of the last character the paragraph names.
+    - **With Character Mentions on, a quote speaker you fix now carries over to later turns.** When the story calls that character by the same title, like "the Alpha", their quotes take their color. A title you gave to two characters is not used. Undoing the turn takes it back.
   - **Renaming a stat, trait, placeholder or location in the World Editor now updates the item scripts that name it.** When another character that can hold the item has a stat of that name, you check which `owner` references to change.
-  - **Auto-Load in the desktop app now loads the top model in the Installed list.** Drag a model to the top to choose it, including a model from an Additional Search Folder.
+  - **Auto-Load in the desktop app now loads the top model in the Installed list.** An Auto-Load tag marks it. Drag a model to the top to choose it, including a model from an Additional Search Folder.
   - **Large Supporter-only worlds, such as Sunmeadow Town, now download from Community Creations.** The download no longer times out, and the installed world stays close to the author's size.
 
 ---
