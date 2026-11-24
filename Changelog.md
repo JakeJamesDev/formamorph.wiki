@@ -12,6 +12,17 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.8.0** (just released below)._
 
+### Major Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Weather:**
+    - **Paint a Weather Mask over a location's background image in the World Editor.** Paint opens the image full screen with a brush, eraser, soft edge, fill, clear and invert. Edit reopens a mask; a shared mask changes for every image that uses it.
+    - **See live weather through a Weather Mask while you paint it, and open any mask from the Media tab.** Pick Rain, Snow, Storm or Bright Sun to check the mask. The Media tab's Edit button opens the brush editor over an image that uses the mask.
+    - **Each location image in the World Editor now has a Weather Mask button that holds every mask action.** Paint, upload, choose or remove a mask there. Show Mask tints the image blue where the weather shows.
+    - **Zoom in with the mouse wheel while you paint a Weather Mask, and switch tools with B and E.** Ctrl+wheel sizes the brush, a middle-button drag pans, and 0 or Fit shows the whole image.
+
 ### Minor Changes
 
 #### ➕ Added
@@ -19,31 +30,35 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **👤 User-facing**
   - **Layered Images:**
     - **A character's gallery can show a Layered Image, a picture stacked from parts that change with the story.** Each part shows its first version whose rule holds. The character panel, mention cards and full-size viewer draw the stack.
-    - **A location or item image slot can show a Layered Image.** The location background draws the stack. The Inventory, the equipped lists, the Inventory figure and the item popup draw an item's stack.
+    - **A location or item image slot can choose a Layered Image.** The location background, the Inventory, the equipped lists, the Inventory figure and the item popup draw the stack. Gallery strips and frames show each Layer's first image.
     - **Build a Layered Image in the World Editor's Media tab and pick it in a character's gallery.** Add Layers, give each Layer images with Visibility rules, and preview the picture as any character. A warning marks an image whose size differs from the bottom Layer.
     - **A Layer in a Layered Image has a Tint and a Blend Mode.** Tint a gray drawing any color. Blend with Normal, Multiply, Screen or Add. The Media tab editor and the game picture show both.
     - **Scripts can set which image each Layer of a Layered Image shows, and its opacity and tint.** Each copy of a character and each item keeps its own settings. Setting `null` hands the Layer back to its rules.
     - **A Layer in a Layered Image can fade or bounce when it shows another image.** Pick None, Dissolve or Jelly, with the Mascot's sliders, and press Play in the editor. Jelly fades instead under reduced motion.
     - **A character keeps its Layered Images in the library, in published listings and in exported cards.** Its tile, listing and card show each Layer's first image.
-    - **Location and item image slots can choose a Layered Image, and every gallery shows it as a picture.** Choose lists Layered Images there. The strip and frame show each Layer's first image.
     - **The Test Bench flags Layered Images that break.** Four findings name the image and the Layer: a size mismatch, a bottom Layer that can show nothing, a rule naming a missing trait or stat, and no Layers.
     - **Renaming a Layer updates only the scripts that name its own Layered Image.** When another Layered Image has a Layer of that name too, **Update Code References** lists the references it can't tell apart, and you check the ones to change.
     - **Edit Layers opens a Layered Image from an entity's gallery, in the Media tab and the entity editor.** In the Media tab its slot shows its name, Layer count, size and Download, like an image.
     - **Deleting a Layered Image in the World Editor deletes the images only it uses.** The confirm names them first. An image stays when another Layered Image uses it or any slot or gallery links it. One undo brings it all back.
+    - **The Media tab hides images that only a Layered Image uses.** They show inside the Layered Image's editor, and a search for their name lists the Layered Image.
   - **Weather:**
-    - **Worlds can turn on Weather and mark locations Sheltered.** Pick the allowed kinds and a Default Weather, and give an opening its own Weather. A save keeps the weather.
+    - **Every world now has weather, and locations can be Sheltered.** Pick one kind for weather that never changes, such as endless rain, or several to let the story change it. New worlds start Clear. Openings can set their own Weather.
     - **The current weather now shows behind the game panels.** Rain, snow, storm and bright sun play over the location image, except in Sheltered locations. Turn it off with Weather Background in Display settings.
-    - **The AI now changes a world's weather when the story does, and tells the narrator the weather every turn.** After each turn the AI picks the new weather from the world's allowed kinds. Bright Sun turns Clear at nightfall. With no Default Weather, the AI reads the start weather from page one.
+    - **The AI now changes a world's weather when the story does, and tells the narrator the weather every turn.** In a world with two or more kinds, the AI picks the new weather from them after each turn. Bright Sun turns Clear at nightfall. With no Default Weather, the AI reads the start weather from page one.
     - **Scripts can read and set the weather with `world.weather`.** A set from an item or switch script between turns changes the weather at once; a set during a turn lands when the turn ends. A kind the world doesn't allow stops the script with an error.
-    - **Traits and image Visibility rules can now require the weather.** Pick Weather under Add Requirement, then turn on the kinds that count. It shows while the world's Weather is on.
+    - **Traits and image Visibility rules can now require the weather.** Pick Weather under Add Requirement, then turn on the kinds that count. It shows while the world allows two or more kinds.
     - **A short effect now plays over the game when the weather changes.** Raindrops run down the screen, snow piles up, lightning flashes or the sun breaks through, then it stops. Turn it off with **Weather Foreground** in Display settings.
+    - **A location's background image can carry a Weather Mask that sets where the weather shows over it.** In Advanced mode, upload a grayscale image or choose one the world has. Day and night images can share one. The Media tab lists masks.
+    - **The weather now shows through a window in a Sheltered location whose image has a Weather Mask.** In open locations, the weather stays off what the mask hides. The mask lines up with the background image on any screen.
+    - **The Test Bench warns when a Weather Mask has a different shape from its picture.** In Advanced mode, the Issues tab names the location, the image and the mask, because the mask would stretch.
   - **Drawn Opening:**
-    - **Openings can have names.** Type a name in the new box on an opening's card. A blank name shows the owner and place, such as "Aki · Opening 2".
+    - **Openings can have names.** Type a name at the top of an opening's card. A blank name shows the owner and place, such as "Aki · Opening 2".
     - **A saved game now remembers which opening started it.** Re-rolling page one onto another opening updates it. If the author later deletes that opening, the save reads it as none.
     - **Time and Weather conditions can now be Not.** Select Require it to be off on a time or weather chip. "Not night" holds at every other time of day.
-    - **Scripts can read which opening started the game with `opening`.** It holds the opening's name, owner, kind, time, weather and text on every turn. Pick the opening to test with beside Test Code or in the Test Bench.
-  - **Scripts:**
-    - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
+    - **Scripts can read which opening started the game with `opening`.** It holds the opening's name, owner, kind, time, weather and text on every turn. Pick the opening to test with beside Test Code or in the Test Bench, on every tab but Opening.
+    - **Renaming an Opening updates the scripts that compare `opening.name` with its old name.** When another owner has an Opening of that name, **Update Code References** lists the comparisons it can't tell apart. The code editor marks a name no Opening has.
+    - **Traits and image Visibility rules can now require the opening a game started from.** Pick Opening under Add Requirement, then check the openings that count. It holds all game, and players don't see it in requirement lines.
+  - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
   - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.
 - **⚙️ Backend**
   - **Character Mentions:**
@@ -57,10 +72,15 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **A character who agrees to come along now follows you to any location in their routine, at any hour.** They no longer stay behind just because their routine has them elsewhere at that time. The story can also call them over to those locations. Can Also Go adds more, and a lock still keeps them in place.
     - **Clicking Go on a suggested move before the story finishes now brings the characters who agreed to come along.**
     - **With Character Mentions on, more quotes in the story now show in their speaker's color.** A quote with no "she says" takes the color of the quote before it in the same paragraph, or of the last character the paragraph names.
+    - **The arrows on a character's picture now stay in place as you page through pictures of different shapes.**
+    - **The Previous and Next buttons on a turn's scene images now stay in place as you page through them.** An image narrower than the turn's widest shows with bars at its sides.
     - **With Character Mentions on, a quote speaker you fix now carries over to later turns.** When the story calls that character by the same title, like "the Alpha", their quotes take their color. A title you gave to two characters is not used. Undoing the turn takes it back.
   - **Renaming a stat, trait, placeholder or location in the World Editor now updates the item scripts that name it.** When another character that can hold the item has a stat of that name, you check which `owner` references to change.
   - **Auto-Load in the desktop app now loads the top model in the Installed list.** An Auto-Load tag marks it. Drag a model to the top to choose it, including a model from an Additional Search Folder.
   - **Large Supporter-only worlds, such as Sunmeadow Town, now download from Community Creations.** The download no longer times out, and the installed world stays close to the author's size.
+  - **A world download that runs out of storage now says the storage is full.** The message shows the space Formamorph uses and the space left, and asks you to delete worlds or saves you no longer need.
+  - **The tile strip in a World Editor image gallery now stays still as you select tiles.** The name row stays on every slot. Edit Layers and the Visibility rule are now buttons on the large image's corners, and the eye button's tooltip reads the rule.
+  - **The help window no longer runs out of tokens on the built-in engine while the model thinks.** With Reasoning off, the model now answers at once. If another AI thinks too long, the error says to raise Max Output under Options in the help window's Prompts settings.
 
 ---
 
@@ -148,6 +168,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **🛠️ Developer tooling**
   - **Saves rename their Item Copy keys to Item Instance keys on load.** `itemCopies`, `copyId` and `targetCopyId` become `itemInstances`, `instanceId` and `targetInstanceId`. An older save loads with every item where it was.
   - **A mention-tag probe measures whether the narrator can mark each name, pronoun, and description of a character inline.** It compares two tag shapes and a user-turn reminder against untagged narration, scoring coverage, wrong pronouns, and broken tags.
+  - **A Visual Novel format probe measures whether the narrator keeps every paragraph to narration or one `Name: "words"` speech line.** It plays a 16-turn session with history and compares prompt placements, scoring format compliance by session third, speaker labels, dialogue volume and stranger-name leaks.
   - **`npm test` now warns when a new test runs past its level's time budget.** A test is new when it is missing from the merge base with main. Budgets are each level's slowest 1% today. The warning never fails a run.
 - **⚙️ Backend**
   - **The release workflow publishes each version's Release Summary as its GitHub release notes, plus a Full changelog link.** It fails before anything publishes when `docs/whats-new/<version>.md` is missing or invalid, and prints its warnings.

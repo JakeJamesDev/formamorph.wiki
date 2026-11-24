@@ -167,7 +167,7 @@ Write new files in the current shape. A file with `scripts` loads in an older ve
 | `openings` | | [Opening](#openings)[] | The world's own openings, in order |
 | `openingWeights` | | Object | Draw weight per opening `id`. A missing entry weighs 1. `0` keeps an opening and never draws it |
 | `defaultTime` | | `"night"` \| `"dawn"` \| `"morning"` \| `"midday"` \| `"afternoon"` \| `"evening"` | The time of day a game starts at when the drawn opening has no `time`. Absent = the AI reads it from page one |
-| `weather` | | Object | The world's Weather: `{ "on": Boolean, "allowed": String[], "defaultWeather": String }`. `allowed` lists `"rain"`, `"snow"`, `"storm"` and `"brightSun"`; Clear is always allowed. `defaultWeather` is `"clear"` or an allowed kind, and is optional. Absent = Weather is off |
+| `weather` | | Object | The world's Weather: `{ "allowed": String[], "defaultWeather": String }`. `allowed` lists any of `"clear"`, `"rain"`, `"snow"`, `"storm"` and `"brightSun"`. One kind is the weather all story long; two or more let the story change it; empty = Clear alone. `defaultWeather` is an allowed kind, and is optional. Absent = Clear alone |
 | `allowedPersonas` | | `"any"` \| `"world"` | Which personas the player can pick. `"world"` allows only this world's personas and its Custom Persona. Absent = `"any"` |
 | `startPersona` | | Object | The persona a new player starts on: `{ "source": "none" }`, or `{ "source": "world", "entityId": "<entity id>" }`. Absent = the player's default persona |
 | `mapBackground` | | Object | The picture behind the Locations canvas and the in-game Map. See below. Absent = none |
@@ -348,13 +348,15 @@ Each requirement has a `kind`:
 | `"item"` | `id`, `name`, `owner`, `status`, `state`, `identity` | The owner has an instance of the [item](#items) with this `id`: any instance under `status: "owned"`, or an equipped one under `"equipped"` |
 | `"time"` | `dayparts` | The story clock's time of day is one of `dayparts` |
 | `"weather"` | `kinds` | The world's weather is one of `kinds` |
+| `"opening"` | `openings` | The game started from one of `openings` |
 
 - `name` is optional. It holds the target's name, so a requirement still reads when the target is gone.
 - A `"stat"` requirement's `operator` is one of `">"`, `"<"`, `">="`, `"<="`, `"="` or `"≠"`. Its `unit` is `"raw"` for the stat's own units or `"percent"` for a share of the stat's min→max span. `{ "kind": "stat", "id": "health", "operator": "<", "value": 20, "unit": "percent" }` holds while Health is under 20% of its range.
 - `owner` is optional. It applies only to a trait, group, stat or item an entity owns. A requirement whose target is global (a root trait, a root group or a global stat) reads the global scope. The app drops any `owner` stored with it. Absent = the trait's own owner. `{ "kind": "you" }` checks the entity the player plays, and never holds when the player plays none. `{ "kind": "entity", "id": "<entity id>", "name": "…" }` checks that entity.
 - An `"item"` requirement's `state` and `identity` are optional. They narrow it to an instance with that State word (any case, ends trimmed) or that identity, `"identified"` or `"unidentified"`. On an item, a requirement with no `owner` reads the Item Instance's owner, and never holds while the instance lies at a location.
-- A `"time"` requirement's `dayparts` lists one or more of `"night"`, `"dawn"`, `"morning"`, `"midday"`, `"afternoon"` and `"evening"`. It has no `id`, `owner` or `not`. `{ "kind": "time", "dayparts": ["evening", "night"] }` holds from evening until dawn.
-- A `"weather"` requirement's `kinds` lists one or more of `"clear"`, `"rain"`, `"snow"`, `"storm"` and `"brightSun"`. It has no `id`, `owner` or `not`, and it checks the world's weather, not what a Sheltered player feels. `{ "kind": "weather", "kinds": ["rain", "storm"] }` holds while it rains or storms.
+- A `"time"` requirement's `dayparts` lists any of `"night"`, `"dawn"`, `"morning"`, `"midday"`, `"afternoon"` and `"evening"`. It has no `id` or `owner`. With `not`, it holds at every time outside `dayparts`. `{ "kind": "time", "dayparts": ["evening", "night"] }` holds from evening until dawn.
+- A `"weather"` requirement's `kinds` lists any of `"clear"`, `"rain"`, `"snow"`, `"storm"` and `"brightSun"`. It has no `id` or `owner`. With `not`, it holds in every weather outside `kinds`. It checks the world's weather, not what a Sheltered player feels. `{ "kind": "weather", "kinds": ["rain", "storm"] }` holds while it rains or storms.
+- An `"opening"` requirement's `openings` lists openings, each as `{ "ownerId": String | null, "openingId": String }`. `ownerId` is the owning entity's id, or `null` for the world's own openings. A location's opening is `{ "ownerId": null, "openingId": "…", "locationId": "<location id>" }`. It has no `id` or `owner`. With `not`, it also holds in a game that started with no opening. On a character file, `ownerId` is `"self"` for the character's own openings, and other openings are left out. A `"time"`, `"weather"` or `"opening"` requirement with an empty list never holds, with or without `not`.
 - `not` is optional. `true` flips the requirement: it holds while its target is off. `{ "kind": "trait", "id": "paladin", "not": true }` holds while the owner doesn't have Paladin.
 - A requirement whose target is gone never holds, with or without `not`.
 
@@ -395,7 +397,7 @@ The world group with `system: "blueprints"`, and every group below it, holds Blu
 | `images` | | [Gallery image](#media-fields)[] | The gallery, in author order. During the game, the backdrop shows the first visible image |
 | `imageTags` | | String | Comma-separated tags for image generation |
 | `ambientSound` | | [Sound link](#media-fields) | Looping sound |
-| `sheltered` | | `true` | The player feels no weather here. Child locations don't inherit it. Read only while the world's Weather is on. Absent = open to the weather |
+| `sheltered` | | `true` | The player feels no weather here. Child locations don't inherit it. Read only while the world allows a kind other than Clear. Absent = open to the weather |
 | `isStarting` | | Boolean | A new game can start here. One marked = every game starts there. Several = the player picks. None = any location. A played entity's Start places join the choices |
 | `parentId` | | String \| `null` | The parent location's `id`. Absent or `null` = the top level. List order is the order among siblings |
 | `enabledWhen` | | [Requirement Row](#trait-requirements)[] | The **Enabled** rows: the location and the locations inside it are in the game while any row holds. A condition with no `owner` reads the played persona. Absent or empty = always on |
@@ -592,7 +594,7 @@ An opening is one way a game can start. The world, each location and each entity
 | `kind` | ✓ | `"action"` \| `"narration"` | `"action"` fills the player's input box. `"narration"` is page one, as written |
 | `self` | | `true` | A Self opening. It draws only while the player plays its owner. Only an entity with the Persona or Custom Persona mark can own one. Absent = an Others opening |
 | `time` | | `"night"` \| `"dawn"` \| `"morning"` \| `"midday"` \| `"afternoon"` \| `"evening"` | The time of day a game from this opening starts at. Absent = the world's `defaultTime` |
-| `weather` | | `"clear"` \| `"rain"` \| `"snow"` \| `"storm"` \| `"brightSun"` | The weather a game from this opening starts in. Absent = the world's `weather.defaultWeather`. Read only while the world's Weather is on |
+| `weather` | | `"clear"` \| `"rain"` \| `"snow"` \| `"storm"` \| `"brightSun"` | The weather a game from this opening starts in. Absent = the world's `weather.defaultWeather`. Read only while the world allows two or more kinds |
 
 See [World Editor: Openings](World-Editor-Openings) for which openings draw.
 
@@ -931,13 +933,13 @@ Each param has `name`, `type` (`"string"`, `"number"`, `"boolean"` or `"enum"`),
 - A base64 data URL, such as `data:image/png;base64,…`
 - Or an `http` or `https` URL. The app loads the image from that address
 
-**The Media List** (`worldOverview.mediaList`) holds the world's images and sounds once each, keyed by `id`. Fields link to an entry by its `id`. Each entry:
+**The Media List** (`worldOverview.mediaList`) holds the world's images, sounds and masks once each, keyed by `id`. Fields link to an entry by its `id`. Each entry:
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
 | `id` | ✓ | String | The key the entry sits under |
 | `name` | ✓ | String | Unique in the world. Scripts set media by this name |
-| `kind` | ✓ | `"image"` \| `"sound"` | What it holds |
+| `kind` | ✓ | `"image"` \| `"sound"` \| `"mask"` | What it holds. A `"mask"` is a grayscale PNG data URL that a location image's `weatherMask` links: white shows the weather, black and transparent hide it, gray shows it partly. Scripts and image slots never read a mask |
 | `data` | ✓ | String | A base64 data URL, or an `http` or `https` URL |
 | `type` | | String | The file's MIME type |
 | `hash` | | String | The file's content hash. Absent on a URL entry |
@@ -950,6 +952,7 @@ Each param has `name`, `type` (`"string"`, `"number"`, `"boolean"` or `"enum"`),
 | `data` | | Image | The picture itself, in a file written before the Media List or a library entity. Either `mediaId` or `data` is set |
 | `name` | | String | The picture's name, carried with `data` so a library or card round trip keeps it |
 | `requires` | | [Requirement rows](#trait-requirements) | The Visibility rule. Absent = always shown. On a location or the Map Background, a condition with no `owner` reads the played persona |
+| `weatherMask` | | String | Location images only: the `id` of a `"mask"` entry in `mediaList`, the image's [Weather Mask](World-Editor-Locations#weather-mask). It covers the whole picture, a Layered Image included. Absent, or an `id` the list lacks = no mask |
 
 **Image links** (`thumbnail`) are `{ "mediaId": "<id>" }`, or an [Image](#media-fields) string in a file written before the Media List. The app moves embedded pictures into the list on load.
 
