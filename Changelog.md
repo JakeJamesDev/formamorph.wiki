@@ -58,8 +58,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Scripts can read which opening started the game with `opening`.** It holds the opening's name, owner, kind, time, weather and text on every turn. Pick the opening to test with beside Test Code or in the Test Bench, on every tab but Opening.
     - **Renaming an Opening updates the scripts that compare `opening.name` with its old name.** When another owner has an Opening of that name, **Update Code References** lists the comparisons it can't tell apart. The code editor marks a name no Opening has.
     - **Traits and image Visibility rules can now require the opening a game started from.** Pick Opening under Add Requirement, then check the openings that count. It holds all game, and players don't see it in requirement lines.
+  - **Memories:**
+    - **The Memories dialog shows each character's diary.** Pick a character beside **Story** to read their entries, oldest first, each under its turn's memory. Entries that say *Nothing notable* stay hidden until you turn on **Show Hidden Entries**.
+    - **You can edit, delete and regenerate a character's diary entries in Memories.** The character acts on your version from the next turn. Show Hidden Entries lists deleted entries, with Restore. Reset All My Changes resets only the open diary.
+    - **A character's popup links to their diary.** A line under the description, such as "Bram's diary · 5 entries", opens that diary in Memories. It shows only when the diary has entries the AI reads.
+    - **Regenerating a memory in Memories shows the new text first.** Keep stores it. Discard leaves the memory as it was.
   - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
   - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.
+  - **Edit your Avatar's look during play from the pencil on your Avatar.** Change sliders, colors and hair, or switch Avatars when the world allows it. The new look stays after a rollback or a regenerate.
 - **⚙️ Backend**
   - **Character Mentions:**
     - **The Mention Reading now records how each quote speaker was found.** Each quote keeps its rule, rule mention and first-person spans, with a reading version.
@@ -81,6 +87,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **A world download that runs out of storage now says the storage is full.** The message shows the space Formamorph uses and the space left, and asks you to delete worlds or saves you no longer need.
   - **The tile strip in a World Editor image gallery now stays still as you select tiles.** The name row stays on every slot. Edit Layers and the Visibility rule are now buttons on the large image's corners, and the eye button's tooltip reads the rule.
   - **The help window no longer runs out of tokens on the built-in engine while the model thinks.** With Reasoning off, the model now answers at once. If another AI thinks too long, the error says to raise Max Output under Options in the help window's Prompts settings.
+  - **In Memories, a memory's buttons stay in place when you pin, edit or rewrite it.** Before, a new button pushed the others aside.
+  - **On mobile, an open Sections list now scrolls when it's taller than the screen.** Before, the last sections were cut off in Settings, the World Editor and Community Creations.
+  - **The World Editor and Community Creations section rails scroll on short windows.** Every tab stays reachable, and the collapse button stays at the bottom.
 
 ---
 
