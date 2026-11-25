@@ -22,6 +22,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **See live weather through a Weather Mask while you paint it, and open any mask from the Media tab.** Pick Rain, Snow, Storm or Bright Sun to check the mask. The Media tab's Edit button opens the brush editor over an image that uses the mask.
     - **Each location image in the World Editor now has a Weather Mask button that holds every mask action.** Paint, upload, choose or remove a mask there. Show Mask tints the image blue where the weather shows.
     - **Zoom in with the mouse wheel while you paint a Weather Mask, and switch tools with B and E.** Ctrl+wheel sizes the brush, a middle-button drag pans, and 0 or Fit shows the whole image.
+  - **The World Editor's Requires field reads each row as a sentence.** Select an owner, a verb or a target to change it in place. A new condition starts with no owner.
+  - **Item, time, weather and Opening requirements in the Requires field read as sentences with tokens.** An item has an owner, a verb with four forms, a target and its State and identity checks. A time, weather or Opening sets its choices in one token.
 
 ### Minor Changes
 
@@ -63,6 +65,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **You can edit, delete and regenerate a character's diary entries in Memories.** The character acts on your version from the next turn. Show Hidden Entries lists deleted entries, with Restore. Reset All My Changes resets only the open diary.
     - **A character's popup links to their diary.** A line under the description, such as "Bram's diary · 5 entries", opens that diary in Memories. It shows only when the diary has entries the AI reads.
     - **Regenerating a memory in Memories shows the new text first.** Keep stores it. Discard leaves the memory as it was.
+  - **Requirement Sentences:**
+    - **A trait's or location's lock line now reads as full sentences.** It says "you have Knight and you don't have Paladin" where it said "Knight and not Paladin". Your persona reads as "you", and other entities keep their names.
+    - **The World Editor's Requires field edits stat and World Option conditions one word at a time.** Change the owner, stat, comparison, number or unit in place. A World Option swaps for another Option.
+    - **Code cards, library updates, image rules and the Test Bench read a requirement in the Requires field's words.** A rule has one wording everywhere. A broken on/off World Option value shows red with a warning.
+    - **An image rule's "Shown while" line ends with a period, and a refused equip joins its rows with a comma.** A world trait on a location's image rule reads "Paladin is active". A broken World Option value says why.
   - **Script entries now tell you what they are.** Every entity, location, item, stat, trait and other entry in a script reads a read-only `category`, such as "entity" or "itemInstance".
   - **Openings can set the time of day a story starts.** Each opening has a Time, and the world has a Default Time. The AI no longer reads the time when one is set.
   - **Edit your Avatar's look during play from the pencil on your Avatar.** Change sliders, colors and hair, or switch Avatars when the world allows it. The new look stays after a rollback or a regenerate.
