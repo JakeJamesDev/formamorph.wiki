@@ -27,10 +27,10 @@ Each location's background is on its **Media** tab. See [World Editor: Locations
 3. Select **Save**.
 
 ## Weather
-<!-- keywords: rain, snow, storm, sun, bright sun, clear, sheltered, indoors, default weather, allowed weather, permanent rain, start weather -->
+<!-- keywords: rain, snow, storm, blizzard, hail, fog, sandstorm, dust storm, ash, leaves, sun, bright sun, clear, sheltered, indoors, default weather, allowed weather, permanent rain, start weather -->
 <!-- route: worldEditor.overview#weather -->
 
-Every world has one weather at a time: **Clear**, **Rain**, **Snow**, **Storm** or **Bright Sun**. A new world allows Clear alone, so its sky stays clear. A save keeps the current weather.
+Every world has one weather at a time: **Clear**, **Rain**, **Snow**, **Storm**, **Blizzard**, **Hail**, **Fog**, **Sandstorm**, **Ashfall**, **Falling Leaves** or **Bright Sun**. A new world allows Clear alone, so its sky stays clear. A save keeps the current weather.
 
 | You pick | What happens |
 | --- | --- |
@@ -62,8 +62,7 @@ The world's Avatars are on the **Media** tab. See [World Editor: Media](World-Ed
 | **Author** | Your name on the card. |
 | **Tags** | The words the community browser filters on. |
 | **Thumbnail** | The card's image. **Generate with AI** under the frame makes one from your Player-Facing Description, or from the AI-Facing Description when that is empty. |
-| **Allowed Personas** | **Advanced mode only.** Decides which personas the player can pick: **Any** or **World Only**. See [Personas for Authors](Persona-Authoring#persona-rules). |
-| **Starts On** | **Advanced mode only.** Decides which persona a new player starts on. See [Personas for Authors](Persona-Authoring#persona-rules). |
+| **Starting Persona** | **Advanced mode only.** Decides which persona a new player starts on. The player can still pick any persona. See [Personas for Authors](Persona-Authoring#starting-persona). |
 | **Background Music** | The track the world plays. A [sound slot](World-Editor-Entities#sound-slots): **Import**, **Choose** or paste a sound URL. **Remove From Slot** clears it. |
 
 ## The right column: Details
