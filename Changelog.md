@@ -20,14 +20,33 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Weather Masks:**
     - **A location image in the World Editor can get its own copy of a shared Weather Mask.** **Copy for This Image** in the Weather Mask menu keeps the original on the other images and opens the brush editor on the copy.
     - **The Weather Mask brush editor shows the mask in magenta, cyan, or black and white.** Magenta is the new default, and Show Mask in the Weather Mask menu also tints in magenta. An eye button hides or shows the mask.
+  - **SillyTavern Import:**
+    - **A SillyTavern card now keeps its example dialogue, Character's Note, nickname and group greetings.** A warning lists dropped fields, such as the system prompt and creator notes.
+    - **The World Editor now warns you when a card import leaves out the card's lorebook.** The warning names the lorebook.
+    - **You can import Agnai, NovelAI and RisuAI lorebooks as dictionaries.** NovelAI lorebooks work as `.json` or `.png` files. A warning names probability when a RisuAI activation chance is below 100%.
+  - **Effects:**
+    - **Items can apply named Effects that change stats or give traits for a set story time.** Make them under Effects in the Items tab. The Inventory tab lists yours with the time left, and each one undoes its change when it ends.
+    - **An entity's Inventory card and popup list its Effects, and an Effect can be Hidden from the player.** A Hidden Effect still changes stats and gives traits, but no panel or log line names it.
+    - **Scripts can give, end and read Effects, and end every Effect with a tag at once.** Add tags to an Effect under **Effects** in the **Items** tab. Test Code lists each call, and renaming an Effect updates the scripts that name it.
+    - **A world's timed After Use item rows now become Effects named after the item.** Saved games keep their running boosts. An Effect from a hidden or unidentified item keeps that item's hidden or unidentified name.
+    - **Each Effect can refresh, extend or stack when applied again, and a stack can have a limit.** Pick it under **When Applied Again**. The Inventory tab lists a stacked Effect once, with its copy count and soonest end.
   - **Daily Check-In now sends your device language and AI Language choice.** The AI Language goes as a listed language or "other," never your typed words. Turning the switch off stops the whole send.
   - **Bug reports now name your browser's version.** Samsung Internet and in-app browsers on Android show as themselves, not as Chrome.
+  - **World file imports refuse a world that needs a newer Formamorph, and add nothing to your library.** Worlds you export or publish now record the oldest version that opens them.
+  - **New mascot card, prompt preset, Tool pack and Formaquestion preset files don't open in older Formamorph versions.** Older files still import. A mascot card, preset or pack made by a newer Formamorph is now refused.
+  - **Worlds that need a newer Formamorph show as locked tiles in your library, with an Update button.** Downloads refuse them, and restored backups keep them locked. A locked world opens once you update, and you can still delete it.
+  - **Save files that need a newer Formamorph are refused at import, and such saves show as locked in Load Game.** A locked save offers Update, Export and Delete, and loads once you update.
+  - **Entities and dictionaries that need a newer Formamorph are refused at import and download, and show as locked tiles.** A world that requires one is refused whole, and such an add-on is skipped and reported. Entities and dictionaries you export or publish now record the oldest version that opens them.
+  - **Worlds, entities, dictionaries and saves in your library now record the oldest Formamorph version that opens them.** Restore a backup or merge a profile into an older version, and anything it can't open stays locked.
 - **🛠️ Developer tooling**
   - **`narration-layout-probe.mjs` measures whether moving the changing scene blocks after history costs narration quality.** It replays captured requests in three layouts and reports the shared prefix between turns, reply metrics, and blind pairs for judging.
 
 #### 🔧 Fixed
 
 - **👤 User-facing**
+  - **Library:**
+    - **A SillyTavern card's lorebook that fails to import is now named in the import message.** The entity still imports. A card's lorebook also lists the card's creator as its author.
+    - **SillyTavern lorebooks keep their Secondary Keywords and entry settings when you import them.** Keywords match as SillyTavern matches them, and entries go to Background or Foreground Lore as SillyTavern places them. A warning names the settings Formamorph can't apply.
   - **Community Creations downloads now show their progress.** The progress bar fills as a world, entity or dictionary arrives.
   - **The desktop, Android and web builds of Formamorph are smaller.** 3.9.0 carried about 130 MB of bundled world art that the game never loads.
   - **macOS no longer says the Mac desktop app is damaged.** On first launch, open it from Privacy & Security in System Settings with Open Anyway.
