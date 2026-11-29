@@ -30,6 +30,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Scripts can give, end and read Effects, and end every Effect with a tag at once.** Add tags to an Effect under **Effects** in the **Items** tab. Test Code lists each call, and renaming an Effect updates the scripts that name it.
     - **A world's timed After Use item rows now become Effects named after the item.** Saved games keep their running boosts. An Effect from a hidden or unidentified item keeps that item's hidden or unidentified name.
     - **Each Effect can refresh, extend or stack when applied again, and a stack can have a limit.** Pick it under **When Applied Again**. The Inventory tab lists a stacked Effect once, with its copy count and soonest end.
+    - **The AI that writes the story now hears about the Effects you and the entities in the scene are under.** Uncheck Tell the AI on an Effect to keep it from the AI. A Hidden Effect shows only through its signs.
+    - **An Effect can run a script each turn it lasts, once per copy, such as poison that hurts over time.** Add it under **Scripts** on the Effect. The script reads the story minutes the turn took, so a long rest runs it once for the whole rest.
   - **Daily Check-In now sends your device language and AI Language choice.** The AI Language goes as a listed language or "other," never your typed words. Turning the switch off stops the whole send.
   - **Bug reports now name your browser's version.** Samsung Internet and in-app browsers on Android show as themselves, not as Chrome.
   - **World file imports refuse a world that needs a newer Formamorph, and add nothing to your library.** Worlds you export or publish now record the oldest version that opens them.
@@ -38,6 +40,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Save files that need a newer Formamorph are refused at import, and such saves show as locked in Load Game.** A locked save offers Update, Export and Delete, and loads once you update.
   - **Entities and dictionaries that need a newer Formamorph are refused at import and download, and show as locked tiles.** A world that requires one is refused whole, and such an add-on is skipped and reported. Entities and dictionaries you export or publish now record the oldest version that opens them.
   - **Worlds, entities, dictionaries and saves in your library now record the oldest Formamorph version that opens them.** Restore a backup or merge a profile into an older version, and anything it can't open stays locked.
+  - **Community Creations marks listings that need a newer Formamorph, disables their Download, and offers Update.** A copy you already have offers no update that you can't open. Older released versions now get the Update Required dialog for content they can't read.
 - **🛠️ Developer tooling**
   - **`narration-layout-probe.mjs` measures whether moving the changing scene blocks after history costs narration quality.** It replays captured requests in three layouts and reports the shared prefix between turns, reply metrics, and blind pairs for judging.
 
