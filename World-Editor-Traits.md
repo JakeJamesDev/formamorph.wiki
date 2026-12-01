@@ -23,7 +23,7 @@ A trait is a fact about the player that doesn't change. Stats change all the tim
 4. Type the **Name**.
 5. Write one line in **AI-Facing Description**. Write a fact about the person, such as *"Flinches at open water"*, not a game rule.
 6. Optional: write a **Player-Facing Description**. The player reads it while choosing.
-7. Optional: to change a number too, open the **Stats** tab, select **Add Stat Change**, and pick the stat, the type and the number.
+7. Optional: to change a number too, open the **Stats** tab, select **Add Stat**, and pick the stat, the part to change and the number.
 
 A new trait goes to the top level of the list. Drag it to put it in a group.
 
@@ -58,7 +58,7 @@ To remove a condition, select the **×** after it. To remove a whole row, select
 | **Name** | Always. The AI gets only the name when the AI-Facing Description is blank. |
 | **AI-Facing Description** | Yes. It tells the AI what the trait means. |
 | **Player-Facing Description** | **Never** |
-| **Stat Changes**, **Stat Availability**, **Placeholder Pins** | **Never** |
+| Stat rows in **Changes**, **Stat Availability**, **Placeholder Pins** | **Never** |
 
 A blank **AI-Facing Description** is fine for a name that explains itself, such as *Left-Handed*.
 
@@ -74,8 +74,8 @@ Select a trait to open its panel.
 |---|---|---|
 | **Details** | **Name** and the two descriptions | Simple and Advanced |
 | **Availability** | **Mode**, **Starts**, **In Game** and [**Requires**](#requirements) | Simple and Advanced |
-| **Stats** | **Stat Changes** and **Stat Availability** in Advanced mode | Simple and Advanced |
-| **Appearance** | [**Body**](#body), [**Sliders**](#sliders) and [**Colors**](#colors) | Simple and Advanced |
+| **Stats** | **Changes** ([stat](#stat-changes), [trait and Effect rows](#trait-and-effect-rows) and a [**Body**](#body) row) and **Stat Availability** in Advanced mode | Simple and Advanced |
+| **Appearance** | [**Sliders**](#sliders) and [**Colors**](#colors) | Simple and Advanced |
 | **Pins** | **Placeholder Pins** | Advanced only |
 | **Scripts** | [Scripts](#scripts) | Advanced only |
 
@@ -110,7 +110,7 @@ A curse is an **Automatic** trait that requires the cursed item. The player pick
 
 ### Hidden traits
 
-Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry **Stat Changes**, and visible stat bars move with them.
+Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry stat rows in **Changes**, and visible stat bars move with them.
 
 - Its name shows only in tools for authors: the Prompt viewer and the **Test Bench**.
 - The requirement lines of other traits skip it, and skip **Not** conditions on it too.
@@ -124,15 +124,15 @@ Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry **Sta
 <!-- keywords: bonus, buff, debuff, modifier, penalty, extra hp, raise cap, boost, adds not sets -->
 <!-- route: worldEditorTrait.stats -->
 
-Each row changes one stat while the trait is active. A row has a stat, a number, and the field to change. Select **Add Stat Change** to add a row.
+Each row changes one stat while the trait is active. A row has a stat, the part to change, and a number. Select **Add Stat** to add a row. Item rows use the same list.
 
-> ⚠️ **Each type adds to the stat. It doesn't set it.** `+20` on a stat that starts at 50 gives 70, not 20.
+> ⚠️ **Each row adds to the stat. It doesn't set it.** `+20` on a stat at 50 gives 70, not 20.
 
 The AI never reads Stat Changes. It reads that you're *Sickly*, not that the trait costs you 20 Vigor. The change shows only in the stat's value.
 
-| Type | Effect |
+| Part | Effect |
 |---|---|
-| **Starting Value** | Changes where the stat starts |
+| **Value** | Adds to the value when the trait goes on, and takes back what it added when the trait goes off |
 | **Min** | Raises the Min. A value below the new Min rises with it. A negative number only cancels another trait's raise. It **never goes below the Min you wrote on the stat**. |
 | **Max** | Raises or lowers the Max. A value above the new Max drops with it. |
 | **Regen** | Adds to the stat's Regen. A negative number drains. |
@@ -140,6 +140,25 @@ The AI never reads Stat Changes. It reads that you're *Sickly*, not that the tra
 Min and Max follow different rules on purpose. A trait can put the Max anywhere. A trait can never put a stat below the range you designed.
 
 On an entity's trait, the rows change that entity's own stats. The stat list shows its stats, then a **Global** group with the global stats. See [Entity Traits and Stats](#entity-traits-and-stats).
+
+## Trait and Effect Rows
+<!-- keywords: trait gives trait, grant trait, trait applies effect, aura, curse holds effect, linked traits -->
+
+The **Changes** list also takes two more kinds of row:
+
+| Button | The row | While the trait is active |
+|---|---|---|
+| **Add Trait** | Picks a trait | The owner has that trait too. |
+| **Add Effect** | Picks an Effect and a **Power** | The owner has that Effect. **Power** multiplies its stat amounts. |
+
+Both end when the trait ends, unless something else still gives them, such as an item or another trait.
+
+- An Effect from a trait has no time limit. It lasts exactly as long as the trait, like one from an equipped item.
+- A trait that another trait gives can have its own trait rows, so one trait can bring a chain of others.
+- Traits that give each other in a loop never keep each other on. Switch off the one that started it, and the whole loop goes.
+- **Automatic** and **Hidden** traits can't be given. Their requirements alone decide.
+
+On an entity's trait, the trait list shows that entity's traits. On a world trait, it shows every entity's traits, and the player gets the trait from the character they play.
 
 ## Stat Availability
 <!-- keywords: unlock a meter, mana for mages, class specific bar, show bar only if, turn on gauge, conditional meter -->
@@ -150,19 +169,21 @@ A disabled stat isn't shown to the player or sent to the AI. Its Regen and scrip
 
 ## Body
 <!-- keywords: transformation, wolf form, change shape, equipment slots, lose slots, unequip on transform, curse body -->
-<!-- route: worldEditorTrait.appearance -->
+<!-- route: worldEditorTrait.stats -->
 
 A Body row changes which equipment slots the trait's owner has while the trait is active. For example, a *Wolf Form* trait sets the Body to *Wolf*, which has no hand slots.
 
-- Select **Add Body**, then pick a Body in the menu. **None** leaves no slots at all.
+- On the **Stats** tab, select **Add Body**, then pick a Body in the menu. **None** leaves no slots at all.
+- A trait has one Body row. **Add Body** shows when the world has a Body.
 - A world trait changes the player. An entity's own trait changes that entity.
 - Items in a slot the new Body lacks come off and stay in the inventory. Where a slot holds fewer items, the item equipped last comes off first.
 - The game log shows the change, such as *Body: Wolf. Unequipped Iron Helm*.
 
-When two active traits set a Body, the one switched on last wins. When it switches off, the one before it takes over. With none left, the Body goes back to the one the owner started with.
+Items and [Effects](World-Editor-Effects) can have Body rows too. When several set a Body, the newest one wins: the trait switched on last, the item equipped or picked up last, or the Effect applied last. When it ends, the one before it takes over. With none left, the Body goes back to the one the owner started with.
 
 ## Sliders
 <!-- keywords: elf ears, ear shape, trait changes avatar, set slider, lock slider, race look, head features trait -->
+<!-- route: worldEditorTrait.appearance -->
 
 **Sliders** set the [Avatar's](Avatars#in-the-game) sliders while the trait is active. For example, an *Elf* trait sets Ear Shape to 1, and a *Human* trait sets it to 0.
 
@@ -368,7 +389,7 @@ A **stat condition** compares an owner's stat to a number. *Berserk* requires *R
 
 Before the game starts, a stat condition reads the stat as the game will start it. The player's trait picks and World Option values count.
 
-- *Bodybuilder* gives **Starting Value** +3 Strength. With Strength at 4, picking *Bodybuilder* opens *Carry Capacity*, which requires *Strength >= 7*.
+- *Bodybuilder* gives **Value** +3 Strength. With Strength at 4, picking *Bodybuilder* opens *Carry Capacity*, which requires *Strength >= 7*.
 - A trait's own stat changes never count toward its own condition. *Berserker* requires *Strength >= 7* and gives -2 Strength, so the player can pick it at 7. It stays on once the game starts.
 - Two traits can't open each other. If each needs the other's +3, neither opens from 4.
 - Taking away a pick turns off the traits it opened, and the dialog names them.
@@ -569,7 +590,7 @@ To give a global trait or group to one entity, drag it onto the entity's node. I
 ### Entity Traits and Stats
 <!-- keywords: monster trait raises city stat, trait changes global stat, unplayed entity changes a world stat, global row, rampage, stat row on npc trait, same id as global stat -->
 
-An entity's traits change the entity's own stats: Min, Max, Starting Value, Regen and Stat Availability. Its links do the same. A *Hardy* trait on Bram raises Bram's Vigor.
+An entity's traits change the entity's own stats: Value, Min, Max, Regen and Stat Availability. Its links do the same. A *Hardy* trait on Bram raises Bram's Vigor.
 
 A row can also name a global stat. The picker lists the entity's own stats first, then a **Global** group. Every entity gets that group, played or not. A row on a global stat changes it whoever you play. A *Rampage* trait on a monster can raise the city's Destruction.
 
