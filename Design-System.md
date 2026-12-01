@@ -782,6 +782,7 @@ Open `#dev?modal=designSystem&tab=icon-grid-picker`. The reference uses local st
 | Edit or order authored items | Use `SortableList`, `SortableRow`, and `EditorRow`; preserve selection, metadata, duplicate/delete controls, and the detail editor. Row actions are ghost icon buttons with no outline: a gray fill on hover, a red chip on Delete. A row with a chevron that is not a divider header draws the divider rule between its name and its meta. |
 | Show a group that only sorts records | Draw it as an organizing row, a short divider header: grip first, in line with the grips of the rows at its depth, then the chevron, a folder icon that is open while the group is unfolded, a small semibold uppercase muted label, a one-pixel rule, and a right-aligned count of its direct children, hidden at zero. It has no row actions. Its panel puts **Delete Group**, then **Duplicate** where the kind has one, at the left of the frozen footer. A selected row uses the standard selected styles, and the rule follows the selected foreground. Spread `organizingGroupRow` into the tree's row spec. A header that names an owner takes the same look (see below). A group that carries fields play or the AI reads, such as a Stat group, a Trait group or Blueprints, keeps the unmuted group row. |
 | Head the records an owner holds | Give the owner's row the divider header look, with the owner's own icon in place of the folder: set `heading: 'icon'` on its `EditorRow` or tree row spec. It keeps its right-end meta, selection and fold. The entity rows in the Stats and Traits trees and the owner rows in the Placeholders list use it. A header that sets prompt position, such as a Dictionary zone, keeps its own look. |
+| Group rows that never drag, beside rows that do | Pass `gripless: 'groups'` to `SortableTree`. Chevron rows then leave no grip slot, so their chevrons sit at the left edge, and the guides sit under the chevrons. The rows inside keep their grips. With `gripless: 'all'`, no row has a grip or a grip slot. The **Scripts** tab's **Turn** view uses `'groups'`, and its **Owners** view uses `'all'`. Open `#dev?modal=designSystem&tab=rich-lists` for **Gripless Group Rows**. |
 | Show which rows a group holds | A tree draws group guides: a one-pixel `border` line under each ancestor group's grip, beside every row in that group, ending in a short corner on the group's last row. A nested row's selection and hover fill start at its own indent, so the guides beside it stay unbroken; a top-level row fills its full width. `SortableTree` passes each row its `guides` from `treeGuides`. |
 | Fold or unfold a whole tree | Put `TreeCollapseAllButton` at the end of the list toolbar, after the filter field: an outlined icon button at the toolbar's 36px height, the size of **+**. It reads Collapse All while any group is open and Expand All once all are folded, and it stays the same size and place either way. A card list's header keeps the small ghost `CollapseAllButton`. |
 | Open settings for a whole list | Pin one `EditorRow` above the list, with no grip, no actions and a divider under it, through the List Editor adapter's `pinned` rows. It never drags, stays under any search, and shows when the list is empty. The Items tab's **Equipment Settings** uses it. |
@@ -863,6 +864,34 @@ The name after `allow` is one row of the table below. The text after the colon s
 | `migration-candidate` | New work only, never a backlog: a native pane that moves to `ScrollArea` once its behavior is checked |
 
 Remove the comment when the file holds no native scroller.
+
+## Standard: Button States
+
+**Purpose:** Every button shows the same rest, hover, pressed and open states, in every theme.
+
+| State | Look |
+| --- | --- |
+| Hover | Outline and ghost take `accent`. Filled variants fade to 90%. A delete takes the red chip. The change fades over 150 ms. |
+| Pressed | A 10% layer in the button's own text color, over the hover fill. It shows at once, with no fade. It lightens on dark themes and darkens on light ones. |
+| Open | A button that opens a menu or popover keeps the hover fill and the pressed layer while it is open. |
+| Focus | Keyboard focus only: a 2 px inset ring. |
+
+**When a button acts:**
+
+- 🖱️ **On release, by default.** A command runs when you press and release on the same button. Dragging off before the release cancels it. This is the Windows `ClickMode` default.
+- 📂 **Menus on press.** A button that opens a menu or pick list opens it on the mouse press, so press, drag to an item and release picks it. A second press closes it. Touch and the keyboard open it on click. A popover that holds a form or panel still opens on click.
+- ⏩ **Other press exceptions.** Repeat buttons, drag handles and canvases may act on press. Tabs and toggles may too.
+
+Pressed stacks on hover, so a filled button changes one more step when pressed. It also stacks on a gradient or image fill, such as the Main Menu's colored buttons. The 10% layer is the Material 3 pressed value.
+
+| Need | Component |
+| --- | --- |
+| The states | `buttonVariants` in [`button.tsx`](../src/components/ui/button.tsx). A variant sets `--state-layer` to its text color |
+| The `pressed` and `popup-open` variants | [`tailwind.config.js`](../tailwind.config.js) |
+| A popover pick list that opens on press | `pressOpen` on `PopoverTrigger` in [`popover.tsx`](../src/components/ui/popover.tsx); the release pick is in [`pressOpen.ts`](../src/lib/pressOpen.ts) |
+| A button that opens a bubble menu on press | `bubbleMenuButtonProps` in [`bubbleMenuOpen.ts`](../src/lib/bubbleMenuOpen.ts) |
+| A select | `Select` already opens on press |
+| The delete chip | `DESTRUCTIVE_ROW_ACTION_HOVER` in [`EditorRow.tsx`](../src/components/EditorRow.tsx) |
 
 ## Standard: Dialog Title Line
 
@@ -983,7 +1012,7 @@ The dictionary entry panel splits by cadence rather than height. The panel is no
 
 It is also the only one of these panels with two hosts. The World Editor holds its tab in the editor's per-panel slot; the library's dictionary editor has no such slot and holds it in modal state for as long as the modal is open.
 
-A tab name may repeat across panels, and may match a tab on the editor's own strip. The strip's own name keeps them apart: the trait panel's Stats tab and the editor's Stats tab both read as "Stats", and only "Trait Fields" says which strip you are on.
+A tab name may repeat across panels, and may match a tab on the editor's own strip. The strip's own name keeps them apart: the entity panel's Stats tab and the editor's Stats tab both read as "Stats", and only "Entity Fields" says which strip you are on.
 
 ### Production mapping
 
@@ -993,7 +1022,7 @@ A tab name may repeat across panels, and may match a tab on the editor's own str
 | Tab, list, and panel primitives | [`tabs.tsx`](../src/components/ui/tabs.tsx) |
 | Five-tab instance and its registry | `EntityManager` in [`EntityManager.tsx`](../src/managers/EntityManager.tsx) and [`entityPanelTabs.ts`](../src/views/entityPanelTabs.ts) |
 | Five-tab location instance and its registry | `LocationManager` in [`LocationManager.tsx`](../src/managers/LocationManager.tsx) and [`locationPanelTabs.ts`](../src/views/locationPanelTabs.ts) |
-| Instance whose tab name the editor also uses | `TraitManager` in [`TraitManager.tsx`](../src/managers/TraitManager.tsx) and [`traitPanelTabs.ts`](../src/views/traitPanelTabs.ts) |
+| Six-tab trait instance and its registry | `TraitManager` in [`TraitManager.tsx`](../src/managers/TraitManager.tsx) and [`traitPanelTabs.ts`](../src/views/traitPanelTabs.ts) |
 | Instance that drops its strip in Simple mode | `StatManager` in [`StatManager.tsx`](../src/managers/StatManager.tsx) and [`statPanelTabs.ts`](../src/views/statPanelTabs.ts) |
 | Two-tab instance, mounted by two hosts | `DictionaryManager` in [`DictionaryManager.tsx`](../src/managers/DictionaryManager.tsx) and [`dictionaryPanelTabs.ts`](../src/views/dictionaryPanelTabs.ts) |
 | Its second host | `DictionaryEditorModal` in [`DictionaryEditorModal.tsx`](../src/components/modals/DictionaryEditorModal.tsx) |
@@ -1028,7 +1057,7 @@ The live reference renders four of the five production strips against their own 
 ### Writing review
 
 - Tab names come from the four production registries, so the reference and the editor cannot drift. Reuse does not certify those names as fully ASD-STE100 compliant.
-- **Unverified:** the section headings "Six Tabs" (entity), "Five Tabs" (location), "A Tab Name the Editor Also Uses", and "Two Tabs, Two Hosts", and the four `Meta` lines, have terminology review only; vocabulary and grammar evidence is not recorded.
+- **Unverified:** the section headings "Six Tabs" (entity), "Five Tabs" (location), "The Trait Panel", and "Two Tabs, Two Hosts", and the four `Meta` lines, have terminology review only; vocabulary and grammar evidence is not recorded.
 - **Unverified:** the entity bodies for Traits and Openings, "The entity's own traits and groups, each one opening on the editor's Traits tab" and "The entity's openings, drawn when a player starts at one of its locations", and the location body for Openings, "The location's openings, drawn when a game starts at this location", have terminology review against the production tab contents only; vocabulary and grammar evidence is not recorded.
 
 ## Pattern: Sections Bar
@@ -1782,6 +1811,7 @@ This pattern differs from two others on purpose. Its entity list sits inside the
 - 📍 **Location levels.** A location list follows the location tree the same way. A location with a pickable location below it opens its level, with a chevron. Every other row is a plain pick.
 - ➕ **Add to row.** When the location that opened a level can be picked too, the level starts with **Add to <name>**, a plus icon and a divider under it. Without it, a location with pickable children could never be picked.
 - 🚫 **Empty drill-in.** A menu row that opens a list with nothing to pick stays visible and disabled.
+- 📜 **Add Script owners.** The Scripts tab's Stat and Trait lists show the world's own records first. A divider follows, then the entities with records of their own. An entity row carries the entity icon and opens its records.
 - Rows use the menu's row size and padding. Long names wrap. The list scrolls inside the popover when it outgrows the space.
 
 | Instance | Where | After a pick |
@@ -1962,18 +1992,20 @@ Open `#dev?modal=designSystem&tab=routine-sentences` for a Stay, a locked row, a
 **Purpose:** Read and edit Modifier rows as plain sentences, such as *While equipped, modify Vigor by +2.*
 
 - 📝 **One row, one sentence.** Stat: *modify Vigor by +2*, with *Min*, *Max* or *Regen* after the stat when the row moves that part. Trait: *give Brave*. Apply Effect: *apply Poison at full power* or *at power 2*. Body: *set the Body to Wolf*.
-- ⏱️ **Duration.** A row that acts once ends with *for 1 hour*, *for an instant*, *for the Effect's duration* or *permanently*.
-- 🔗 **Tokens.** Each part is a Sentence Token whose popover holds that part's field control. The amount token edits the part of the stat and the amount together. An unset part reads as its noun: *a stat*, *a trait*, *an Effect*, *a Body*.
+- ⏱️ **Duration.** A row that acts once ends with *for 1 hour*, *for an instant*, *for the Effect's duration*, *permanently* (a plain row's Permanent) or *until removed* (an Effect's Until Removed).
+- 🔗 **Tokens.** Each part is a Sentence Token whose popover holds that part's field control. The stat token edits the stat and its part (Min, Max, Regen), since it shows both; the amount token edits only the number. An unset part reads as its noun: *a stat*, *a trait*, *an Effect*, *a Body*.
 - 🧭 **When lead.** On an item, a When token starts the sentence and lowercases the verb. Picking another When moves the row to the end of that When. A row moved to a When that acts all the time loses its duration. A Body row can't move to a When that already has one; that When reads *Has a Body*.
 - 🗂️ **Groups.** Rows sort by When (**While Equipped**, **While Owned**, **On First Obtain**, **After Use**), with space between groups and no header or divider. An empty list reads *No modifiers yet*.
 - ➕ **Add a modifier….** A muted token ends the list. On an item it opens the Whens with their hints, then the kinds behind a Back row. **Add Effect** waits for an Effect and says *No Effects yet*, with a link to the Effects tab. **Add Body** shows only in a world with a Body and says *Has a Body* once that When has one. Without Whens the kinds open directly.
 - 🗑️ **Delete.** A Quiet Trash Button ends each sentence.
+- 🎚️ **One kind.** An Option value's Stat Changes hold stat rows only, so **Add a modifier…** adds one on a click, with no menu. Its stat token names an entity's stat with the owner (*Wolf: Health*), and **Starting Value** is the unnamed part, as Value is on an item.
 
 | Need | Component |
 | --- | --- |
 | One row as a sentence | `ModifierSentence` in [`ModifierSentence.tsx`](../src/managers/ModifierSentence.tsx) |
 | Add a modifier… and its menu | `AddModifierMenu` in [`AddModifierMenu.tsx`](../src/managers/AddModifierMenu.tsx) |
 | An item's list | `ItemModifiersField` in [`ItemModifiersField.tsx`](../src/managers/ItemModifiersField.tsx) |
+| A trait's list | `TraitModifiersField` in [`TraitModifiersField.tsx`](../src/managers/TraitModifiersField.tsx) |
 | A fixed world for a host with none | `ModifierWorldContext` in [`modifierWorld.tsx`](../src/managers/modifierWorld.tsx) |
 | Isolated reference | [`ModifierSentencesReference.tsx`](../src/components/design-system/ModifierSentencesReference.tsx) |
 
@@ -2287,7 +2319,8 @@ The name says what the item is, such as **Supporter world**. The tooltip follows
 ### Composition
 
 - 🏷️ **Label and select.** The label reads **Preset**. The select lists the presets, then a separator, then **Add New Preset…** as its last row. It has no Import row. A surface that picks the preset elsewhere, such as the Formaquestion **Endpoint** tab, shows a heading in place of the label and select.
-- 🔘 **Icons at `md` and up.** Each action is a ghost icon button with a tooltip. Destructive actions sit left of the select, with Delete outermost. File actions sit right of it. A panel that opens full screen ends the file actions with **View full screen**, which reads **Exit full screen** while the panel is full screen.
+- 🔘 **Icons at `md` and up.** Each action is a ghost icon button with a tooltip. Destructive actions sit left of the select, with Delete outermost. Delete's icon is red, and hover shows the red delete chip. File actions sit right of it. A panel that opens full screen ends the file actions with **View full screen**, which reads **Exit full screen** while the panel is full screen.
+- 📏 **One height.** The select, every icon button and the **Preset Actions** button are 40 px high. Icons are 16 px. The label is centered on the row.
 - ⋯ **One menu below `md`.** A single **Preset Actions** button holds every action. File actions come first, then a separator, then the destructive ones in red.
 - ✋ **Confirm first.** Reset and Delete open a confirm that names the preset. A surface whose Reset Undo or Cancel can revert, such as the Formaquestion **Mascot** tab, resets with no confirm. A surface can title its own confirm. Cancel returns focus to the icon, or to the **Preset Actions** button when the menu opened the confirm.
 - 🟢 **Badge.** An endpoint preset select shows whether its server answers, under the select. The row carries one dot, one line and **Recheck**.
@@ -2726,6 +2759,7 @@ The Selected step is sized for the widest label, so a new pick never changes the
 
 - 🧩 **Component.** `CollapsingToggleGroup` in [`collapsing-toggle-group.tsx`](../src/components/ui/collapsing-toggle-group.tsx), built on `ToggleGroup` at its `h-10` size. The production use is the main menu's top bar in [`MainMenu.tsx`](../src/views/MainMenu.tsx).
 - 📏 **Room, not viewport.** It fills its parent and folds by that width. It never takes less than its icons-only width, so it can't overlap the controls beside it.
+- ↔️ **Filled.** With `fill`, the segments share the parent's full width, as the tab strip's do. Use it when the control heads a list, such as the World Editor's **Scripts** tab views. A pick never moves or resizes a segment.
 - 💊 **One pill.** A single pill slides and resizes to the selected option. Labels open and close on the same 200 ms `cubic-bezier(0.2, 0, 0, 1)` as the Nav Rail. With reduced motion, both change at once.
 - 🎞️ **One motion.** Every strip takes its pill, label and width motion from [`segmentMotion.ts`](../src/components/ui/segmentMotion.ts). That curve is Material 3's Standard; Carbon, Fluent 2, Material 3 Emphasized Decelerate and spring curves were tried against it and lost.
 - 💬 **Tips.** An option that shows only its icon shows its name in a `Tip` on hover or focus. An option whose label shows has no tip.
@@ -2733,7 +2767,7 @@ The Selected step is sized for the widest label, so a new pick never changes the
 - 📱 **Mobile.** Below `md`, the main menu uses its bottom tab bar instead.
 - 🔊 **Name.** The group carries an `aria-label`. Each option keeps its label text, so a screen reader reads it when the label is folded.
 
-Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in a wide and a narrow cell, with local state.
+Open `#dev?modal=designSystem&tab=collapsing-segmented` for the library tabs in a wide and a narrow cell, and in a filled cell, with local state.
 
 ### In the main menu top bar
 
@@ -2869,7 +2903,7 @@ Open `#dev?modal=designSystem&tab=inventory-tab`, or `#dev?view=gameViewer&fixtu
 - 🖱️ **Hover and pin.** A mouse opens it on hover. While unpinned it lets the pointer through, so moving down the list opens each row's breakdown in turn, at once. A click or a tap pins it; a second click or a click outside closes it.
 - 🧬 **Trait sources.** Inside the trait's inline expansion: **From**, one line per source with its time left, then the trait's changes. A trait the player picked, or one that starts on, shows no **From**.
 - 🐺 **Body line.** One meta line above the figure, or above an entity's **Equipped** list: "Wolf Form · Moonlit Curse · 6 h left".
-- ⏳ **Effects tab.** Between Traits and Inventory. Each Effect is a trait-style row: its name, ×N for copies, the time left or **Permanent** at the end, and the description under it. A chevron expands the changes, summed over the copies, at the bottom. Rows start collapsed.
+- ⏳ **Effects tab.** Between Traits and Inventory. Each Effect is a trait-style row: its name, ×N for copies, the time left or **Until Removed** at the end, and the description under it. A chevron expands the changes, summed over the copies, at the bottom. Rows start collapsed.
 - 💬 **Callout.** A small bubble above the touched row's end: the source's name and the change, "Healing Tonic +12 Health". It lets the pointer through and fades after 4 seconds.
 
 ### Production mapping

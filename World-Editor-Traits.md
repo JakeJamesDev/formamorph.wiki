@@ -23,7 +23,7 @@ A trait is a fact about the player that doesn't change. Stats change all the tim
 4. Type the **Name**.
 5. Write one line in **AI-Facing Description**. Write a fact about the person, such as *"Flinches at open water"*, not a game rule.
 6. Optional: write a **Player-Facing Description**. The player reads it while choosing.
-7. Optional: to change a number too, open the **Stats** tab, select **Add Stat**, and pick the stat, the part to change and the number.
+7. Optional: to change a number too, open the **Modifiers** tab, select **Add a modifier…**, then **Add Stat**. Pick the stat, the part to change and the number.
 
 A new trait goes to the top level of the list. Drag it to put it in a group.
 
@@ -58,14 +58,14 @@ To remove a condition, select the **×** after it. To remove a whole row, select
 | **Name** | Always. The AI gets only the name when the AI-Facing Description is blank. |
 | **AI-Facing Description** | Yes. It tells the AI what the trait means. |
 | **Player-Facing Description** | **Never** |
-| Stat rows in **Changes**, **Stat Availability**, **Placeholder Pins** | **Never** |
+| Stat rows in **Modifiers**, **Placeholder Pins** | **Never** |
 
 A blank **AI-Facing Description** is fine for a name that explains itself, such as *Left-Handed*.
 
-> 💡 **The AI doesn't see Stat Changes.** It reads that the player is *Sickly*. It doesn't read that the trait cost 20 Vigor. The stat carries the number. So write the description as a fact the narrator can use: *"Flinches at open water"*, not *"-20 swimming"*.
+> 💡 **The AI doesn't see Modifiers.** It reads that the player is *Sickly*. It doesn't read that the trait cost 20 Vigor. The stat carries the number. So write the description as a fact the narrator can use: *"Flinches at open water"*, not *"-20 swimming"*.
 
 ## The Panel
-<!-- keywords: pins tab missing, scripts tab missing, stats tab missing, owned by line, details tab, five tabs -->
+<!-- keywords: pins tab missing, scripts tab missing, stats tab missing, modifiers tab missing, owned by line, details tab, six tabs -->
 <!-- route: worldEditorTrait.details -->
 
 Select a trait to open its panel.
@@ -74,7 +74,7 @@ Select a trait to open its panel.
 |---|---|---|
 | **Details** | **Name** and the two descriptions | Simple and Advanced |
 | **Availability** | **Mode**, **Starts**, **In Game** and [**Requires**](#requirements) | Simple and Advanced |
-| **Stats** | **Changes** ([stat](#stat-changes), [trait and Effect rows](#trait-and-effect-rows) and a [**Body**](#body) row) and **Stat Availability** in Advanced mode | Simple and Advanced |
+| **Modifiers** | [Stat](#stat-changes), [trait and Effect](#trait-and-effect-rows) and [**Body**](#body) rows | Simple and Advanced |
 | **Appearance** | [**Sliders**](#sliders) and [**Colors**](#colors) | Simple and Advanced |
 | **Pins** | **Placeholder Pins** | Advanced only |
 | **Scripts** | [Scripts](#scripts) | Advanced only |
@@ -110,7 +110,7 @@ A curse is an **Automatic** trait that requires the cursed item. The player pick
 
 ### Hidden traits
 
-Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry stat rows in **Changes**, and visible stat bars move with them.
+Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry stat rows in **Modifiers**, and visible stat bars move with them.
 
 - Its name shows only in tools for authors: the Prompt viewer and the **Test Bench**.
 - The requirement lines of other traits skip it, and skip **Not** conditions on it too.
@@ -124,11 +124,15 @@ Use a **Hidden** trait for a secret bonus or a hidden nature. It can carry stat 
 <!-- keywords: bonus, buff, debuff, modifier, penalty, extra hp, raise cap, boost, adds not sets -->
 <!-- route: worldEditorTrait.stats -->
 
-Each row changes one stat while the trait is active. A row has a stat, the part to change, and a number. Select **Add Stat** to add a row. Item rows use the same list.
+The **Modifiers** tab lists what the trait does as sentences, such as *Modify Vigor by +2.* Each underlined part opens its own editor. [Item rows](World-Editor-Items#modifiers) read the same way, with a When first.
+
+To add a row, select **Add a modifier…** at the end of the list, then pick **Add Stat**, **Add Trait**, **Add Effect** or **Add Body**.
+
+A stat row changes one stat while the trait is active. It has a stat, the part to change, and a number. A part other than **Value** shows after the stat's name, as in *Modify Vigor Max by +5.* The number's editor also picks the part.
 
 > ⚠️ **Each row adds to the stat. It doesn't set it.** `+20` on a stat at 50 gives 70, not 20.
 
-The AI never reads Stat Changes. It reads that you're *Sickly*, not that the trait costs you 20 Vigor. The change shows only in the stat's value.
+The AI never reads Modifiers. It reads that you're *Sickly*, not that the trait costs you 20 Vigor. The change shows only in the stat's value.
 
 | Part | Effect |
 |---|---|
@@ -144,12 +148,12 @@ On an entity's trait, the rows change that entity's own stats. The stat list sho
 ## Trait and Effect Rows
 <!-- keywords: trait gives trait, grant trait, trait applies effect, aura, curse holds effect, linked traits -->
 
-The **Changes** list also takes two more kinds of row:
+The list also takes two more kinds of row:
 
-| Button | The row | While the trait is active |
+| Pick | The row | While the trait is active |
 |---|---|---|
-| **Add Trait** | Picks a trait | The owner has that trait too. |
-| **Add Effect** | Picks an Effect and a **Power** | The owner has that Effect. **Power** multiplies its stat amounts. |
+| **Add Trait** | *Give Brave* | The owner has that trait too. |
+| **Add Effect** | *Apply Poison at full power* | The owner has that Effect. The power multiplies its stat amounts. |
 
 Both end when the trait ends, unless something else still gives them, such as an item or another trait.
 
@@ -160,12 +164,10 @@ Both end when the trait ends, unless something else still gives them, such as an
 
 On an entity's trait, the trait list shows that entity's traits. On a world trait, it shows every entity's traits, and the player gets the trait from the character they play.
 
-## Stat Availability
-<!-- keywords: unlock a meter, mana for mages, class specific bar, show bar only if, turn on gauge, conditional meter -->
+## Turn a Stat On with a Trait
+<!-- keywords: unlock a meter, mana for mages, class specific bar, show bar only if, turn on gauge, conditional meter, stat availability -->
 
-**Advanced mode only.** Select **Add Stat Availability** to add a row. Each row names a stat and picks **Enable** or **Disable**. The row overrides the stat's own [**Enabled** checkbox](World-Editor-Stats#availability) while the trait is active.
-
-A disabled stat isn't shown to the player or sent to the AI. Its Regen and scripts don't run.
+A stat decides when it's active, on its own panel. To show Mana only for a Mage, open the Mana stat and add an [**Enabled** row](World-Editor-Stats#availability) that checks the *Mage* trait.
 
 ## Body
 <!-- keywords: transformation, wolf form, change shape, equipment slots, lose slots, unequip on transform, curse body -->
@@ -173,7 +175,7 @@ A disabled stat isn't shown to the player or sent to the AI. Its Regen and scrip
 
 A Body row changes which equipment slots the trait's owner has while the trait is active. For example, a *Wolf Form* trait sets the Body to *Wolf*, which has no hand slots.
 
-- On the **Stats** tab, select **Add Body**, then pick a Body in the menu. **None** leaves no slots at all.
+- On the **Modifiers** tab, select **Add a modifier…**, then **Add Body**. Pick a Body in the sentence's last part. **None** leaves no slots at all.
 - A trait has one Body row. **Add Body** shows when the world has a Body.
 - A world trait changes the player. An entity's own trait changes that entity.
 - Items in a slot the new Body lacks come off and stay in the inventory. Where a slot holds fewer items, the item equipped last comes off first.
@@ -590,7 +592,7 @@ To give a global trait or group to one entity, drag it onto the entity's node. I
 ### Entity Traits and Stats
 <!-- keywords: monster trait raises city stat, trait changes global stat, unplayed entity changes a world stat, global row, rampage, stat row on npc trait, same id as global stat -->
 
-An entity's traits change the entity's own stats: Value, Min, Max, Regen and Stat Availability. Its links do the same. A *Hardy* trait on Bram raises Bram's Vigor.
+An entity's traits change the entity's own stats: Value, Min, Max and Regen. Its links do the same. A *Hardy* trait on Bram raises Bram's Vigor.
 
 A row can also name a global stat. The picker lists the entity's own stats first, then a **Global** group. Every entity gets that group, played or not. A row on a global stat changes it whoever you play. A *Rampage* trait on a monster can raise the city's Destruction.
 
@@ -625,7 +627,6 @@ It shows an error when:
 - A condition names a trait or group the world no longer has. The check reports each condition.
 - A [Visibility rule](World-Editor-Entities#visibility-rules) on an image names a trait or group the world no longer has, or a stat its owner doesn't have.
 - Requirements loop through a **Not** and can never settle. For example, *A* requires *B*, and *B* requires *not A*. Two traits that exclude each other, such as *A: not B* and *B: not A*, are fine.
-- A trait's **Stat Availability** names a stat that doesn't exist.
 - A group's **At Least** is above its **At Most**.
 - A group needs more picks than its traits can ever unlock.
 - A new game starts a group with fewer picks than its minimum. The defaults and active **Automatic** traits don't meet it.
