@@ -691,13 +691,13 @@ Each timing reads `location`, `following`, `waiting`, `action`, `held` and `pres
 | 🌅 **At Game Start** and **Before the AI** | As the turn began, before the player moves |
 | ✍️ **During AI Output**, and a Tool's script during the turn | After the player's move, once it is known: followers beside the player, the entities told to wait left behind. An entity the narration calls over is still where it was |
 | ✅ **After the AI**, and an item script that the turn's item changes fire | After the player's move and the followers, with each entity the narration calls over at the player's location |
-| 🎲 A re-roll of the turn's stats | Where they are now, after the turn ended |
+| 🎲 A re-roll of the turn's stats or choices | Where that timing's scripts read them during the turn |
 | ⏸️ Between turns | Where they are now |
 
 - **A move the narration describes is known only when the narration ends.** Until then, scripts read the entities as the turn began.
 - **After the AI scripts read the end of the turn.** Each entity is where its routine puts it when the turn ends, and `action` and `held` read that same time.
 - **A turn that begins with no current location is the exception.** After the AI scripts then read the entities, with their `action` and `held`, as the turn began.
-- **After the AI scripts' own writes come later.** Their entity writes, and a `clock.advance` they call, apply once the turn's item scripts run. A re-roll reads the result.
+- **After the AI scripts' own writes come later.** Their entity writes, and a `clock.advance` they call, apply once the turn's item scripts run. A re-roll reads the entities from before those writes, as the turn did.
 
 Which scripts read an entity write before the turn ends:
 
@@ -1275,6 +1275,7 @@ A bound that a stat writes applies at the written number, after that script's tr
 - **A switch applies to the scripts below it.** A script that an earlier script switched off is skipped. A script that an earlier script switched on runs if it is lower in the list.
 - **`previous` holds the start value.** In After the AI, it is the value at the start of the turn. In every other timing, it is the value when the timing began. `value` and `delta.actual` include earlier scripts' writes. `delta.ai` and `delta.regen` keep their meaning.
 - **During AI Output scripts read each other's writes on each sentence.** The writes still land with After the AI, and a stopped turn applies none.
+- **A stat re-roll applies the During AI Output writes again.** The save keeps the changes that the scripts and Tools made to stats, traits, placeholders, items and effects. The re-roll applies those changes before After the AI and doesn't run those scripts. A change that switches a trait or moves an item still runs the scripts for that event.
 - **A World Tool's writes come first.** On a re-roll, its saved writes apply before the list, and every script reads them.
 - **During AI Output scripts read an On Call Tool's writes.** When the AI calls a Tool during the reply, the Tool's writes apply at once, and scripts on later sentences read them. Item scripts and Currency payments read them too.
 - **A switch runs its When a Trait Switches scripts at once.** They run before the next script in the list, and the next script reads their result. A World Tool's switch does the same. Two scripts that switch one trait on and then off run these scripts twice, in that order.
@@ -1361,7 +1362,7 @@ An After the AI script can change the choices the player sees. Edit `turn.choice
 - **It is read-only at other timings.** Before the AI, At Game Start, During AI Output, When a Trait Switches, Tools and runs between turns read the list. A change there is ignored and reported. With the player's choices off, a change is ignored too.
 - **A stats re-roll starts again.** It runs the scripts on the AI's own choices. Edits never add up. The save keeps both lists.
 - **Regenerate Choices runs the scripts again.** They read the new list and the AI's stat changes for the turn. Only their choice edits apply. The new list shows once they finish.
-- **Regenerate Choices reads items as the turn did.** The scripts read the items from Before the AI, On Call Tools and the story's item changes. They don't read an item that a During AI Output script wrote.
+- **Regenerate Choices reads items as the turn did.** The scripts read the items from Before the AI, On Call Tools, During AI Output and the story's item changes. The save keeps the During AI Output changes, so those scripts don't run again.
 - **A `player` call shows nothing on that run.** `tell`, `toast` and `show` show nothing, `confirm` answers `false`, `ask` answers `null` (`[]` with `multiple`), and `input` answers `""`. The script runs on.
 
 ```js
@@ -1580,7 +1581,7 @@ if (traits.Betrayed.enabled) entities.Mira.diary("I trusted them, and they sold 
 
 A script's move, advance or discovery wins over the AI's answer for the same turn. Memory and diary lines are the exception. They join the AI's summary and diary entries. With no script write, the AI's answer applies.
 
-Like every script write, each one belongs to its turn. A regenerate or a stopped turn discards it. A stat re-roll keeps the turn's location, time, scene entities, memories and diary lines.
+Like every script write, each one belongs to its turn. A regenerate or a stopped turn discards it. A stat re-roll keeps the turn's location, time and scene entities. It makes the memories, named memories, appended lines, diary lines and `meet()` calls again from the new stats. A memory that the player edited or deleted stays as it is. A `pin()`, `forget()`, `edit()` or `remove()` on an unnamed memory is undone first, then made again.
 
 ### Examples
 <!-- keywords: sample scripts, cookbook, survival needs, decay over time, combat math, rng, randomness same number, soft cap, copy paste ideas -->

@@ -82,6 +82,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 - **🛠️ Developer tooling**
   - **A dev route previews the stat breakdown, trait sources, Body line, Effects tab and callout on fixture data.** `#dev?modal=modifierDisplay&tab=<state>` shows the player and an entity side by side, before the panels read real Modifiers.
   - **`narration-layout-probe.mjs` measures whether moving the changing scene blocks after history costs narration quality.** It replays captured requests in three layouts and reports the shared prefix between turns, reply metrics, and blind pairs for judging.
+  - **`memory-story-probe.cli.ts` measures what choosing memories costs a 50-turn story.** It compares keeping every memory with the shipped memory selection, one turn or four at a time, on facts recalled, dialogue and tokens. The milestone selection probe also compares batch sizes and prompts, on a second story set.
   - **A new prompt probe measures whether the story AI mentions a timed item boost, such as a potion, later on.** It compares the Effects line against a run without it and against a named Effect, and counts any hours or amounts that leak.
   - **An App-shell test harness renders the whole app on the main menu.** Tests move between screens, send surface requests and the back button, count main-menu renders, and read service call records.
 
@@ -112,6 +113,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Community Creations keeps its cards in place while its window zooms closed.** While the catalog loads or refreshes, a full page of full-size placeholder cards shows instead of four. The page buttons and each card's tags no longer shift the cards as they appear.
   - **In Game:**
     - **Regenerate Choices now runs a turn's After the AI World Tool calls again.** A script that reads a Tool's write edits the new choices as it edited the old ones.
+    - **Regenerate Stats and Regenerate Choices now match a turn whose After the AI script advanced the clock.** Scripts read the same hours as in the turn. Regenerate Stats also lands regen in the same order, and an Effect applied again keeps its end time.
+    - **Stopping Regenerate Stats puts the turn back exactly as it was.** Entity stats, traits, items, and stat bar changes could stay half undone, and a stopped Regenerate Stats could still finish over your next turn.
+    - **A stat re-roll now gives later scripts the choices an earlier script set.** Before, they read the AI's own choices. A re-roll now matches the first roll.
+    - **Regenerate Stats now matches a turn that switched a stat on or off.** It applies the regen and the starvation Health loss the turn had, and asks the AI about the same stats. Regenerate Choices gives its scripts the same regen and loss.
+    - **Stopping Regenerate Choices brings the turn's choices back at once.** Paging back could show the turn with no choices, and the stopped Regenerate Choices could put its old choices on your next turn.
+    - **Regenerate Stats now undoes a script's `edit()`, `remove()`, `pin()` and `forget()` on memories, then runs the script again.** A memory you changed stays as you left it. Regenerate Choices now shows scripts the memories and met characters from the turn's start. Turns saved earlier stay as they are.
+    - **Regenerate Stats now keeps the changes that During AI Output scripts made in the turn.** Before, their stat, trait, placeholder, item and effect changes disappeared. After the AI scripts now read those changes on Regenerate Choices. Turns from older saves re-roll as before.
+    - **Extra time from an After the AI script now applies regen and starvation to the same stats every time.** A stat that the turn switched on or off could count for the extra hours or not, depending on timing.
   - **Community Creations downloads now show their progress.** The progress bar fills as a world, entity or dictionary arrives.
   - **The desktop, Android and web builds of Formamorph are smaller.** 3.9.0 carried about 130 MB of bundled world art that the game never loads.
   - **macOS no longer says the Mac desktop app is damaged.** On first launch, open it from Privacy & Security in System Settings with Open Anyway.
@@ -126,6 +135,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The CUDA engine now installs on drives formatted as FAT32 or exFAT.** A File Explorer window open in the engine folders no longer stops the install either.
   - **Community downloads no longer stop while Formamorph is in the background.** A download that gets no data for 30 seconds now says so, in place of "The user aborted a request."
   - **The unread messages notice no longer repeats each time you return from a game.** It shows once per launch or sign-in. A new message that arrives during a game shows its notice when you're back on the main menu.
+  - **Regenerate Stats keeps the starvation Health loss the turn had.** A change to Hunger during the turn no longer adds or removes that loss. Regenerate Choices runs its scripts against the same loss.
+  - **A stat or choices re-roll shows scripts the location and entity positions that the turn showed them.** Before, a re-roll read where everyone stood when you re-rolled. A script that relied on that now reads the places from the turn itself.
+  - **A stat re-roll now updates the memories, diary lines and `meet()` calls of the turn's scripts.** They follow the new stats. Memories you edited or deleted stay as you left them. On older saves, turns that already hold script memories keep them.
 - **🛠️ Developer tooling**
   - **The release smoke browser tests pass again and ignore a developer's `.env.local` AI defaults.** The test servers blank every `VITE_DEFAULT_*`, so a personal endpoint no longer hides the Demo AI or reaches a run.
 
