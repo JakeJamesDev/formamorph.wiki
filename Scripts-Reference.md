@@ -1275,7 +1275,7 @@ A bound that a stat writes applies at the written number, after that script's tr
 - **A switch applies to the scripts below it.** A script that an earlier script switched off is skipped. A script that an earlier script switched on runs if it is lower in the list.
 - **`previous` holds the start value.** In After the AI, it is the value at the start of the turn. In every other timing, it is the value when the timing began. `value` and `delta.actual` include earlier scripts' writes. `delta.ai` and `delta.regen` keep their meaning.
 - **During AI Output scripts read each other's writes on each sentence.** The writes still land with After the AI, and a stopped turn applies none.
-- **A stat re-roll applies the During AI Output writes again.** The save keeps the changes that the scripts and Tools made to stats, traits, placeholders, items and effects. The re-roll applies those changes before After the AI and doesn't run those scripts. A change that switches a trait or moves an item still runs the scripts for that event.
+- **A stat re-roll applies the During AI Output writes again.** The save keeps the changes that the scripts and Tools made to stats, traits, placeholders, items, Effects and Bodies. The re-roll applies those changes before After the AI and doesn't run those scripts. A change that switches a trait or moves an item still runs the scripts for that event.
 - **A World Tool's writes come first.** On a re-roll, its saved writes apply before the list, and every script reads them.
 - **During AI Output scripts read an On Call Tool's writes.** When the AI calls a Tool during the reply, the Tool's writes apply at once, and scripts on later sentences read them. Item scripts and Currency payments read them too.
 - **A switch runs its When a Trait Switches scripts at once.** They run before the next script in the list, and the next script reads their result. A World Tool's switch does the same. Two scripts that switch one trait on and then off run these scripts twice, in that order.
@@ -1434,7 +1434,7 @@ const exit = location.exits[Math.floor(Math.random() * location.exits.length)];
 if (exit) location.move(exit.name);
 ```
 
-`location.move` moves the player into a [locked](World-Editor-Locations#unlocked) location too. To open a locked location to the player, set the [World Option](#world-options) its **Unlocked** rows read.
+`location.move` moves the player into a [locked](World-Editor-Locations#unlocked) location too. To open a locked location to the player, set the [World Option](#world-options) its **Unlocked** requirements read.
 
 `location` and its `exits` keep reading the location where the script started, even after `location.move` in the same script. The scripts below it read the new location, with its `present` and `exits`.
 
@@ -1581,7 +1581,13 @@ if (traits.Betrayed.enabled) entities.Mira.diary("I trusted them, and they sold 
 
 A script's move, advance or discovery wins over the AI's answer for the same turn. Memory and diary lines are the exception. They join the AI's summary and diary entries. With no script write, the AI's answer applies.
 
-Like every script write, each one belongs to its turn. A regenerate or a stopped turn discards it. A stat re-roll keeps the turn's location, time and scene entities. It makes the memories, named memories, appended lines, diary lines and `meet()` calls again from the new stats. A memory that the player edited or deleted stays as it is. A `pin()`, `forget()`, `edit()` or `remove()` on an unnamed memory is undone first, then made again.
+Like every script write, each one belongs to its turn. A regenerate or a stopped turn discards it.
+
+A stat re-roll treats them in three ways:
+
+- **Kept:** the turn's location, time and scene entities.
+- **Made again from the new stats:** memories, named memories, appended lines, diary lines and `meet()` calls. A `pin()`, `forget()`, `edit()` or `remove()` on an unnamed memory is undone first.
+- **Left alone:** a memory that the player edited or deleted.
 
 ### Examples
 <!-- keywords: sample scripts, cookbook, survival needs, decay over time, combat math, rng, randomness same number, soft cap, copy paste ideas -->

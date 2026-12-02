@@ -74,7 +74,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The Collapse All button beside a World Editor list's filter now matches the Add button's size, with an outline.** It still switches to Expand All when every group is folded.
   - **An expanded trait in the Traits tab lists its stat changes as "Max Strength +2", in green or red.** Regen changes read per hour, such as "Health -2 / h".
   - **Item, trait and Option value rows in the World Editor now read as sentences, such as "Modify Vigor by +2."** The item and trait tabs are now named Modifiers. Click a part of a sentence to edit it. On an item, **Add a modifier…** asks for the When first.
-  - **A stat in the World Editor can now have Enabled rows that keep it active while any row holds.** Find them under **Availability** in Advanced mode. A trait row can switch a stat on and off as the player gains and loses that trait.
+  - **A stat in the World Editor can now have Enabled requirements that keep it active while any is met.** Find them under **Availability** in Advanced mode. A trait row can switch a stat on and off as the player gains and loses that trait.
   - **Buttons now change color while you press them, and stay highlighted while their menu is open.** This works in every theme, on colored buttons too.
   - **Menus and pick lists now open on mouse press, so you can drag to a choice and release.** A second press closes them. Touch and keys still open them with a tap or Enter.
   - **Settings in a game shows Backup & Restore, which exits to the main menu before it opens.** The rows on the Data tab now appear wherever Settings opens.
@@ -90,7 +90,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **The Blueprints group's panel on the World Editor's Traits and Stats tabs now shows only its name.** Its descriptions, pick count and AI heading never reached play. Its name stays Blueprints, as on the Placeholders tab.
-  - **Stat Availability is gone from traits and Option values; each stat's Enabled rows now decide when it is active.** Worlds and character cards that used it, or a stat's On by Default box, open with those settings as Enabled rows. A stat link can override Enabled for its entity.
+  - **Stat Availability is gone from traits and Option values; each stat's Enabled requirements now decide when it is active.** Worlds and character cards that used it, or a stat's On by Default box, open with those settings as Enabled requirements. A stat link can override Enabled for its entity.
 
 #### 🔧 Fixed
 
@@ -113,14 +113,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Community Creations keeps its cards in place while its window zooms closed.** While the catalog loads or refreshes, a full page of full-size placeholder cards shows instead of four. The page buttons and each card's tags no longer shift the cards as they appear.
   - **In Game:**
     - **Regenerate Choices now runs a turn's After the AI World Tool calls again.** A script that reads a Tool's write edits the new choices as it edited the old ones.
-    - **Regenerate Stats and Regenerate Choices now match a turn whose After the AI script advanced the clock.** Scripts read the same hours as in the turn. Regenerate Stats also lands regen in the same order, and an Effect applied again keeps its end time.
-    - **Stopping Regenerate Stats puts the turn back exactly as it was.** Entity stats, traits, items, and stat bar changes could stay half undone, and a stopped Regenerate Stats could still finish over your next turn.
+    - **Regenerate Stats and Regenerate Choices now match a turn whose After the AI script advanced the clock.** Scripts read the same hours, and regen lands in the same order. Extra time from such a script now applies regen and starvation to the same stats every time.
+    - **Stopping Regenerate Stats or Regenerate Choices puts the turn back as it was.** Stats, traits, items, stat bar changes and choices could stay half undone, and either one could still finish over your next turn.
     - **A stat re-roll now gives later scripts the choices an earlier script set.** Before, they read the AI's own choices. A re-roll now matches the first roll.
-    - **Regenerate Stats now matches a turn that switched a stat on or off.** It applies the regen and the starvation Health loss the turn had, and asks the AI about the same stats. Regenerate Choices gives its scripts the same regen and loss.
-    - **Stopping Regenerate Choices brings the turn's choices back at once.** Paging back could show the turn with no choices, and the stopped Regenerate Choices could put its old choices on your next turn.
-    - **Regenerate Stats now undoes a script's `edit()`, `remove()`, `pin()` and `forget()` on memories, then runs the script again.** A memory you changed stays as you left it. Regenerate Choices now shows scripts the memories and met characters from the turn's start. Turns saved earlier stay as they are.
-    - **Regenerate Stats now keeps the changes that During AI Output scripts made in the turn.** Before, their stat, trait, placeholder, item and effect changes disappeared. After the AI scripts now read those changes on Regenerate Choices. Turns from older saves re-roll as before.
-    - **Extra time from an After the AI script now applies regen and starvation to the same stats every time.** A stat that the turn switched on or off could count for the extra hours or not, depending on timing.
+    - **Regenerate Stats now matches a turn that switched a stat on or off or changed Hunger.** It applies the regen, starvation Health loss and payments the turn had, and asks the AI about the same stats. Scripts that run on Regenerate Choices see the same.
+    - **Regenerate Stats now makes the memories of a turn's scripts again.** Pins, diary lines and `meet()`, `edit()`, `remove()` and `forget()` calls follow the new stats. A memory you changed stays as you left it. Turns saved earlier keep theirs.
+    - **Regenerate Stats now keeps what During AI Output scripts and On Call World Tools changed in the turn.** Before, an output script's stat, trait, placeholder and item changes disappeared, and so did an Effect or Body that either one set. Scripts on Regenerate Choices read them. Older saves re-roll as before.
+    - **Regenerate Stats keeps the turn's value for a World Option that a script switches each turn.** Regenerate Stats and Regenerate Choices give scripts the World Options the turn had. An Option you changed after the turn goes back when you regenerate the stats.
+    - **A stat or choices re-roll shows scripts the location and entity positions that the turn showed them.** Before, a re-roll read where everyone stood when you re-rolled. A script that relied on that now reads the places from the turn itself.
   - **Community Creations downloads now show their progress.** The progress bar fills as a world, entity or dictionary arrives.
   - **The desktop, Android and web builds of Formamorph are smaller.** 3.9.0 carried about 130 MB of bundled world art that the game never loads.
   - **macOS no longer says the Mac desktop app is damaged.** On first launch, open it from Privacy & Security in System Settings with Open Anyway.
@@ -135,9 +135,6 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The CUDA engine now installs on drives formatted as FAT32 or exFAT.** A File Explorer window open in the engine folders no longer stops the install either.
   - **Community downloads no longer stop while Formamorph is in the background.** A download that gets no data for 30 seconds now says so, in place of "The user aborted a request."
   - **The unread messages notice no longer repeats each time you return from a game.** It shows once per launch or sign-in. A new message that arrives during a game shows its notice when you're back on the main menu.
-  - **Regenerate Stats keeps the starvation Health loss the turn had.** A change to Hunger during the turn no longer adds or removes that loss. Regenerate Choices runs its scripts against the same loss.
-  - **A stat or choices re-roll shows scripts the location and entity positions that the turn showed them.** Before, a re-roll read where everyone stood when you re-rolled. A script that relied on that now reads the places from the turn itself.
-  - **A stat re-roll now updates the memories, diary lines and `meet()` calls of the turn's scripts.** They follow the new stats. Memories you edited or deleted stay as you left them. On older saves, turns that already hold script memories keep them.
 - **🛠️ Developer tooling**
   - **The release smoke browser tests pass again and ignore a developer's `.env.local` AI defaults.** The test servers blank every `VITE_DEFAULT_*`, so a personal endpoint no longer hides the Demo AI or reaches a run.
 
@@ -257,10 +254,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **World Options:**
     - **Worlds can offer World Options at new game.** Authors add choices, switches and number sliders on the new Options tab; the player sets them above the traits, and choices and switches pin placeholder text.
     - **Players can change a World Option during play on a new World Options tab.** It lists the Options the author allows to change. A change applies at once and **Undo** reverses it.
-    - **Authors can switch an entity on and off during a game with its new Enabled rows.** Set them on the entity's Presence tab. While off, it's hidden from the player and the AI, and its stats, scripts and routine pause until it returns. Rows read each entity's starting traits, in the Test Bench too.
+    - **Authors can switch an entity on and off during a game with its new Enabled requirements.** Set them on the entity's Presence tab. While off, it's hidden from the player and the AI, and its stats, scripts and routine pause until it returns. Requirements read each entity's starting traits, in the Test Bench too.
     - **Traits and images can require a World Option, and scripts can change one.** A Requires row checks a Choice value, On or Off, or a Number. Scripts read and write `options`, and the Test Bench lets you pick each value. A default trait starts on when the Option's default meets its Requires.
-    - **Authors can switch a location and the locations inside it on and off during a game with Enabled rows.** Set them on the location's Presence tab. While off, it's gone from the map, the list and the AI, and no new game starts there.
-    - **Authors can lock a location with Unlocked rows, so the player can't travel in until a row holds.** Set them on the location's Presence tab. The map and the list show a lock and the reason. The AI never moves the player in; a script still can.
+    - **Authors can switch a location and the locations inside it on and off during a game with Enabled requirements.** Set them on the location's Presence tab. While off, it's gone from the map, the list and the AI, and no new game starts there.
+    - **Authors can lock a location with Unlocked requirements, so the player can't travel in until one is met.** Set them on the location's Presence tab. The map and the list show a lock and the reason. The AI never moves the player in; a script still can.
     - **Open Chat sets Reply Length, Style and Pacing as World Options.** They show at new game and change in the World Options tab. Old saves start on the defaults.
     - **Preset Options set several World Options in one click at new game.** Authors list the values each Preset value sets, and choose whether it resets the other Options or keeps them. The selected value shows while the setup still matches it.
     - **Preset Options can turn traits on or off and choose the persona and Starting Location at new game.** A value applies in one click even when your current picks would block it. A notice names what changed. Reset to Defaults keeps your persona and Starting Location unless it sets them.
