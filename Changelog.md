@@ -42,7 +42,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **An Effect can run a script each turn it lasts, once per copy, such as poison that hurts over time.** Add it under **Scripts** on the Effect. The script reads the story minutes the turn took, so a long rest runs it once for the whole rest.
     - **A world's timed After Use item rows now become Effects named after the item.** Saved games keep their running boosts. An Effect from a hidden or unidentified item keeps that item's hidden or unidentified name.
     - **Items and traits now share one list of stat, trait and Effect rows.** An item's Modifiers tab groups them by When, and timed rows run beside earlier uses. A trait's Modifiers tab holds the same rows while the trait is active. Worlds and saves convert on load.
-    - **Items and Effects can set a Body, as traits do, and the newest Body wins.** Add a Body row on an item's Modifiers tab or an Effect's Changes tab. A trait's Body row moves to its Modifiers tab. Worlds and saves convert on load.
+    - **Items and Effects can set a Body, as traits do, and the newest Body wins.** Add a Body row on an item's or an Effect's Modifiers tab. A trait's Body row moves to its Modifiers tab. Worlds and saves convert on load.
     - **Effects now have their own tab between Traits and Inventory, and Inventory lists only items.** Expand an Effect to see what it changes. A companion's popup lists its Effects too. When an item, an Effect or a script changes a stat, a bubble over that stat names the cause.
     - **Hover or tap a stat in the Stats tab to see what changes it, with each amount and time left.** Expanding a trait shows what gives it, and the Inventory tab names what set your Body. Before a game, Option lists show each change once, with its characters.
     - **The AI that writes the story now hears about the Effects you and the entities in the scene are under.** It gets their time left but no numbers, including timed item boosts such as a potion. Yours come with each action. Uncheck Tell the AI to keep an Effect out.
@@ -57,6 +57,11 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The preset Delete button in Settings and Formaquestion now has a red icon and turns red on hover.**
   - **World Editor Help:**
     - **Requirement fields in the World Editor now say what no requirements means, such as Always on or Never locked.** The paragraphs moved behind an ⓘ beside the label. An inner location reads Follows and the name of the location it depends on.
+    - **A location's Locked Text is now disabled in the World Editor until an Unlocked requirement can lock that location.** A requirement on a location above it counts. Text you already wrote stays and can still be edited.
+    - **Item, Effect, placeholder and dictionary panels in the World Editor show their fields without help paragraphs.** Detail is behind the **ⓘ** beside a field. Some blank fields show what blank means, such as *Unlimited* for **Uses**.
+    - **Entity, location, stat and trait panels in the World Editor put field details behind an ⓘ.** **Placement**, **On Map**, **Known In** and **Can Also Go** each explain every choice there. A trait's **Availability** shows one short line for its **Mode**.
+    - **The Scripts, Tools, Options and Openings tabs in the World Editor no longer open with paragraphs of help.** The detail is behind an ⓘ, and script help is in the ? beside Scripts, which now explains every timing and the tab's four views.
+    - **The World Editor's Overview tab, Test Bench, stat Preview and Code Templates put their help behind an ⓘ.** **Starting Persona**, **Weather**, **Readme** and **Custom Prompts** each explain themselves there.
   - **Find All Uses now lists the lines in item and Effect scripts, and a click opens that script.** An item's row opens its Scripts tab. An Effect's row opens that Effect's Scripts tab.
   - **Each script's Test Code now has its own Test Opening, below the Test Code button.** It shows when the script uses `opening`. A pick there changes no other script or the Test Bench, and the result names the Opening it ran as.
   - **Daily Check-In now sends your device language and AI Language choice.** The AI Language goes as a listed language or "other," never your typed words. Turning the switch off stops the whole send.
@@ -75,7 +80,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **World Editor and Library row buttons lose their outlines, and rows that hold others draw a line after their name.** Buttons still fill on hover, and Delete still turns red.
   - **The Collapse All button beside a World Editor list's filter now matches the Add button's size, with an outline.** It still switches to Expand All when every group is folded.
   - **An expanded trait in the Traits tab lists its stat changes as "Max Strength +2", in green or red.** Regen changes read per hour, such as "Health -2 / h".
-  - **Item, trait and Option value rows in the World Editor now read as sentences, such as "Modify Vigor by +2."** The item and trait tabs are now named Modifiers. Click a part of a sentence to edit it. On an item, **Add a modifier…** asks for the When first.
+  - **Item, trait, Effect and Option value rows in the World Editor read as sentences, such as "Modify Vigor by +2."** The item, trait and Effect tabs are now named Modifiers. Click a part of a sentence to edit it. On an item, **Add a modifier…** asks for the When first.
   - **A stat in the World Editor can now have Enabled requirements that keep it active while any is met.** Find them under **Availability** in Advanced mode. A trait row can switch a stat on and off as the player gains and loses that trait.
   - **Buttons now change color while you press them, and stay highlighted while their menu is open.** This works in every theme, on colored buttons too.
   - **Menus and pick lists now open on mouse press, so you can drag to a choice and release.** A second press closes them. Touch and keys still open them with a tap or Enter.
@@ -87,6 +92,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **`memory-story-probe.cli.ts` measures what choosing memories costs a 50-turn story.** It compares keeping every memory with the shipped memory selection, one turn or four at a time, on facts recalled, dialogue and tokens. The milestone selection probe also compares batch sizes and prompts, on a second story set.
   - **A new prompt probe measures whether the story AI mentions a timed item boost, such as a potion, later on.** It compares the Effects line against a run without it and against a named Effect, and counts any hours or amounts that leak.
   - **An App-shell test harness renders the whole app on the main menu.** Tests move between screens, send surface requests and the back button, count main-menu renders, and read service call records.
+  - **World files store an Option value's stat changes as Modifier rows, like those of items, traits and Effects.** A world from 3.9.0 or earlier converts when you open or import it, and plays the same.
 
 #### ➖ Removed
 
@@ -107,6 +113,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Typing in World Editor fields is faster on large worlds.** The main menu behind the editor no longer redraws on each keystroke.
     - **The World Editor opens and closes without a pause on worlds with many Layered Images.** The Test Bench now reads image sizes in the background, so the main menu responds at once after you close the editor.
     - **A Community Creations link opened from the World Editor asks about unsaved changes before the editor closes.** The age check comes first, so declining it keeps the editor open.
+    - **A checked Custom Prompt with no text now reads Default in the World Editor.** Its row said Custom, though the game uses the player's own prompt there.
+    - **The import dialog in the World Editor no longer shifts when you check Link through my library.** It moved on narrow screens, where the line under the checkbox wraps.
   - **Avatars:**
     - **Character Customization now shows pop-up messages.** If an Avatar can't be saved, you see the error and its details.
     - **Avatar Customization zooms open and closed over the main menu, as the World Editor does.** Opened from Help's **Take Me There**, **Finalize Avatar** now sets your Default Avatar and returns you to the menu instead of starting a game.

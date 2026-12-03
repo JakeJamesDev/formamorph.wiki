@@ -59,7 +59,7 @@ A user who steps through choices clicks again where the last choice was. If a se
 | Checkbox plus description | `CheckRow` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
 | Segmented desktop / select mobile | `OptionSwitcher` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
 | Slider plus current value | `ValueSlider` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
-| Optional detail | `HintInfo` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx) |
+| Optional detail | `HintInfo` in [`SettingsRows.tsx`](../src/components/SettingsRows.tsx); in an editor panel, `InfoLabel` in [`InfoLabel.tsx`](../src/components/editor/InfoLabel.tsx) sets it beside the field's label |
 | Inputs and choices | `Input`, `Checkbox`, `Slider`, `Select`, and `ToggleGroup` in [`src/components/ui`](../src/components/ui) |
 | Color | `ColorPicker` in [`color-picker.tsx`](../src/components/ui/color-picker.tsx); see [Pattern: Color Picker](#pattern-color-picker) |
 | Display tab body | `DisplaySettingsSection` in [`DisplaySettingsSection.tsx`](../src/components/modals/DisplaySettingsSection.tsx) |
@@ -971,6 +971,8 @@ A field has no help line by default: the label names it, and the control follows
 The [Writing Guide's help-line test](Writing-Guide) sets a line's wording and its 12-word cap. Warnings, refusals, errors, status and count lines, conditions an action requires, empty states and their calls to action, and choice hints inside menus and segmented options are not help lines; they stay in view.
 
 A field with a line reads top to bottom as label, `Hint`, control. The `HintInfo` goes beside the label, never under the control. A control never has a `Hint` after it, so a tall control never pushes its own explanation out of view. A line that varies by choice shows for every choice, at one height, or for none.
+
+A text field that waits for another control stays in place, disabled. `disabledReason` on `PlaceholderField` mutes the box and shows one line inside it that names the control to use first. The line is also the box's description. The box keeps its size, stays reachable by Tab, and never disables while focus is in the field: the box, its toolbar, its popups or its full screen window. Its Undo and Redo keep working.
 
 Two placements sit beside a control instead of above it:
 
@@ -2026,7 +2028,7 @@ Open `#dev?modal=designSystem&tab=routine-sentences` for a Stay, a locked row, a
 - 🔗 **Tokens.** Each part is a Sentence Token whose popover holds that part's field control. The stat token edits the stat and its part (Min, Max, Regen), since it shows both; the amount token edits only the number. An unset part reads as its noun: *a stat*, *a trait*, *an Effect*, *a Body*.
 - 🧭 **When lead.** On an item, a When token starts the sentence and lowercases the verb. Picking another When moves the row to the end of that When. A row moved to a When that acts all the time loses its duration. A Body row can't move to a When that already has one; that When reads *Has a Body*.
 - 🗂️ **Groups.** Rows sort by When (**While Equipped**, **While Owned**, **On First Obtain**, **After Use**), with space between groups and no header or divider. An empty list reads *No modifiers yet*.
-- ➕ **Add a modifier….** A muted token ends the list. On an item it opens the Whens with their hints, then the kinds behind a Back row. **Add Effect** waits for an Effect and says *No Effects yet*, with a link to the Effects tab. **Add Body** shows only in a world with a Body and says *Has a Body* once that When has one. Without Whens the kinds open directly.
+- ➕ **Add a modifier….** A muted token ends the list. On an item it opens the Whens with their hints, then the kinds behind a Back row. **Add Effect** waits for an Effect and says *No Effects yet*, with a link to the Effects tab. **Add Body** shows only in a world with a Body and says *Has a Body* once that When has one. Without Whens the kinds open directly. An Effect offers no **Add Effect**.
 - 🗑️ **Delete.** A Quiet Trash Button ends each sentence.
 - 🎚️ **One kind.** An Option value's Stat Changes hold stat rows only, so **Add a modifier…** adds one on a click, with no menu. Its stat token names an entity's stat with the owner (*Wolf: Health*), and **Starting Value** is the unnamed part, as Value is on an item.
 
@@ -2035,7 +2037,7 @@ Open `#dev?modal=designSystem&tab=routine-sentences` for a Stay, a locked row, a
 | One row as a sentence | `ModifierSentence` in [`ModifierSentence.tsx`](../src/managers/ModifierSentence.tsx) |
 | Add a modifier… and its menu | `AddModifierMenu` in [`AddModifierMenu.tsx`](../src/managers/AddModifierMenu.tsx) |
 | An item's list | `ItemModifiersField` in [`ItemModifiersField.tsx`](../src/managers/ItemModifiersField.tsx) |
-| A trait's list | `TraitModifiersField` in [`TraitModifiersField.tsx`](../src/managers/TraitModifiersField.tsx) |
+| A trait's or an Effect's list | `ModifiersField` in [`ModifiersField.tsx`](../src/managers/ModifiersField.tsx) |
 | A fixed world for a host with none | `ModifierWorldContext` in [`modifierWorld.tsx`](../src/managers/modifierWorld.tsx) |
 | Isolated reference | [`ModifierSentencesReference.tsx`](../src/components/design-system/ModifierSentencesReference.tsx) |
 
