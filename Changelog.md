@@ -55,6 +55,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Presets:**
     - **Preset buttons in Settings and Formaquestion now match the height of the preset list beside them.** The action icons and the Preset Actions button are 40 pixels tall, like the list.
     - **The preset Delete button in Settings and Formaquestion now has a red icon and turns red on hover.**
+  - **World Editor Help:**
+    - **Requirement fields in the World Editor now say what no requirements means, such as Always on or Never locked.** The paragraphs moved behind an ⓘ beside the label. An inner location reads Follows and the name of the location it depends on.
   - **Find All Uses now lists the lines in item and Effect scripts, and a click opens that script.** An item's row opens its Scripts tab. An Effect's row opens that Effect's Scripts tab.
   - **Each script's Test Code now has its own Test Opening, below the Test Code button.** It shows when the script uses `opening`. A pick there changes no other script or the Test Bench, and the result names the Opening it ran as.
   - **Daily Check-In now sends your device language and AI Language choice.** The AI Language goes as a listed language or "other," never your typed words. Turning the switch off stops the whole send.
@@ -115,6 +117,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Regenerate Choices now runs a turn's After the AI World Tool calls again.** A script that reads a Tool's write edits the new choices as it edited the old ones.
     - **Regenerate Stats and Regenerate Choices now match a turn whose After the AI script advanced the clock.** Scripts read the same hours, and regen lands in the same order. Extra time from such a script now applies regen and starvation to the same stats every time.
     - **Stopping Regenerate Stats or Regenerate Choices puts the turn back as it was.** Stats, traits, items, stat bar changes and choices could stay half undone, and either one could still finish over your next turn.
+    - **Loading a save while a turn runs now cancels that turn.** It could finish inside the loaded save, replacing its last turn and changing its stats, time and memories.
+    - **Stopping a turn whose results are being applied now keeps Send locked until they are in.** A slow script's results could overwrite your next turn, and memory lines from other scripts could be lost.
     - **A stat re-roll now gives later scripts the choices an earlier script set.** Before, they read the AI's own choices. A re-roll now matches the first roll.
     - **Regenerate Stats now matches a turn that switched a stat on or off or changed Hunger.** It applies the regen, starvation Health loss and payments the turn had, and asks the AI about the same stats. Scripts that run on Regenerate Choices see the same.
     - **Regenerate Stats now makes the memories of a turn's scripts again.** Pins, diary lines and `meet()`, `edit()`, `remove()` and `forget()` calls follow the new stats. A memory you changed stays as you left it. Turns saved earlier keep theirs.
