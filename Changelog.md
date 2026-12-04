@@ -16,6 +16,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 #### ➕ Added
 
+- **👤 User-facing**
+  - **Dates, times and numbers in the app and on formamorph.ai now follow your device's region.** With English text on a device set to Germany, a date reads 4 Dec 2026 and a number reads 1.234,5.
 - **🛠️ Developer tooling**
   - **App text can now come from an English catalog with typed keys, in `src/i18n/`.** A misspelled key fails typecheck, and a catalog edit runs only the tests of the code that names a changed key. `src/i18n/README.md` shows how to add a string, a value and a plural.
   - **The formamorph.ai landing page is now built from `landing/template.html` and the landing catalog.** The deploy and the site's dev server build it, and visitors see the same page. `src/i18n/README.md` says how to change its text.
@@ -23,6 +25,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The formamorph.ai landing page's tour and hero text now comes from the landing catalog.** Visitors see the same English. `src/i18n/README.md` says how to add a line to those scripts.
   - **The desktop app's dialogs now take their text from the shell catalog, in the app's UI Language.** The unsaved-changes prompt is the first. `src/i18n/README.md` says how shell text differs from app text.
   - **`npm run lint` and the ticket gates now name hardcoded strings in areas whose text moved to the catalog.** No area is listed yet. `src/i18n/README.md` says how to add one and what the check cannot see.
+  - **The formamorph.ai account pages now take text from the site catalog, in the same UI Language as the app.** They load only the shared, site and error namespaces. `src/i18n/README.md` names them.
+  - **Server errors whose code is in the errors catalog now show the catalog sentence in the app and account site.** Other errors keep the server's English sentence. `src/i18n/README.md` says how to add a code.
 
 #### 🔧 Fixed
 
