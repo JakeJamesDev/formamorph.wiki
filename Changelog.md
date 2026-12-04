@@ -12,6 +12,29 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.10.0** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **You can now sign in with your email or your username.** The Login dialog and the Sign In page on formamorph.ai take either one in the same field.
+- **🛠️ Developer tooling**
+  - **A red test run now ends by naming each failed test and its first error line.** The list stops at 20 tests. Each slow-test list stops at 10 lines.
+  - **A repeated test gate in a ticket worktree skips the test files that passed and that the fix cannot reach.** The output counts the skipped files and names the tree they passed on.
+  - **`renderGameViewer` tests now play a turn without waiting for the narration reveal or the action row.** `realRevealTiming` brings back the app's own timing for a test about the reveal or the turn end.
+  - **Tests skip React's stack recording for each element, cutting World Editor test time by about a fifth.** `FORMAMORPH_ELEMENT_STACKS=1` turns the recording back on for a run that needs `captureOwnerStack()`.
+  - **`node scripts/patchKokoroModel.mjs` rebuilds the hosted Text to Speech model from the official file.** It rewrites one layer and prints the checksum of both files.
+
+#### 🔧 Fixed
+
+- **👤 User-facing**
+  - **Downloading or saving a dictionary, entity or Avatar no longer fails after the browser closes the library's storage.** Before, each try showed an error such as "Failed to download dictionary" until you reloaded the page. Safari was the browser that reported it.
+  - **Signing in no longer depends on capitals or stray spaces in your username.** Mobile keyboards also stop capitalizing and correcting names on the sign-in and register forms.
+  - **Text to Speech no longer plays garbled audio on some AMD graphics cards.** It now loads a corrected copy of the voice model. If you used Text to Speech before, the model downloads again one time, about 310 MB.
+- **🛠️ Developer tooling**
+  - **Dev servers, debug builds and Playwright runs no longer add to the live Active Installs and funnel totals.** Only production builds send the Daily Check-In and the funnel steps.
+  - **A build whose output folder is on another drive now keeps its source maps.** Before, it emptied `sourcemaps/` and then failed on the first map.
+
 ---
 
 <details>
@@ -63,7 +86,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Items and traits now share one list of stat, trait and Effect rows.** An item's Modifiers tab groups them by When, and timed rows run beside earlier uses. A trait's Modifiers tab holds the same rows while the trait is active. Worlds and saves convert on load.
     - **Items and Effects can set a Body, as traits do, and the newest Body wins.** Add a Body row on an item's or an Effect's Modifiers tab. A trait's Body row moves to its Modifiers tab. Worlds and saves convert on load.
     - **Hover or tap a stat in the Stats tab to see what changes it, with each amount and time left.** Expanding a trait shows what gives it, and the Inventory tab names what set your Body. Before a game, Option lists show each change once, with its characters.
-    - **An expanded trait in the Traits tab lists its stat changes as "Max Strength +2", in green or red.** Regen changes read per hour, such as "Health -2 / h".
+    - **An expanded trait in the Traits tab lists its stat changes as "Max Strength +2", in green or red.** Regen changes read in the stat's Regen unit, such as "Health -2 / h" or "Heat -5 / min".
+    - **A Regen row in the World Editor's Modifiers lists now sets its amount per minute, hour, day or week.** Click the amount to pick the unit. A row you turn to Regen starts on its stat's unit, and rows you already made stay per hour.
   - **Scripts Tab:**
     - **The World Editor's Scripts tab switches between Turn, Each Turn, Items and Owners views.** Owners groups scripts by what holds them: the world, a stat, trait, entity, Blueprint, item, Effect or Tool. The tab opens on the view you picked last.
     - **The World Editor's Scripts tab now lists and edits item, Effect and World Tool scripts.** Items shows each item timing by item, Each Turn lists Effects' scripts, and a World Tool's script is pinned at the top of its timing.
