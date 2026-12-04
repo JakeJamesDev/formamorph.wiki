@@ -12,6 +12,23 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.10.1** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **🛠️ Developer tooling**
+  - **App text can now come from an English catalog with typed keys, in `src/i18n/`.** A misspelled key fails typecheck, and a catalog edit runs only the tests of the code that names a changed key. `src/i18n/README.md` shows how to add a string, a value and a plural.
+  - **The formamorph.ai landing page is now built from `landing/template.html` and the landing catalog.** The deploy and the site's dev server build it, and visitors see the same page. `src/i18n/README.md` says how to change its text.
+  - **The app now picks a UI Language per device from a saved choice, the device's language list, then English.** It sets the page's `lang` and `dir`. `#dev?uiLanguage=qaa` switches a dev build to the test language. `src/i18n/README.md` has the rule.
+  - **The formamorph.ai landing page's tour and hero text now comes from the landing catalog.** Visitors see the same English. `src/i18n/README.md` says how to add a line to those scripts.
+  - **The desktop app's dialogs now take their text from the shell catalog, in the app's UI Language.** The unsaved-changes prompt is the first. `src/i18n/README.md` says how shell text differs from app text.
+  - **`npm run lint` and the ticket gates now name hardcoded strings in areas whose text moved to the catalog.** No area is listed yet. `src/i18n/README.md` says how to add one and what the check cannot see.
+
+#### 🔧 Fixed
+
+- **🛠️ Developer tooling**
+  - **`npm run gen-notices` now runs without a `NODE_ENV` setting.** Its builds use production mode, so they pass the bundled world check.
+
 ---
 
 <details>
