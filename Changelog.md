@@ -2,7 +2,7 @@
 
 All notable changes to Formamorph. This fork's first line is **2.0.0** — a full TypeScript rebuild of the upstream JavaScript app ([FieryLionite's Formamorph](https://fierylion.itch.io/formamorph), ~v1.2) — with feature parity as the baseline plus new features on top.
 
-> ✅ **3.0.0 – 3.10.0 are released** (collapsed below). Releases 2.0.0 – 2.19.x are in [Changelog-v2](Changelog-v2). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **3.10.0** — the latest released version.
+> ✅ **3.0.0 – 3.10.1 are released** (collapsed below). Releases 2.0.0 – 2.19.x are in [Changelog-v2](Changelog-v2). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **3.10.1** — the latest released version.
 
 Each release groups changes as **Major** / **Minor**, then **Added** / **Removed** / **Fixed**, and within those by audience: 👤 user-facing · 🛠️ developer tooling · ⚙️ backend. Where two or more additions touch the same feature, they sit together under that feature's name. Fixes sit under the part of the app they touch, such as **In Game** or **World Editor**.
 
@@ -10,7 +10,12 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 ## 🚧 In Progress
 
-_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.10.0** (just released below)._
+_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.10.1** (just released below)._
+
+---
+
+<details>
+<summary><strong>✅ 3.10.1 — Released 2026-12-04</strong> — sign in with your email or username — Text to Speech fixed on some AMD graphics cards — library downloads and saves recover in Safari (click to expand)</summary>
 
 ### Minor Changes
 
@@ -18,12 +23,15 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **You can now sign in with your email or your username.** The Login dialog and the Sign In page on formamorph.ai take either one in the same field.
+  - **Text to Speech now shows how much of its voice model has downloaded.** The first load shows the megabytes so far in place of a bar with no amount.
 - **🛠️ Developer tooling**
   - **A red test run now ends by naming each failed test and its first error line.** The list stops at 20 tests. Each slow-test list stops at 10 lines.
   - **A repeated test gate in a ticket worktree skips the test files that passed and that the fix cannot reach.** The output counts the skipped files and names the tree they passed on.
   - **`renderGameViewer` tests now play a turn without waiting for the narration reveal or the action row.** `realRevealTiming` brings back the app's own timing for a test about the reveal or the turn end.
   - **Tests skip React's stack recording for each element, cutting World Editor test time by about a fifth.** `FORMAMORPH_ELEMENT_STACKS=1` turns the recording back on for a run that needs `captureOwnerStack()`.
   - **`node scripts/patchKokoroModel.mjs` rebuilds the hosted Text to Speech model from the official file.** It rewrites one layer and prints the checksum of both files.
+- **⚙️ Backend**
+  - **A release whose last version number is above 0 needs no Release Summary.** The release workflow rejects one and builds the GitHub release notes from that version's changelog section.
 
 #### 🔧 Fixed
 
@@ -31,11 +39,12 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **Downloading or saving a dictionary, entity or Avatar no longer fails after the browser closes the library's storage.** Before, each try showed an error such as "Failed to download dictionary" until you reloaded the page. Safari was the browser that reported it.
   - **Signing in no longer depends on capitals or stray spaces in your username.** Mobile keyboards also stop capitalizing and correcting names on the sign-in and register forms.
   - **Text to Speech no longer plays garbled audio on some AMD graphics cards.** It now loads a corrected copy of the voice model. If you used Text to Speech before, the model downloads again one time, about 310 MB.
+  - **What's New stays closed after an update that only fixes bugs.** It still opens once if you skipped the release those fixes belong to.
 - **🛠️ Developer tooling**
   - **Dev servers, debug builds and Playwright runs no longer add to the live Active Installs and funnel totals.** Only production builds send the Daily Check-In and the funnel steps.
   - **A build whose output folder is on another drive now keeps its source maps.** Before, it emptied `sourcemaps/` and then failed on the first map.
 
----
+</details>
 
 <details>
 <summary><strong>✅ 3.10.0 — Released 2026-12-03</strong> — timed Effects on items and scripts — Modifiers read as sentences — newer content names the version it needs — a Scripts tab with four views — help behind an ⓘ in the World Editor (click to expand)</summary>
