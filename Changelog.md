@@ -18,7 +18,10 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **Dates, times and numbers in the app and on formamorph.ai now follow your device's region.** With English text on a device set to Germany, a date reads 4 Dec 2026 and a number reads 1.234,5.
+  - **Save counts and game time in Load Game now follow your device's region, so 1000 saves reads 1,000 saves.** On a device set to Germany it reads 1.000 saves. Password length messages follow it as well.
 - **🛠️ Developer tooling**
+  - **Translation Corrections:**
+    - **Each language's catalog now records which strings a person reviewed, and marks them for review when their English changes.** `node scripts/catalog/cli.mjs` reports the states, a summary per language and the snapshot body. `src/i18n/README.md` explains the status file.
   - **App text can now come from an English catalog with typed keys, in `src/i18n/`.** A misspelled key fails typecheck, and a catalog edit runs only the tests of the code that names a changed key. `src/i18n/README.md` shows how to add a string, a value and a plural.
   - **The formamorph.ai landing page is now built from `landing/template.html` and the landing catalog.** The deploy and the site's dev server build it, and visitors see the same page. `src/i18n/README.md` says how to change its text.
   - **The app now picks a UI Language per device from a saved choice, the device's language list, then English.** It sets the page's `lang` and `dir`. `#dev?uiLanguage=qaa` switches a dev build to the test language. `src/i18n/README.md` has the rule.
@@ -27,6 +30,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **`npm run lint` and the ticket gates now name hardcoded strings in areas whose text moved to the catalog.** No area is listed yet. `src/i18n/README.md` says how to add one and what the check cannot see.
   - **The formamorph.ai account pages now take text from the site catalog, in the same UI Language as the app.** They load only the shared, site and error namespaces. `src/i18n/README.md` names them.
   - **Server errors whose code is in the errors catalog now show the catalog sentence in the app and account site.** Other errors keep the server's English sentence. `src/i18n/README.md` says how to add a code.
+  - **The formamorph.ai landing page builder now writes one page per language, with English at the root.** Each new language gets its page under `/<language>/`, and the header follows the page's language. English visitors see the same page. `src/i18n/README.md` says how to add one.
 
 #### 🔧 Fixed
 
