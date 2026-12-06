@@ -3091,6 +3091,83 @@ Below `sm` the grid is one column, in the same order: each Major, then its pair.
 
 Open `#dev?modal=designSystem&tab=paired-tiles` for the 3.7.0 summary in both modes, or `#dev?modal=whatsNew` for the dialog. An emoji outside the icon map shows the default icon.
 
+## Pattern: Seasonal Overlay
+
+**Purpose:** Dress the main menu for a season, on top of the player's color theme. The theme stays; the scene takes its colors from it.
+
+> 📝 **Look picked in the Seasonal Menu prototype rounds.** It has no showcase tab: the main menu itself is the reference.
+
+**Density:** None of its own. The overlay changes no layout and takes no clicks.
+
+### Composition
+
+- 📅 **Schedule.** One pure function turns a date into the active season and its day values, or none. Nothing else reads dates.
+- 🪟 **Two layers.** Both are fixed, cover the window, and take no pointer events. They carry `data-season-layer`.
+  - **Back** renders before the menu with no z-index, so the menu's controls paint over it. The menu's root has no background.
+  - **Front** sits at z-30: over the menu's top bar (z-10), under screens and dialogs (z-50).
+- 🧭 **Where it shows.** The main menu only. The host lives beside the menu, not in it, and renders nothing while a screen such as the World Editor is fully open. It may show during the zoom.
+- 🔄 **Date.** The host reads the local date at mount and again when the window becomes visible.
+- ♿ **Motion.** The scene gets a motion flag, false with the operating system's reduced motion.
+- 🎄 **Christmas.** December 1 to 31. Snow depth is `min(day, 25) / 25`; presents show on December 25. The treeline is two rows of fir shadows along the bottom edge, tallest at the sides, in front of a glow in the primary color. The trees, the drifts and the presents share one scale: full size at a 1100×900 window, smaller below it, and up to 1.2× on a larger one.
+  - 🎄 **Feature tree.** One fir in the bottom-left corner of the back layer, at 1.25× the treeline's shade alpha so it reads darker. A string of lights winds down it side to side, and a star sits on top. It scales with the treeline; at 1440×900 the star's halo starts below the second row of world tiles. `featureTree()` owns its position, so other parts of the scene can stand at its foot.
+  - 💡 **Garland.** A string of lights along the top edge, in the front layer, drooping 5 px between stops about 190 px apart. It takes no clicks: a click on a top bar button under a bulb reaches the button.
+  - 🎁 **Presents.** On December 25, three boxes stand at the feature tree's foot: one left of the trunk, two right, each its own size. They paint after the feature tree and before the drifts, in the back layer. Each base sits a few px below the lowest snow under the box, so the drift covers its foot with no gap. With motion they rise with the drift while it settles. Boxes mix from the primary color (plain, toward the background, toward `--season-warm`), so no two read as one block; ribbons and bows are `--season-warm`.
+  - ✨ **Bulbs.** Bulbs alternate between the primary color and `--season-warm`; the star is `--season-warm`. Each has a halo, a second shape at 20% opacity, with no filter. With motion each fades between full and 30% over 2.8 s, starting at its own point in the cycle. Without motion they hold at full.
+
+### Snow
+
+- ❄️ **Falling snow.** About 90 flakes on one canvas in the front layer, fewer on a narrow window. Flakes fill with `--season-flake`.
+- 🏔️ **Drifts.** One in each bottom corner, on a canvas in the back layer, so the menu's corner buttons paint over them. One drift-shape function gives the snow height at a distance from the screen edge; the canvas and anything seated in the snow read it. Drifts shrink with a short or narrow window.
+- 🧢 **Caps.** A thin, uneven cap on the top edge of each surface that carries `data-season-cap`: the world tiles and the notice banner. A surface in a scroll list wears its cap only while its top edge is in view, and the cap never paints into space the list scrolled away.
+- 📏 **Depth.** Drifts and caps grow with the day's snow depth. Cap thickness is `2 + 8 × depth` px.
+- ⏳ **Settling.** With motion, a session starts at 55% of the day's depth and reaches it over a minute. The clock runs once per app session, so reopening the menu does not restart it. The still scene shows the full depth at once.
+- 🧊 **Still scene.** No flakes and no frame loop. Drifts redraw on mount and resize; caps also redraw once per batch of scrolls, layout changes and finished transitions.
+- 🔋 **Cost.** The frame loop runs only while the scene is mounted and the document is visible. Caps are measured when the layout may have moved, and per frame only while a surface slides in a transition. Drifts stop redrawing once settled.
+- 🎨 **Paint.** Drifts and caps fill with `--season-snow` and carry a soft black shadow at 30%, the scene's one fixed color besides the warm white. They have no edge line, so in light mode they stay faint against the page. The drifts redraw when the theme or the mode changes.
+
+### Colors
+
+Every scene color mixes from theme tokens, apart from the warm white of bulbs, star and ribbons. The tokens resolve on `[data-season-layer]`, so both layers read them.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--season-snow` | primary 10% into white | same |
+| `--season-flake` | primary 65% into foreground | `--season-snow` |
+| `--season-shade` | foreground 55% into primary | primary 14% into black |
+| `--season-shade-alpha` | 0.2 | 0.72 |
+| `--season-glow` | 0.3 | 0.16 |
+| `--season-warm` | `#ffd98a`, a fixed color | same |
+
+Firs fill with `--season-shade` at `--season-shade-alpha` (the back row at half). The glow is the primary color at `--season-glow`, fading to nothing upward.
+
+### Production mapping
+
+| Part | Code |
+|---|---|
+| Schedule | [`seasonSchedule.ts`](../src/lib/seasonSchedule.ts) |
+| Host and layers | [`SeasonalOverlay.tsx`](../src/components/seasonal/SeasonalOverlay.tsx) |
+| Christmas scene | [`ChristmasScene.tsx`](../src/components/seasonal/ChristmasScene.tsx) |
+| Fir shapes | [`firs.ts`](../src/components/seasonal/firs.ts) |
+| Feature tree and star positions, light strings | [`featureTree.ts`](../src/components/seasonal/featureTree.ts) |
+| Feature tree, garland, bulbs | [`Lights.tsx`](../src/components/seasonal/Lights.tsx) |
+| Falling snow, drifts, caps | [`Snow.tsx`](../src/components/seasonal/Snow.tsx) |
+| Presents and their seats in the drift | [`Presents.tsx`](../src/components/seasonal/Presents.tsx), [`presentSeats.ts`](../src/components/seasonal/presentSeats.ts) |
+| Drift shape, cap thickness, settling | [`snowDepth.ts`](../src/components/seasonal/snowDepth.ts) |
+| Color tokens | [`index.css`](../src/index.css) |
+
+A later season adds one member to the schedule's `ActiveSeason` type and one scene.
+
+### State reference
+
+Open `#dev?view=mainMenu&date=2026-12-18`. `date=` takes any local day as `YYYY-MM-DD`; an invalid value falls back to today.
+
+| Date | Menu shows |
+|---|---|
+| November 30, January 1 | No overlay |
+| December 1 to 24 | Christmas, snow depth by the day |
+| December 25 | Full depth, presents |
+| December 26 to 31 | Full depth, no presents |
+
 ## UI and prototype workflow
 
 The project `design-system` skill routes UI changes and prototypes here. Use the applicable named pattern and its production components, then inspect the result through the live reference. Agents verify established patterns themselves and report desktop/mobile states, theme/font inheritance, interaction results, and static evidence.

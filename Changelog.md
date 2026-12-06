@@ -12,6 +12,18 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.10.1** (just released below)._
 
+### Major Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **Christmas Main Menu:**
+    - **In December, fir trees now stand along the bottom of the main menu.** The trees and the glow behind them take their colors from your color theme. The rest of the year, the menu looks the same.
+    - **A new Seasonal Scenes setting in Display turns off the main menu's holiday scenes.** It is under Appearance.
+    - **A decorated tree with twinkling lights and a star now stands in the main menu's bottom-left corner in December.** A string of lights hangs along the top edge of the menu. The lights hold still when your system reduces motion.
+    - **Snow now falls on the main menu in December.** It piles up in the bottom corners and on top of your world tiles, a little deeper each day until Christmas. With reduced motion on, the snow lies still.
+    - **On December 25, three presents sit in the snow under the main menu's decorated tree.** Their colors come from your color theme.
+
 ### Minor Changes
 
 #### ➕ Added
@@ -47,8 +59,8 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Regenerate Stats and Regenerate Choices now give scripts the characters the turn started with.** Before, a character the turn's story introduced already showed in `entities`. A character you edited since keeps your edit, and one you deleted stays gone.
     - **After the AI scripts now see a placeholder value that a Before the AI script set in the same turn.** When the AI answered quickly, a dictionary entry, place name or item worth could show the value from before that change.
     - **Regenerate Stats and Regenerate Choices now show the script text the turn showed.** A choice a script built from a dictionary entry could show a placeholder value the script set later in that turn.
-  - **Library:**
-    - **Importing a character file now keeps each trait's Mode, scripts, Sliders and Colors.** A trait link also keeps its own scripts. Before, the import dropped them with no message.
+    - **Placeholders in a library entity or dictionary now show their values in saves from before 2.16.** Before, an entity you added when you entered the world, or a dictionary you picked, showed blank text where its placeholder was.
+  - **Importing a character card now keeps each trait's Mode, scripts, Sliders and Colors.** A trait link also keeps its own scripts. Before, the import dropped them with no message.
   - **The Test Bench's Check Scripts and Test Code now run scripts in the world play gives at turn one.** Scripts read each character's Body and the placeholder values the starting location sets. After the AI scripts read stats after the hour's regen, and an item unequips when an earlier script breaks its requirement.
 - **🛠️ Developer tooling**
   - **`npm run gen-notices` now runs without a `NODE_ENV` setting.** Its builds use production mode, so they pass the bundled world check.
