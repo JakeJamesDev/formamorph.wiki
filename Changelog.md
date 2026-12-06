@@ -21,12 +21,14 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **You can now correct Formamorph's English text and vote for other people's corrections.** Open Correct Text in the Feedback window, or go to formamorph.ai/translate. My Corrections shows whether each one was accepted. Your first correction asks you to accept the contributor agreement.
     - **Right-click a text in Load Game and choose Correct Text to correct it right there.** On a touch screen, press and hold the text. Vote for a correction someone already sent, or write your own.
     - **My Corrections now says when another text was accepted instead, and shows what you sent when a reviewer edited it.**
+    - **People who corrected Formamorph's text can now be named in the Credits, if they choose.** Turn on Show My Username in the Credits in My Corrections once a correction of yours is accepted. Names show per language in the Credits window and at formamorph.ai/translate/credits.
   - **Dates, times and numbers in the app and on formamorph.ai now follow your device's region.** With English text on a device set to Germany, a date reads 4 Dec 2026 and a number reads 1.234,5.
   - **Save counts and game time in Load Game now follow your device's region, so 1000 saves reads 1,000 saves.** On a device set to Germany it reads 1.000 saves. Password length messages follow it as well.
 - **🛠️ Developer tooling**
   - **Translation Corrections:**
     - **Each language's catalog now records which strings a person reviewed, and marks them for review when their English changes.** `node scripts/catalog/cli.mjs` reports the states, a summary per language and the snapshot body. `src/i18n/README.md` explains the status file.
     - **Accepted translation corrections now go into the catalogs with one export command before a release.** It writes a change report that names the tests of each changed English sentence. `upload` then sends the committed snapshot. `src/i18n/README.md` lists the release steps.
+    - **Strings with no translation can now be drafted before a release, and each exported change gets a back-translation.** `missing`, `draft` and `backtranslate` in `node scripts/catalog/cli.mjs` do it. `src/i18n/README.md` says how to open a language.
   - **App text can now come from an English catalog with typed keys, in `src/i18n/`.** A misspelled key fails typecheck, and a catalog edit runs only the tests of the code that names a changed key. `src/i18n/README.md` shows how to add a string, a value and a plural.
   - **The formamorph.ai landing page is now built from `landing/template.html` and the landing catalog.** The deploy and the site's dev server build it, and visitors see the same page. `src/i18n/README.md` says how to change its text.
   - **The app now picks a UI Language per device from a saved choice, the device's language list, then English.** It sets the page's `lang` and `dir`. `#dev?uiLanguage=qaa` switches a dev build to the test language. `src/i18n/README.md` has the rule.
@@ -40,8 +42,12 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 #### 🔧 Fixed
 
 - **👤 User-facing**
-  - **World Editor:**
-    - **The Test Bench's Check Scripts and Test Code now run scripts in the world play gives at turn one.** Scripts read each character's Body and the placeholder values the starting location sets. After the AI scripts read stats after the hour's regen, and an item unequips when an earlier script breaks its requirement.
+  - **In Game:**
+    - **Regenerate Stats and Regenerate Choices now give scripts the weather the turn started in.** A script that read `world.weather` saw the turn's new weather and could act differently. Each Turn scripts still read the new weather.
+    - **Regenerate Stats and Regenerate Choices now give scripts the characters the turn started with.** Before, a character the turn's story introduced already showed in `entities`. A character you edited since keeps your edit, and one you deleted stays gone.
+    - **After the AI scripts now see a placeholder value that a Before the AI script set in the same turn.** When the AI answered quickly, a dictionary entry, place name or item worth could show the value from before that change.
+    - **Regenerate Stats and Regenerate Choices now show the script text the turn showed.** A choice a script built from a dictionary entry could show a placeholder value the script set later in that turn.
+  - **The Test Bench's Check Scripts and Test Code now run scripts in the world play gives at turn one.** Scripts read each character's Body and the placeholder values the starting location sets. After the AI scripts read stats after the hour's regen, and an item unequips when an earlier script breaks its requirement.
 - **🛠️ Developer tooling**
   - **`npm run gen-notices` now runs without a `NODE_ENV` setting.** Its builds use production mode, so they pass the bundled world check.
 
