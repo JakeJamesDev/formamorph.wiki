@@ -3105,29 +3105,45 @@ Open `#dev?modal=designSystem&tab=paired-tiles` for the 3.7.0 summary in both mo
 - 🪟 **Two layers.** Both are fixed, cover the window, and take no pointer events. They carry `data-season-layer`.
   - **Back** renders before the menu with no z-index, so the menu's controls paint over it. The menu's root has no background.
   - **Front** sits at z-30: over the menu's top bar (z-10), under screens and dialogs (z-50).
-- 🧭 **Where it shows.** The main menu only. The host lives beside the menu, not in it, and renders nothing while a screen such as the World Editor is fully open. It may show during the zoom.
-- 🔄 **Date.** The host reads the local date at mount and again when the window becomes visible.
+- 🧭 **Where it shows.** The main menu only. The host wraps the menu, so the menu's surfaces can read whether caps are on, and it renders no layer while a screen such as the World Editor is fully open. It may show during the zoom.
+- 🔄 **Clock.** The host reads the local time at mount and again when the window becomes visible. On December 31, with motion, it wakes 60 s before midnight and ticks every 250 ms until midnight; without motion it wakes at midnight. Before that it reads the time again once a minute, so a computer that slept through midnight catches up. On January 1 no timer runs for the clock. It stops while a screen covers the menu, while the document is hidden, and at unmount, and reads the time again when it starts.
 - ♿ **Motion.** The scene gets a motion flag, false with the operating system's reduced motion.
-- 🎄 **Christmas.** December 1 to 31. Snow depth is `min(day, 25) / 25`; presents show on December 25. The treeline is two rows of fir shadows along the bottom edge, tallest at the sides, in front of a glow in the primary color. The trees, the drifts and the presents share one scale: full size at a 1100×900 window, smaller below it, and up to 1.2× on a larger one.
+- 🌲 **Winter base.** The treeline, the drifts, the caps and the falling snow, shared by every winter scene. The treeline is two rows of fir shadows along the bottom edge, tallest at the sides, in front of a glow in the primary color. The trees, the drifts, the presents and the year sign share one scale: full size at a 1100×900 window, smaller below it, and up to 1.2× on a larger one.
+- 🎄 **Christmas.** December 1 to 30. Snow depth is `min(day, 25) / 25`; presents show on December 25.
   - 🎄 **Feature tree.** One fir in the bottom-left corner of the back layer, at 1.25× the treeline's shade alpha so it reads darker. A string of lights winds down it side to side, and a star sits on top. It scales with the treeline; at 1440×900 the star's halo starts below the second row of world tiles. `featureTree()` owns its position, so other parts of the scene can stand at its foot.
   - 💡 **Garland.** A string of lights along the top edge, in the front layer, drooping 5 px between stops about 190 px apart. It takes no clicks: a click on a top bar button under a bulb reaches the button.
   - 🎁 **Presents.** On December 25, three boxes stand at the feature tree's foot: one left of the trunk, two right, each its own size. They paint after the feature tree and before the drifts, in the back layer. Each base sits a few px below the lowest snow under the box, so the drift covers its foot with no gap. With motion they rise with the drift while it settles. Boxes mix from the primary color (plain, toward the background, toward `--season-warm`), so no two read as one block; ribbons and bows are `--season-warm`.
   - ✨ **Bulbs.** Bulbs alternate between the primary color and `--season-warm`; the star is `--season-warm`. Each has a halo, a second shape at 20% opacity, with no filter. With motion each fades between full and 30% over 2.8 s, starting at its own point in the cycle. Without motion they hold at full.
+- 🎆 **New Year.** December 31 and January 1. The winter base at full depth, with no feature tree, garland or presents.
+  - 💡 **Year sign.** Numerals of bulbs on a board, on two posts that stand on the bottom edge, at the bottom center of the back layer. It shows the old year on December 31 and the new year on January 1. At 1440×900 the board is about 370×117 px; it scales with the scene. On mobile the board centers in the footer under the tab bar, and the copyright moves to the footer's bottom edge to make room.
+  - 🔢 **Numerals.** One 5×7 dot table holds the ten numerals. A bulb's key and its place in the twinkle cycle come from its numeral cell and grid point, so a numeral that stays keeps its bulbs.
+  - ✨ **Bulbs.** `--season-sign-gold` with a halo at 20% opacity, and the Christmas bulbs' twinkle. Without motion they hold at full.
+  - ⏱️ **Countdown.** One pure function turns the local time into the sign's text and the ball's drop. In the last 60 s of December 31 the sign shows the seconds that remain, rounded up, as two numerals (`60` to `01`). The tens numeral keeps its bulbs and their twinkle while it stays the same.
+  - 🔮 **Ball.** A dark ball (`--season-board`) covered in small lights of `--season-sign-gold`, `--season-warm` and the primary color, hanging on a 1.5 px line from the top edge. It draws in the front layer under the snowfall, so it paints over the tiles and, on mobile, over the tab bar near the end; it takes no clicks. It rests with its top 80 px below the top safe area, just below the top bar. Through the last 60 s it comes down at an even speed and lands on the top edge of the sign's board at midnight, read from the sign's layout. Once down it stays there with a larger `--season-warm` glow. Its radius is 24 px at full size and never under 12 px.
+  - 🎆 **Show.** Fireworks and confetti over the menu for 15 s, one canvas each in the front layer, so they paint over the tiles and under dialogs. Each canvas is a pure function of the seconds since the start, from seeded lists: 10 bursts of 46 sparks from about 1 s to 14 s, and 170 confetti pieces that a window under 1440 px wide gets its share of, never under 35%. Confetti pieces start across the first 9 s, so some still fall when the confetti fades over the last 1.5 s.
+  - 🗓️ **Once per year.** The rule is one line: the scene shows, the date is January 1, and this year's show has not played. Midnight with the menu open is the same rule. The device keeps the year of the last show in local storage (`FORMAMORPH_newYearShow`), written when the show starts and only while the document shows. It is not a setting and not part of any export.
+  - ⏹️ **Frame loop.** It runs only while the show plays. It stops and clears both canvases at the end, when a screen covers the menu, when the document is hidden, and at unmount. A show cut short this way does not play again.
+  - ✨ **Fast twinkle.** While the show plays, the sign's and the ball's bulbs twinkle on a 0.7 s cycle.
+  - 🧊 **Still scene.** No seconds and no tick: the old year with the ball at rest, then the new year from midnight with the ball on the sign. No show plays and no record is written, so turning motion on later on January 1 still gives the show.
 
 ### Snow
 
 - ❄️ **Falling snow.** About 90 flakes on one canvas in the front layer, fewer on a narrow window. Flakes fill with `--season-flake`.
+- ❆ **Crystals.** About 5 large six-armed crystals fall among the flakes, fewer on a narrow window and never fewer than 2. They fall slower than any flake, sway and turn. Each is stroked in `--season-flake`, the same shape as the crystals of the in-game snow weather.
 - 🏔️ **Drifts.** One in each bottom corner, on a canvas in the back layer, so the menu's corner buttons paint over them. One drift-shape function gives the snow height at a distance from the screen edge; the canvas and anything seated in the snow read it. Drifts shrink with a short or narrow window.
-- 🧢 **Caps.** A thin, uneven cap on the top edge of each surface that carries `data-season-cap`: the world tiles and the notice banner. A surface in a scroll list wears its cap only while its top edge is in view, and the cap never paints into space the list scrolled away.
+- 🧢 **Caps.** A thin, uneven cap on the top edge of each surface that carries `data-season-cap`: the world tiles and the notice banner. Each cap is an element inside its surface, so the browser moves it with the surface on scroll, slide and drag. No script measures where a cap is.
+  - A surface carries the marker only while the season dresses the menu. The carried tile's empty slot and the drag ghost wear no cap.
+  - The cap takes no clicks and changes no layout. Its bumps stay the same for each surface.
+- 📜 **Room above a list.** A capped scroll list opens 12 px of room above its first row, so that row's caps show while the list is unscrolled. Once the list scrolls, the room closes and nothing shows above the list's edge. A scroll timeline in CSS runs this, so a browser without scroll timelines keeps the edge and clips the first row's caps. The list, its tiles and its scroll bar keep their place.
 - 📏 **Depth.** Drifts and caps grow with the day's snow depth. Cap thickness is `2 + 8 × depth` px.
 - ⏳ **Settling.** With motion, a session starts at 55% of the day's depth and reaches it over a minute. The clock runs once per app session, so reopening the menu does not restart it. The still scene shows the full depth at once.
-- 🧊 **Still scene.** No flakes and no frame loop. Drifts redraw on mount and resize; caps also redraw once per batch of scrolls, layout changes and finished transitions.
-- 🔋 **Cost.** The frame loop runs only while the scene is mounted and the document is visible. Caps are measured when the layout may have moved, and per frame only while a surface slides in a transition. Drifts stop redrawing once settled.
+- 🧊 **Still scene.** No flakes, no snowfall canvas and no frame loop. Drifts redraw on mount and resize.
+- 🔋 **Cost.** The frame loop runs only while the scene is mounted and the document is visible. Caps grow twice a second while the snow settles, then stop. The flakes read their color each frame, so a theme switch recolors them at once. Drifts stop redrawing once settled.
 - 🎨 **Paint.** Drifts and caps fill with `--season-snow` and carry a soft black shadow at 30%, the scene's one fixed color besides the warm white. They have no edge line, so in light mode they stay faint against the page. The drifts redraw when the theme or the mode changes.
 
 ### Colors
 
-Every scene color mixes from theme tokens, apart from the warm white of bulbs, star and ribbons. The tokens resolve on `[data-season-layer]`, so both layers read them.
+Every scene color mixes from theme tokens, apart from the warm white of bulbs, star and ribbons, the two golds, and the four show colors. The tokens resolve on `[data-season-layer]` and on each cap, so both layers and the caps read them.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -3137,8 +3153,17 @@ Every scene color mixes from theme tokens, apart from the warm white of bulbs, s
 | `--season-shade-alpha` | 0.2 | 0.72 |
 | `--season-glow` | 0.3 | 0.16 |
 | `--season-warm` | `#ffd98a`, a fixed color | same |
+| `--season-sign-gold` | `#f7c04a`, a fixed color, for bulbs on the sign's dark board | same |
+| `--season-gold` | `#b9770a`, for gold drawn on the page | `--season-sign-gold` |
+| `--season-board` | foreground 85% into primary, at 94% | `--season-shade` at 90% |
+| `--season-show-pink` | `#ff6b9d`, a fixed color | same |
+| `--season-show-blue` | `#5cc8ff`, a fixed color | same |
+| `--season-show-green` | `#7be0a4`, a fixed color | same |
+| `--season-show-violet` | `#b592ff`, a fixed color | same |
 
-Firs fill with `--season-shade` at `--season-shade-alpha` (the back row at half). The glow is the primary color at `--season-glow`, fading to nothing upward.
+The show cycles seven colors: `--season-gold`, `--season-warm`, the primary color, and the four show colors. It reads them from the tokens each frame, so a theme or mode switch during the show recolors it. The sign's numerals stay `--season-sign-gold`.
+
+Firs fill with `--season-shade` at `--season-shade-alpha` (the back row at half). The glow is the primary color at `--season-glow`, fading to nothing upward. The sign's board and posts fill with `--season-board`, dark in both modes. In light mode the gold bulbs reach about 8.7:1 against the board, and the board about 11:1 against the page.
 
 ### Production mapping
 
@@ -3146,27 +3171,42 @@ Firs fill with `--season-shade` at `--season-shade-alpha` (the back row at half)
 |---|---|
 | Schedule | [`seasonSchedule.ts`](../src/lib/seasonSchedule.ts) |
 | Host and layers | [`SeasonalOverlay.tsx`](../src/components/seasonal/SeasonalOverlay.tsx) |
+| Winter base: treeline | [`WinterBase.tsx`](../src/components/seasonal/WinterBase.tsx) |
 | Christmas scene | [`ChristmasScene.tsx`](../src/components/seasonal/ChristmasScene.tsx) |
+| New Year scene | [`NewYearScene.tsx`](../src/components/seasonal/NewYearScene.tsx) |
+| Countdown: sign text, ball drop, show start | [`newYearCountdown.ts`](../src/lib/newYearCountdown.ts) |
+| Scene clock | [`useSceneClock.ts`](../src/components/seasonal/useSceneClock.ts) |
+| Ball and its line | [`BallDrop.tsx`](../src/components/seasonal/BallDrop.tsx) |
+| Show: canvases and frame loop | [`MidnightShow.tsx`](../src/components/seasonal/MidnightShow.tsx) |
+| Show: fireworks and confetti time functions | [`showFrames.ts`](../src/components/seasonal/showFrames.ts) |
+| Show record | [`newYearShowRecord.ts`](../src/lib/newYearShowRecord.ts) |
+| Year sign, numeral table and layout | [`YearSign.tsx`](../src/components/seasonal/YearSign.tsx), [`signLayout.ts`](../src/components/seasonal/signLayout.ts) |
 | Fir shapes | [`firs.ts`](../src/components/seasonal/firs.ts) |
 | Feature tree and star positions, light strings | [`featureTree.ts`](../src/components/seasonal/featureTree.ts) |
 | Feature tree, garland, bulbs | [`Lights.tsx`](../src/components/seasonal/Lights.tsx) |
-| Falling snow, drifts, caps | [`Snow.tsx`](../src/components/seasonal/Snow.tsx) |
+| Falling snow, drifts | [`Snow.tsx`](../src/components/seasonal/Snow.tsx) |
+| Caps and their depth | [`SeasonCap.tsx`](../src/components/seasonal/SeasonCap.tsx) |
 | Presents and their seats in the drift | [`Presents.tsx`](../src/components/seasonal/Presents.tsx), [`presentSeats.ts`](../src/components/seasonal/presentSeats.ts) |
-| Drift shape, cap thickness, settling | [`snowDepth.ts`](../src/components/seasonal/snowDepth.ts) |
+| Drift shape, cap thickness, settling, flake and crystal counts | [`snowDepth.ts`](../src/components/seasonal/snowDepth.ts) |
+| Crystal shape, shared with the in-game snow | [`snowCrystal.ts`](../src/lib/snowCrystal.ts) |
 | Color tokens | [`index.css`](../src/index.css) |
 
 A later season adds one member to the schedule's `ActiveSeason` type and one scene.
 
 ### State reference
 
-Open `#dev?view=mainMenu&date=2026-12-18`. `date=` takes any local day as `YYYY-MM-DD`; an invalid value falls back to today.
+Open `#dev?view=mainMenu&date=2026-12-18`. `date=` takes any local day as `YYYY-MM-DD`, which starts at noon, or a local time as `YYYY-MM-DDTHH:MM[:SS]`. The scene's clock runs on from that moment, so `date=2026-12-31T23:58:55` shows the whole countdown and midnight. An invalid value falls back to now. A forced date keeps the show record in memory for the page load, so each load on January 1 replays the show. `showAt=<seconds>` paints one still frame of the show (`date=2027-01-01&showAt=7`).
 
 | Date | Menu shows |
 |---|---|
-| November 30, January 1 | No overlay |
+| November 30, January 2 | No overlay |
 | December 1 to 24 | Christmas, snow depth by the day |
 | December 25 | Full depth, presents |
-| December 26 to 31 | Full depth, no presents |
+| December 26 to 30 | Full depth, no presents |
+| December 31 | New Year, the sign shows the old year, the ball rests at the top |
+| December 31, last 60 s | The sign counts the seconds, the ball comes down |
+| January 1 | New Year, the sign shows the new year, the ball sits on the sign |
+| Midnight, or the first menu on January 1 | The show plays once, unless this year's record is there |
 
 ## UI and prototype workflow
 
