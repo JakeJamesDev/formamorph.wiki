@@ -34,18 +34,23 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 #### ➕ Added
 
 - **👤 User-facing**
+  - **Russian Translation:**
+    - **Formamorph's screens are now available in Russian, as an AI draft you can correct.** A device set to Russian starts in Russian, and App Language in Settings switches it. The landing page is at formamorph.ai/ru/.
+    - **Settings shows an App Language picker once a second language ships.** Each language shows its own name, an AI Draft mark and how much of it people have checked.
+    - **When your app language is a new translation, the main menu shows a card about it until you close it.** It shows while people have reviewed under half the text. It links to corrections and App Language, and can set AI Language to match.
+    - **Mail and inbox notices from formamorph.ai now come in your account's language, Russian included.** Contest results now list tied worlds with a serial comma: A, B, and C.
+    - **The font picker marks fonts with no Cyrillic.** Russian text shows in your chosen font when it has Cyrillic, and in Inter when it doesn't.
+    - **Russian text now fits its buttons, menus and settings on every screen.** Pickers widen to their longest option, and rows of buttons wrap on narrow screens.
   - **Translation Corrections:**
     - **You can now correct Formamorph's English text and vote for other people's corrections.** Open Correct Text in the Feedback window, or go to formamorph.ai/translate. My Corrections shows whether each one was accepted. Your first correction asks you to accept the contributor agreement.
     - **Right-click a text in Load Game and choose Correct Text to correct it right there.** On a touch screen, press and hold the text. Vote for a correction someone already sent, or write your own.
     - **My Corrections now says when another text was accepted instead, and shows what you sent when a reviewer edited it.**
     - **People who corrected Formamorph's text can now be named in the Credits, if they choose.** Turn on Show My Username in the Credits in My Corrections once a correction of yours is accepted. Names show per language in the Credits window and at formamorph.ai/translate/credits.
-  - **Russian Translation:**
-    - **The font picker marks fonts with no Cyrillic.** Russian text shows in your chosen font when it has Cyrillic, and in Inter when it doesn't.
-    - **Formamorph's screens are now available in Russian, as an AI draft you can correct.** A device set to Russian starts in Russian, and App Language in Settings switches it. The landing page is at formamorph.ai/ru/.
+  - **Spanish Translation:**
+    - **Formamorph's screens are now available in Spanish, as an AI draft you can correct.** A device set to Spanish, from Spain or Latin America, starts in Spanish. The landing page is at formamorph.ai/es/.
   - **Dates, times and numbers in the app and on formamorph.ai now follow your device's region.** With English text on a device set to Germany, a date reads 4 Dec 2026 and a number reads 1.234,5.
   - **Save counts and game time in Load Game now follow your device's region, so 1000 saves reads 1,000 saves.** On a device set to Germany it reads 1.000 saves. Password length messages follow it as well.
-  - **Settings shows an App Language picker once a second language ships.** Each language shows its own name, an AI Draft mark and how much of it people have checked.
-  - **When your app language is a new translation, the main menu shows a card about it until you close it.** It shows while people have reviewed under half the text. It links to corrections and App Language, and can set AI Language to match.
+  - **When a prompt doesn't fit the built-in engine, its message now opens the engine's settings.** **Open Engine Settings** shows **Context Size** and **Max Output Tokens**, even while another preset is active.
 - **🛠️ Developer tooling**
   - **Translation Corrections:**
     - **Each language's catalog now records which strings a person reviewed, and marks them for review when their English changes.** `node scripts/catalog/cli.mjs` reports the states, a summary per language and the snapshot body. `src/i18n/README.md` explains the status file.
@@ -65,9 +70,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
   - **The lint now fails on inline player-facing text anywhere in the app, account site and desktop shell.** It replaces the hardcoded-string check. `src/i18n/README.md` says how to exempt a string.
   - **The affected-test gate runs each test file named with `--also`, whatever the change reaches.** The named files run in one extra Vitest call, in any project, and share the final failed-test list. A file the selection already ran does not run again.
   - **The test and lint gates now leave a note in the gate run log.** It names the failed tests, the selection reason, the tests a timeout rerun turned green, and a lint run on every file.
+  - **Ticket gates now run the type snapshots a type edit reaches, and a type edit no longer runs most tests.** A world types edit runs 30 test files, not about 1,700. A lint rule keeps runtime values out of `src/types`.
 - **⚙️ Backend**
-  - **Russian Translation:**
-    - **The account now learns your interface language.** The app tells your account which language it shows when you sign in, change the language, or open a saved session.
+  - **Your account now learns which interface language the app shows.** The app tells it when you sign in, change the language, or open a saved session.
 
 #### 🔧 Fixed
 
@@ -78,15 +83,21 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **After the AI scripts now see a placeholder value that a Before the AI script set in the same turn.** When the AI answered quickly, a dictionary entry, place name or item worth could show the value from before that change.
     - **Regenerate Stats and Regenerate Choices now show the script text the turn showed.** A choice a script built from a dictionary entry could show a placeholder value the script set later in that turn.
     - **Placeholders in a library entity or dictionary now show their values in saves from before 2.16.** Before, an entity you added when you entered the world, or a dictionary you picked, showed blank text where its placeholder was.
+    - **A save now uses the world's current dictionary entries, so edited keywords and text work in games already started.** Books you added from your library keep the copy you started with.
     - **Diaries, summaries and character descriptions now catch up four at a time in the background.** Turning on Character Diaries in a long game sent a request for every past turn at once, so Formamorph AI could refuse your next turn. After too many requests, they now pause for a minute.
   - **World Editor:**
     - **Saving a world right after you open it now updates your own library dictionaries and entities that it uses.** Before, that first save could leave the library copy unchanged until the next save.
+    - **The Authoring Tour no longer covers the + menu on its add steps for entities, stats, traits and dictionary entries.** Before, the tour's note hid the menu's Add button, so the tour stopped at that step.
   - **Formamorph AI:**
     - **Long games on Formamorph AI keep going instead of stopping with a window error.** The oldest story drops first, so the turn fits your tier's window. Help and the turn plan fit the same way, and your tier's whole window now holds story.
     - **Formamorph AI now names the tokens a prompt needs and your context window's size when the prompt doesn't fit.** In a game it names the opening turn or your location, and Open in World Editor opens the Test Bench readout with that number. A link to the tiers on Patreon shows when a larger tier exists.
+  - **Desktop App:**
+    - **The built-in engine now names the tokens a prompt needs and the room it has when the prompt doesn't fit.** This replaces the HTTP 400 error and names **Context Size** and **Max Output Tokens**. A llama-server endpoint you run yourself names its context size.
+    - **On the built-in engine, Help and the turn plan now shorten their story to fit instead of failing.** Help drops its oldest questions first. When the world text and your turn alone are too long, the message naming **Context Size** shows at once. On a llama-server you run yourself, older story in a turn shortens too.
+  - **Settings:**
+    - **The bar above a built-in prompt or mascot preset now fits on one line on any screen.** It reads Read-Only, and its tip names the preset.
   - **Importing a character card now keeps each trait's Mode, scripts, Sliders and Colors.** A trait link also keeps its own scripts. Before, the import dropped them with no message.
   - **The Test Bench's Check Scripts and Test Code now run scripts in the world play gives at turn one.** Scripts read each character's Body and the placeholder values the starting location sets. After the AI scripts read stats after the hour's regen, and an item unequips when an earlier script breaks its requirement.
-  - **The built-in engine now names the tokens a prompt needs and the room it has when the prompt doesn't fit.** This replaces the HTTP 400 error and names Context Size and Max Output Tokens. A llama-server endpoint you run yourself names its context size.
 - **🛠️ Developer tooling**
   - **`npm run gen-notices` now runs without a `NODE_ENV` setting.** Its builds use production mode, so they pass the bundled world check.
   - **Every browser test file loads again, and CI fails when one stops loading.** Specs read app values from leaf modules or the running app, never the app's import graph.
