@@ -12,6 +12,25 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 _Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.11.0** (just released below)._
 
+### Minor Changes
+
+#### ➕ Added
+
+- **👤 User-facing**
+  - **The formamorph.ai header now has a language menu.** It lists each language in its own name. On the home page it opens that language's version. On account pages it switches the page, and your choice also sets the game's language.
+
+#### 🔧 Fixed
+
+- **👤 User-facing**
+  - **In Game:**
+    - **Stats that belong to the character you play now change your 3D avatar.** Before, only the world's own stats moved its sliders and colors. A stat the character links from Blueprints counts too, as do item effects on those stats.
+    - **When you play a library character, scripts now find money held in a stat of your Custom Persona.** Before, a script read no balance there and could not pay from it, while the Money list showed it.
+    - **Your Custom Persona no longer turns off from its Enabled condition while you play a library character.** Its stats, scripts and regen stopped while the condition failed.
+    - **The Edit Avatar window now names a trait linked from Blueprints when the trait holds a slider.** Before, it showed the trait's id.
+    - **Loading a save from another world no longer adds that world's Blueprint stats to your stats.** It now also adds the stats an entity has linked since the save, with their current slider and color settings.
+    - **A stat added to the world after a save now keeps its placeholder name when you load the save.** Before, it kept the name the placeholder showed at load time.
+  - **In the World Editor, a world trait's stat list no longer shows Blueprint stats, which it can't change.** A trait inside Blueprints still lists them.
+
 ---
 
 <details>
@@ -48,7 +67,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **Russian text fits its buttons, menus and settings on every screen.** Pickers widen to their longest option, and rows of buttons wrap on narrow screens.
   - **Translation Corrections:**
     - **You can now correct Formamorph's English text and vote for other people's corrections.** Open Correct Text in the Feedback window, or go to formamorph.ai/translate. My Corrections shows whether each one was accepted. Your first correction asks you to accept the contributor agreement.
-    - **Right-click a text in Load Game and choose Correct Text to correct it right there.** On a touch screen, press and hold the text. Vote for a correction someone already sent, or write your own.
+    - **Right-click any text in the app and choose Correct Text to correct it right there.** On a touch screen, press and hold the text. Vote for a correction someone already sent, or write your own.
     - **My Corrections says when another text was accepted instead, and shows what you sent when a reviewer edited it.**
     - **People who corrected Formamorph's text can now be named in the Credits, if they choose.** Turn on Show My Username in the Credits in My Corrections once a correction of yours is accepted. Names show per language in the Credits window and at formamorph.ai/translate/credits.
   - **Formamorph's screens are now available in Spanish, as an AI draft you can correct.** A device set to Spanish, from Spain or Latin America, starts in Spanish. The landing page is at formamorph.ai/es/.
