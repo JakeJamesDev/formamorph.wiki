@@ -18,6 +18,7 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **The formamorph.ai header now has a language menu.** It lists each language in its own name. On the home page it opens that language's version. On account pages it switches the page, and your choice also sets the game's language.
+  - **The music button in a game now opens a volume slider for the background music.** A button beside the slider turns the music off and on. The same slider is in Settings under Display, below Background Music.
 
 #### 🔧 Fixed
 
@@ -29,6 +30,9 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
     - **The Edit Avatar window now names a trait linked from Blueprints when the trait holds a slider.** Before, it showed the trait's id.
     - **Loading a save from another world no longer adds that world's Blueprint stats to your stats.** It now also adds the stats an entity has linked since the save, with their current slider and color settings.
     - **A stat added to the world after a save now keeps its placeholder name when you load the save.** Before, it kept the name the placeholder showed at load time.
+    - **A 3D model you play now changes with your stats and traits, like your Avatar does.** It reads the world's stats, your persona's own stats and your trait sliders.
+    - **An item's stat change now reaches whichever of your two personas owns the stat.** With a library persona and a Custom Persona, each item row moves the stat on the persona that has it.
+    - **The Inventory, Money and Equipped views now show an earlier page's items.** Paging back lists what you carried, owned and wore on that page, beside that page's stats.
   - **In the World Editor, a world trait's stat list no longer shows Blueprint stats, which it can't change.** A trait inside Blueprints still lists them.
 
 ---
