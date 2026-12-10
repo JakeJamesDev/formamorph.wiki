@@ -2,7 +2,7 @@
 
 All notable changes to Formamorph. This fork's first line is **2.0.0** — a full TypeScript rebuild of the upstream JavaScript app ([FieryLionite's Formamorph](https://fierylion.itch.io/formamorph), ~v1.2) — with feature parity as the baseline plus new features on top.
 
-> ✅ **3.0.0 – 3.11.0 are released** (collapsed below). Releases 2.0.0 – 2.19.x are in [Changelog-v2](Changelog-v2). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **3.11.0** — the latest released version.
+> ✅ **3.0.0 – 3.11.1 are released** (collapsed below). Releases 2.0.0 – 2.19.x are in [Changelog-v2](Changelog-v2). New work lands under **🚧 In Progress** — an unnumbered section, so changes accumulate without pinning a version. When a batch earns a release its section is marked **Released** and collapsed, and a fresh In Progress opens. `package.json` reads **3.11.1** — the latest released version.
 
 Each release groups changes as **Major** / **Minor**, then **Added** / **Removed** / **Fixed**, and within those by audience: 👤 user-facing · 🛠️ developer tooling · ⚙️ backend. Where two or more additions touch the same feature, they sit together under that feature's name. Fixes sit under the part of the app they touch, such as **In Game** or **World Editor**.
 
@@ -10,7 +10,12 @@ Each release groups changes as **Major** / **Minor**, then **Added** / **Removed
 
 ## 🚧 In Progress
 
-_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.11.0** (just released below)._
+_Unreleased — new work accumulates here until it earns a version bump. The next batch will pin its own version; `package.json` reads **3.11.1** (just released below)._
+
+---
+
+<details>
+<summary><strong>✅ 3.11.1 — Released 2026-12-10</strong> — personas you play own their stats, items and traits — old saves load only their own story — the Test Bench never freezes the World Editor (click to expand)</summary>
 
 ### Minor Changes
 
@@ -18,22 +23,40 @@ _Unreleased — new work accumulates here until it earns a version bump. The nex
 
 - **👤 User-facing**
   - **The formamorph.ai header now has a language menu.** It lists each language in its own name. On the home page it opens that language's version. On account pages it switches the page, and your choice also sets the game's language.
+  - **With the UI hidden in a game, arrows at the screen edges now switch between the location's pictures.** They appear when more than one picture shows, and fade in when you point at them. The picture you pick stays until you load a save or start a new game.
   - **The music button in a game now opens a volume slider for the background music.** A button beside the slider turns the music off and on. The same slider is in Settings under Display, below Background Music.
+  - **Long lists in the World Editor, Entity Editor and Dictionary Editor now open with their groups folded to fit.** A list that fits opens fully, and the group that holds your selected row stays open. Until you open or close a group yourself, resizing the window folds the list again to fit.
+- **🛠️ Developer tooling**
+  - **Lint now fails on a backtracking regex in Test Bench code.** eslint-plugin-regexp's two backtracking rules are errors there and in the helpers it runs regexes from, and warnings elsewhere in `src`. ESLint is now 9.39.
+- **⚙️ Backend**
+  - **Each release now writes a help pack for the Discord help bot.** `npm run build:help-pack` writes `helpPack.json`: Morphie's help prompts, the guide sections with their wiki links and vectors, and the last 10 releases.
 
 #### 🔧 Fixed
 
 - **👤 User-facing**
   - **In Game:**
-    - **Stats that belong to the character you play now change your 3D avatar.** Before, only the world's own stats moved its sliders and colors. A stat the character links from Blueprints counts too, as do item effects on those stats.
-    - **When you play a library character, scripts now find money held in a stat of your Custom Persona.** Before, a script read no balance there and could not pay from it, while the Money list showed it.
-    - **Your Custom Persona no longer turns off from its Enabled condition while you play a library character.** Its stats, scripts and regen stopped while the condition failed.
+    - **Stats that belong to the persona you play now change its Avatar or 3D model.** Before, only the world's own stats moved an Avatar, and a model ignored them. Stats it links from Blueprints, item effects on them and your trait sliders count too.
+    - **When you play a library persona, scripts now find money held in a stat of your Custom Persona.** Before, a script read no balance there and could not pay from it, while the Money list showed it.
+    - **Your Custom Persona no longer turns off from its Enabled condition while you play a library persona.** Its stats, scripts and regen stopped while the condition failed.
     - **The Edit Avatar window now names a trait linked from Blueprints when the trait holds a slider.** Before, it showed the trait's id.
     - **Loading a save from another world no longer adds that world's Blueprint stats to your stats.** It now also adds the stats an entity has linked since the save, with their current slider and color settings.
     - **A stat added to the world after a save now keeps its placeholder name when you load the save.** Before, it kept the name the placeholder showed at load time.
-    - **A 3D model you play now changes with your stats and traits, like your Avatar does.** It reads the world's stats, your persona's own stats and your trait sliders.
     - **An item's stat change now reaches whichever of your two personas owns the stat.** With a library persona and a Custom Persona, each item row moves the stat on the persona that has it.
     - **The Inventory, Money and Equipped views now show an earlier page's items.** Paging back lists what you carried, owned and wore on that page, beside that page's stats.
-  - **In the World Editor, a world trait's stat list no longer shows Blueprint stats, which it can't change.** A trait inside Blueprints still lists them.
+    - **A persona with its own Hunger and Health now starves when its Hunger runs low.** Its own Hunger counts over the world's, and the loss comes from the Health it owns.
+    - **Changing persona mid-game now swaps items: you get the new persona's items, and the old one keeps yours.** Equipped items stay equipped when the new Body has room for them. A persona you play for the first time gets its starting items, coins and default traits, once.
+    - **An entity's own traits now keep their stat changes in a saved game after the world is updated.** Before, an update could change your persona's or another entity's stats mid-game, while global traits kept theirs. Trait names and descriptions still update.
+    - **A library persona you switched away from now keeps its items, stats and traits after you save and load.** Before, loading the save removed them, so switching back gave you nothing.
+    - **A save from an old version of Formamorph now loads only its own story.** Before, it kept the last game's memories, notes, scene images and Wildcard values. Rewind to Here works on the oldest saves, and "Processing save file" closes when a save can't convert.
+  - **World Editor:**
+    - **A world trait's stat list no longer shows Blueprint stats, which it can't change.** A trait inside Blueprints still lists them.
+    - **The Test Bench no longer hangs on scripts with many backslashes.** Its Issues list now finishes on scripts that build regex patterns in strings or hold a regex with an apostrophe.
+    - **A broken or stuck Test Bench check no longer freezes the World Editor or hides other issues.** The Issues list names that check, with **Copy Details** and **Check Again**, and lists the rest. If no check can run, it says so.
+    - **The Test Bench's trait requirement and Pick Count checks share one row when they run too long or fail.** Your other issues still show, and **Check Again** runs them again.
+    - **The Test Bench's trait checks now finish much faster on worlds with large trait groups.** This matters most when entities hold a linked trait group.
+  - **The wiki now matches the newest release.** Docs changes appear there once they ship.
+
+</details>
 
 ---
 
