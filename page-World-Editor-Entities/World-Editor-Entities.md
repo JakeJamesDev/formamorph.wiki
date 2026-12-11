@@ -404,12 +404,12 @@ The description the player reads until they meet the entity. It sits directly un
 - The entity's popup in the **Entities** tab shows it in place of the **Player-Facing Description**. The Help window shows it too, for an entity with no Stranger Name.
 - Leave it blank to show no description until the player meets the entity.
 - The AI narrator sees nothing new.
-- A script reads [`met`](Scripts-Reference#meeting-entities) as false for the entity until the player meets it.
+- A script reads [`met`](Scripts-Reference#user-content-meeting-entities) as false for the entity until the player meets it.
 
 **How the player meets the entity.** Once met, the player sees the Name and the Player-Facing Description for the rest of the game.
 
 - The narration uses the entity's Name, or a distinctive part of it such as a first name, while the entity is at the player's location. Dialogue counts. Entries in **Aliases** don't.
-- A script calls [`meet()`](Scripts-Reference#meeting-entities) on the entity.
+- A script calls [`meet()`](Scripts-Reference#user-content-meeting-entities) on the entity.
 
 **Entities the player has already met.** The player has met an entity from the start when it has no Stranger Name and no Stranger Description, or when either of these is true:
 

@@ -146,4 +146,4 @@ The **Scripts** tab runs code **Each Turn**, once for each copy of the Effect, l
 - 📜 The World Editor's **Scripts** tab lists every Effect's scripts in its **Each Turn** view, and edits them there too. See [How to Review Every Script in One Place](ScriptsGuide#how-to-review-every-script-in-one-place).
 - 🔀 To make poison run before regeneration, drag Poison's script above Regeneration's in the **Each Turn** view. Each entity runs its Effects in that order.
 
-The [Scripts Guide](Scripts-Reference#effects) lists what a script can do with Effects.
+The [Scripts Guide](Scripts-Reference#user-content-effects) lists what a script can do with Effects.

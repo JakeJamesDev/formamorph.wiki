@@ -35,9 +35,9 @@
 <li><a href="ScriptsGuide">🧮 Scripts Guide</a></li>
 <li><mark><b>&nbsp;🧮 Scripts Reference&nbsp;</b></mark>
 <ul>
-<li><a href="#quick-reference">Quick Reference</a></li>
-<li><a href="#writing-scripts">Writing Scripts</a></li>
-<li><a href="#advanced-examples">Advanced Examples</a></li>
+<li><a href="#user-content-quick-reference">Quick Reference</a></li>
+<li><a href="#user-content-writing-scripts">Writing Scripts</a></li>
+<li><a href="#user-content-advanced-examples">Advanced Examples</a></li>
 </ul>
 </li>
 <li><a href="LinkedContent">🔗 Linked Content</a></li>

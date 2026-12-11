@@ -265,7 +265,7 @@ The **Scripts** tab runs code on the item's events. It shows in Advanced mode.
 - 🌱 Starting items run no script.
 - 📜 The World Editor's **Scripts** tab lists every item's scripts in its **Items** view, and edits them there too. See [How to Review Every Script in One Place](ScriptsGuide#how-to-review-every-script-in-one-place).
 
-The [Scripts Guide](Scripts-Reference#items) lists what an item script can read and write.
+The [Scripts Guide](Scripts-Reference#user-content-items) lists what an item script can read and write.
 
 ## Currencies
 <!-- keywords: money, currency, currencies, credits, gold, price, worth, wallet, default currency, stat money, no currency -->

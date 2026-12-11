@@ -51,7 +51,7 @@ A script can:
 - Rewrite a narration sentence
 - Ask the player a question
 
-This guide covers how to add a script, pick its timing and test it. The [Scripts Reference](Scripts-Reference) lists every object a script reads and writes. In a world file, a script is one entry in a `scripts` list ([Scripts](WorldFormat#scripts)). The [World Format](WorldFormat#stats) page describes the rest of a stat.
+This guide covers how to add a script, pick its timing and test it. The [Scripts Reference](Scripts-Reference) lists every object a script reads and writes. In a world file, a script is one entry in a `scripts` list ([Scripts](WorldFormat#user-content-scripts)). The [World Format](WorldFormat#user-content-stats) page describes the rest of a stat.
 
 ## How to Add a Script
 <!-- keywords: add stat code, stat code, script, javascript, js, formula, calculate, dynamic, programming, tab, computed value, derived, equation, math, tab is missing, where to write it, depends on another stat, auto update each turn, timing, add script button, name a script -->
@@ -145,7 +145,7 @@ The menu lists these groups, in order:
 1. Open the stat's **Scripts** tab.
 2. Add a script with the **After the AI** timing. Read the AI's ask from `self.delta.ai.value`.
 3. Clamp the ask.
-4. Set `self.value` from `self.previous.value`, the clamped ask and `self.delta.regen.value`. [Reading This Turn](Scripts-Reference#reading-this-turn) has an example.
+4. Set `self.value` from `self.previous.value`, the clamped ask and `self.delta.regen.value`. [Reading This Turn](Scripts-Reference#user-content-reading-this-turn) has an example.
 5. Select **Test Code**.
 
 ## How to Change Another Stat from Code
@@ -157,7 +157,7 @@ The menu lists these groups, in order:
 3. Select **Test Code**. It lists every write to another stat, such as `stats.Health.value = 30`, with the owner of each target stat.
 4. In **Advanced** mode, open the [Test Bench](Test-Bench#issues) and read **Issues**. It warns when two scripts of one timing write one field.
 
-[Writing to Other Stats](Scripts-Reference#writing-to-other-stats) lists the fields a script can write and the rules.
+[Writing to Other Stats](Scripts-Reference#user-content-writing-to-other-stats) lists the fields a script can write and the rules.
 
 ## How to Pin a Placeholder from Code
 <!-- keywords: script, javascript, set value, force, wildcard, variable, wording follows a stat, conditional text, override the roll, swap wording by value, lock in, mood changes with number, programmatically -->
@@ -190,7 +190,7 @@ The menu lists these groups, in order:
 3. Use the answer on the next line. The call needs no `await`.
 4. Select **Test Code**. The question shows under the box, as it does in play.
 
-[Player](Scripts-Reference#player) lists every call and what closing a prompt does.
+[Player](Scripts-Reference#user-content-player) lists every call and what closing a prompt does.
 
 ## How to Show an Image in the Story
 <!-- keywords: show an image, picture in the story, image in the narration, illustration, scene picture, media list image, player.show -->
@@ -201,7 +201,7 @@ The menu lists these groups, in order:
 3. Call `player.show("Harbor at Dusk")`. Add `{ size: "small" }` or `{ size: "large" }` to change its width.
 4. Select **Test Code**. The run lists the call with the image's name, size and wrap.
 
-[Player](Scripts-Reference#player) lists the options and where each timing puts the image.
+[Player](Scripts-Reference#user-content-player) lists the options and where each timing puts the image.
 
 ## How to Change a Layer from a Script
 <!-- keywords: layered image, change a layer, swap outfit, hat on and off, fade a layer, tint a layer, dye hair, layers -->
@@ -213,7 +213,7 @@ The menu lists these groups, in order:
 4. Select **Test Code**. The run lists each change with the Layer, the member and the value.
 5. Assign `null` when the Layer should follow its Visibility rules again.
 
-[Layers](Scripts-Reference#layers) lists the members and what each one takes.
+[Layers](Scripts-Reference#user-content-layers) lists the members and what each one takes.
 
 **Renaming a Layer.** The **Edit Layers** dialog offers to update the scripts that name it.
 
@@ -343,26 +343,26 @@ A script runs in a sandbox at its own point in the turn (see [The Five Timings](
 - **Calculate a value** from other stats, such as carrying capacity from Strength
 - **Combine stats**, such as Defense from Armor plus Agility
 - **React to thresholds**, such as a speed penalty when Health is below 30%
-- **Follow time**: how long a turn took, or the time of day (see [The Story Clock](Scripts-Reference#the-story-clock))
-- **Set its own Min, Max, Regen or Hidden** (see [Writing to `self`](Scripts-Reference#writing-to-self))
-- **Write another stat**, global or owned by any entity, so one event sets several stats (see [Writing to Other Stats](Scripts-Reference#writing-to-other-stats))
-- **Shape what the AI asked for** before it applies (see [Reading This Turn](Scripts-Reference#reading-this-turn))
-- **Pin a placeholder** to any text (see [Placeholders](Scripts-Reference#placeholders))
-- **Switch a trait** on or off (see [Traits](Scripts-Reference#traits))
-- **Read or switch an entity's traits**, and read its placeholders (see [Persona](Scripts-Reference#persona) and [Entities](Scripts-Reference#entities))
-- **Find the entity that owns the stat** with `owner` (see [Owner](Scripts-Reference#owner))
-- **Read a dictionary's placeholders and entries** (see [Dictionaries](Scripts-Reference#dictionaries))
-- **Read the locations**, and the entities at each (see [Location](Scripts-Reference#location))
-- **Move the turn or an entity** to a location (see [Location](Scripts-Reference#location) and [Moving Entities](Scripts-Reference#moving-entities))
-- **Read and change items**: give an Item Instance, move it, equip it or use it (see [Items](Scripts-Reference#items))
-- **Pass time** (see [Passing Time](Scripts-Reference#passing-time))
-- **Change the choices** after the AI (see [Change the choices](Scripts-Reference#change-the-choices))
-- **Read the memories**, pin or forget one, and add a line (see [Memory](Scripts-Reference#memory))
-- **Read the player's notes** (see [Notes](Scripts-Reference#notes))
-- **Add a line to an entity's diary** (see [Diary](Scripts-Reference#diary))
-- **Rewrite a narration sentence** when it completes (see [Narration](Scripts-Reference#narration))
-- **Tell or ask the player**, or show an image in the story (see [Player](Scripts-Reference#player))
-- **React when a trait switches** (see [Trait](Scripts-Reference#trait))
+- **Follow time**: how long a turn took, or the time of day (see [The Story Clock](Scripts-Reference#user-content-the-story-clock))
+- **Set its own Min, Max, Regen or Hidden** (see [Writing to `self`](Scripts-Reference#user-content-writing-to-self))
+- **Write another stat**, global or owned by any entity, so one event sets several stats (see [Writing to Other Stats](Scripts-Reference#user-content-writing-to-other-stats))
+- **Shape what the AI asked for** before it applies (see [Reading This Turn](Scripts-Reference#user-content-reading-this-turn))
+- **Pin a placeholder** to any text (see [Placeholders](Scripts-Reference#user-content-placeholders))
+- **Switch a trait** on or off (see [Traits](Scripts-Reference#user-content-traits))
+- **Read or switch an entity's traits**, and read its placeholders (see [Persona](Scripts-Reference#user-content-persona) and [Entities](Scripts-Reference#user-content-entities))
+- **Find the entity that owns the stat** with `owner` (see [Owner](Scripts-Reference#user-content-owner))
+- **Read a dictionary's placeholders and entries** (see [Dictionaries](Scripts-Reference#user-content-dictionaries))
+- **Read the locations**, and the entities at each (see [Location](Scripts-Reference#user-content-location))
+- **Move the turn or an entity** to a location (see [Location](Scripts-Reference#user-content-location) and [Moving Entities](Scripts-Reference#user-content-moving-entities))
+- **Read and change items**: give an Item Instance, move it, equip it or use it (see [Items](Scripts-Reference#user-content-items))
+- **Pass time** (see [Passing Time](Scripts-Reference#user-content-passing-time))
+- **Change the choices** after the AI (see [Change the choices](Scripts-Reference#user-content-change-the-choices))
+- **Read the memories**, pin or forget one, and add a line (see [Memory](Scripts-Reference#user-content-memory))
+- **Read the player's notes** (see [Notes](Scripts-Reference#user-content-notes))
+- **Add a line to an entity's diary** (see [Diary](Scripts-Reference#user-content-diary))
+- **Rewrite a narration sentence** when it completes (see [Narration](Scripts-Reference#user-content-narration))
+- **Tell or ask the player**, or show an image in the story (see [Player](Scripts-Reference#user-content-player))
+- **React when a trait switches** (see [Trait](Scripts-Reference#user-content-trait))
 - **Run when the AI decides**, from a World Tool (see [World Tools](#world-tools))
 
 ## How It Works
@@ -427,7 +427,7 @@ A timing adds names to the ones every script reads. The editor's **Variable** me
 
 #### During AI Output
 
-The script runs once for each narration sentence, when the sentence completes. It never runs for each token. It reads `narration` (see [Narration](Scripts-Reference#narration)). It rewrites the sentence when it assigns `narration.sentence` or returns a string.
+The script runs once for each narration sentence, when the sentence completes. It never runs for each token. It reads `narration` (see [Narration](Scripts-Reference#user-content-narration)). It rewrites the sentence when it assigns `narration.sentence` or returns a string.
 
 - **The rewrite is the one copy.** The screen, the save, read-aloud and the AI's recap of the story all use it.
 - **A rewrite is one sentence**, whatever it holds. The reveal and read-aloud release it as one unit.
@@ -459,7 +459,7 @@ The script runs once for each trait that turns on or off during a game, whatever
 
 Setup picks and a loaded save skip these scripts. So does a trait that switches and switches back inside one script, or across one reply in During AI Output.
 
-- A script in this timing reads `trait`: the trait that switched, with `enabled` set to its new state (see [Trait](Scripts-Reference#trait)).
+- A script in this timing reads `trait`: the trait that switched, with `enabled` set to its new state (see [Trait](Scripts-Reference#user-content-trait)).
 - `args.by` tells what switched it: `'player'` for the player's switch in the **Traits** tab, `'script'` for a script, and `'rule'` for every other source. A trait a group switched off with the player's pick reads `'rule'`.
 - A trait's own script also has `self`. It runs on its own switch-off too. That is the one time a trait's script runs while the trait is off.
 - Several switches from one action run one at a time, the switch-offs first. Each run reads the state the run before it left.
@@ -477,7 +477,7 @@ An item's scripts use five timings of their own. Each one runs once for each eve
 | **When Unequipped** | An Item Instance is unequipped: by hand, by a full slot, or by a requirement that stops holding |
 | **When Used** | An Item Instance is used. The last use runs this timing only, not When Lost. A **Becomes** result runs its own When Gained |
 
-- `self` is the item. `instance` is the entry of the Item Instance the event happened to. After the Item Instance is gone, `instance` reads it as it was before the event (see [Instance](Scripts-Reference#instance)).
+- `self` is the item. `instance` is the entry of the Item Instance the event happened to. After the Item Instance is gone, `instance` reads it as it was before the event (see [Instance](Scripts-Reference#user-content-instance)).
 - `args.quantity` is the number the event moved.
 - `args.by` is what caused the event: `'story'`, `'player'` (the **Inventory** panel), `'script'` or `'rule'`. A script's own write reads `'script'`, even when the story started the chain. A **Becomes** result and an unequip forced by a full slot, a Body change or a requirement read `'rule'`.
 - On **When Gained**, `args.from` is the entry the Item Instance came from: `persona`, an entity or a location. It is `null` for a new one. `args.from === persona` means the player gave it.
@@ -508,7 +508,7 @@ Within one timing, scripts run in the order the world's **Scripts** tab lists th
 
 A Blueprint script is one row. It runs once for each owner that uses it, one owner after another, at the row's place in the list.
 
-Each script reads what the scripts above it wrote, so you can build an effect in steps. Two scripts that each take 5 Health take 10. A hub's write to Health is in Health's own script on the same turn, if Health is lower in the list. Drag a row to change what later scripts read. See [Order of Effects](Scripts-Reference#order-of-effects).
+Each script reads what the scripts above it wrote, so you can build an effect in steps. Two scripts that each take 5 Health take 10. A hub's write to Health is in Health's own script on the same turn, if Health is lower in the list. Drag a row to change what later scripts read. See [Order of Effects](Scripts-Reference#user-content-order-of-effects).
 
 A [World Tool](#world-tools) the AI called runs before all of these, in its timing.
 
@@ -523,7 +523,7 @@ A **World Tool** is a Tool that the world holds, on the **Tools** tab in the **L
 | **During AI Output** | On each narration sentence after the call, for the rest of the turn | The **Reply**, or "Done." when it is blank | The sentence, then the stats with the After the AI scripts |
 | **After the AI** | With the After the AI scripts | The **Reply**, or "Done." when it is blank | When the turn ends |
 
-The script reads and writes everything a world script does: stats, traits, placeholders, the [location](Scripts-Reference#location), the [clock](Scripts-Reference#passing-time), [discover](Scripts-Reference#discover), [memories](Scripts-Reference#memory) and the [diary](Scripts-Reference#diary). A During AI Output Tool also reads `narration` and rewrites the sentence, as a [During AI Output](#during-ai-output) script does.
+The script reads and writes everything a world script does: stats, traits, placeholders, the [location](Scripts-Reference#user-content-location), the [clock](Scripts-Reference#user-content-passing-time), [discover](Scripts-Reference#user-content-discover), [memories](Scripts-Reference#user-content-memory) and the [diary](Scripts-Reference#user-content-diary). A During AI Output Tool also reads `narration` and rewrites the sentence, as a [During AI Output](#during-ai-output) script does.
 
 - **`args` holds one member for each parameter the AI sent.** An optional parameter the AI left out is missing. `args` is read-only.
 - **A call lasts one turn.** No armed script persists into the next turn or the save.

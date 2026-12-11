@@ -3,78 +3,78 @@
 
 <details><summary>On this page</summary>
 <ul>
-<li><a href="#how-to-edit-a-world-file-by-hand">How to Edit a World File by Hand</a></li>
-<li><a href="#how-to-add-a-stat">How to Add a Stat</a></li>
-<li><a href="#how-to-add-a-trait">How to Add a Trait</a></li>
-<li><a href="#how-to-add-an-entity">How to Add an Entity</a></li>
-<li><a href="#reading-the-tables">Reading the Tables</a></li>
-<li><a href="#the-file">The File</a></li>
-<li><a href="#versions-and-older-files">Versions and Older Files</a></li>
-<li><a href="#worldoverview">worldOverview</a></li>
-<li><a href="#stats">Stats</a>
+<li><a href="#user-content-how-to-edit-a-world-file-by-hand">How to Edit a World File by Hand</a></li>
+<li><a href="#user-content-how-to-add-a-stat">How to Add a Stat</a></li>
+<li><a href="#user-content-how-to-add-a-trait">How to Add a Trait</a></li>
+<li><a href="#user-content-how-to-add-an-entity">How to Add an Entity</a></li>
+<li><a href="#user-content-reading-the-tables">Reading the Tables</a></li>
+<li><a href="#user-content-the-file">The File</a></li>
+<li><a href="#user-content-versions-and-older-files">Versions and Older Files</a></li>
+<li><a href="#user-content-worldoverview">worldOverview</a></li>
+<li><a href="#user-content-stats">Stats</a>
 <ul>
-<li><a href="#scripts">Scripts</a></li>
-<li><a href="#stat-descriptors">Stat Descriptors</a></li>
-<li><a href="#trait-rows">Trait Rows</a></li>
-<li><a href="#stat-groups">Stat Groups</a></li>
-<li><a href="#stat-links">Stat Links</a></li>
+<li><a href="#user-content-scripts">Scripts</a></li>
+<li><a href="#user-content-stat-descriptors">Stat Descriptors</a></li>
+<li><a href="#user-content-trait-rows">Trait Rows</a></li>
+<li><a href="#user-content-stat-groups">Stat Groups</a></li>
+<li><a href="#user-content-stat-links">Stat Links</a></li>
 </ul>
 </li>
-<li><a href="#traits">Traits</a>
+<li><a href="#user-content-traits">Traits</a>
 <ul>
-<li><a href="#trait-requirements">Trait Requirements</a></li>
-<li><a href="#trait-groups">Trait Groups</a></li>
-<li><a href="#blueprints">Blueprints</a></li>
+<li><a href="#user-content-trait-requirements">Trait Requirements</a></li>
+<li><a href="#user-content-trait-groups">Trait Groups</a></li>
+<li><a href="#user-content-blueprints">Blueprints</a></li>
 </ul>
 </li>
-<li><a href="#locations">Locations</a>
+<li><a href="#user-content-locations">Locations</a>
 <ul>
-<li><a href="#connections">Connections</a></li>
+<li><a href="#user-content-connections">Connections</a></li>
 </ul>
 </li>
-<li><a href="#entities">Entities</a>
+<li><a href="#user-content-entities">Entities</a>
 <ul>
-<li><a href="#persona-marks">Persona Marks</a></li>
-<li><a href="#trait-links">Trait Links</a></li>
-<li><a href="#entity-groups">Entity Groups</a></li>
-<li><a href="#entity-files">Entity Files</a></li>
+<li><a href="#user-content-persona-marks">Persona Marks</a></li>
+<li><a href="#user-content-trait-links">Trait Links</a></li>
+<li><a href="#user-content-entity-groups">Entity Groups</a></li>
+<li><a href="#user-content-entity-files">Entity Files</a></li>
 </ul>
 </li>
-<li><a href="#openings">Openings</a></li>
-<li><a href="#placeholders">Placeholders</a>
+<li><a href="#user-content-openings">Openings</a></li>
+<li><a href="#user-content-placeholders">Placeholders</a>
 <ul>
-<li><a href="#placeholder-pins">Placeholder Pins</a></li>
-<li><a href="#copies">Copies</a></li>
-<li><a href="#placeholder-groups">Placeholder Groups</a></li>
-<li><a href="#chips-in-text">Chips in Text</a></li>
+<li><a href="#user-content-placeholder-pins">Placeholder Pins</a></li>
+<li><a href="#user-content-copies">Copies</a></li>
+<li><a href="#user-content-placeholder-groups">Placeholder Groups</a></li>
+<li><a href="#user-content-chips-in-text">Chips in Text</a></li>
 </ul>
 </li>
-<li><a href="#dictionaries">Dictionaries</a>
+<li><a href="#user-content-dictionaries">Dictionaries</a>
 <ul>
-<li><a href="#dictionary-entries">Dictionary Entries</a></li>
+<li><a href="#user-content-dictionary-entries">Dictionary Entries</a></li>
 </ul>
 </li>
-<li><a href="#linked-copies">Linked Copies</a></li>
-<li><a href="#items">Items</a></li>
-<li><a href="#effects">Effects</a>
+<li><a href="#user-content-linked-copies">Linked Copies</a></li>
+<li><a href="#user-content-items">Items</a></li>
+<li><a href="#user-content-effects">Effects</a>
 <ul>
-<li><a href="#effect-rows">Effect Rows</a></li>
-<li><a href="#effect-groups">Effect Groups</a></li>
+<li><a href="#user-content-effect-rows">Effect Rows</a></li>
+<li><a href="#user-content-effect-groups">Effect Groups</a></li>
 </ul>
 </li>
-<li><a href="#currencies">Currencies</a></li>
-<li><a href="#slots-and-bodies">Slots and Bodies</a></li>
-<li><a href="#starting-items">Starting Items</a></li>
-<li><a href="#world-options">World Options</a>
+<li><a href="#user-content-currencies">Currencies</a></li>
+<li><a href="#user-content-slots-and-bodies">Slots and Bodies</a></li>
+<li><a href="#user-content-starting-items">Starting Items</a></li>
+<li><a href="#user-content-world-options">World Options</a>
 <ul>
-<li><a href="#option-rows">Option Rows</a></li>
+<li><a href="#user-content-option-rows">Option Rows</a></li>
 </ul>
 </li>
-<li><a href="#world-tools">World Tools</a></li>
-<li><a href="#stat-updates">Stat Updates</a></li>
-<li><a href="#media-fields">Media Fields</a></li>
-<li><a href="#avatar-picks">Avatar Picks</a></li>
-<li><a href="#example-world">Example World</a></li>
+<li><a href="#user-content-world-tools">World Tools</a></li>
+<li><a href="#user-content-stat-updates">Stat Updates</a></li>
+<li><a href="#user-content-media-fields">Media Fields</a></li>
+<li><a href="#user-content-avatar-picks">Avatar Picks</a></li>
+<li><a href="#user-content-example-world">Example World</a></li>
 </ul>
 </details>
 
@@ -85,7 +85,12 @@ This page describes the `.json` file of a Formamorph **world**: the file **Expor
 
 > 📄 This page covers world files only. It does not describe save files.
 
+<details><summary>
+
 ## How to Edit a World File by Hand
+
+</summary>
+
 <!-- keywords: json, text editor, manual, raw, modify, notepad, tweak, fields, vscode, outside the app, bulk change, reimport, duplicate created, wont overwrite, open exported, hack -->
 <!-- route: mainMenu.worlds -->
 
@@ -97,28 +102,48 @@ This page describes the `.json` file of a Formamorph **world**: the file **Expor
 
 The import adds a new world. It never replaces the world you exported. Import skips a file that fails to load, and the menu tells you.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## How to Add a Stat
+
+</summary>
+
 <!-- keywords: json, file, list, by hand, manual, schema, field, raw object, property names, regen key, meter entry, required keys -->
 
 1. Add an object to the top-level `stats` list.
 2. Give it a new `id` and a `name`. Scripts and the AI find a stat by its name, so keep names unique.
 3. Set `type` to `"number"`, or to `"percentage"` for a 0–100 stat.
 4. Set `min`, `max`, `value` (the **Base Value**) and `regen`.
-5. Write a `description`, and set `descriptors` to `[]` or to a list of [descriptors](#stat-descriptors).
+5. Write a `description`, and set `descriptors` to `[]` or to a list of [descriptors](#user-content-stat-descriptors).
 
 ```json
 { "id": "stamina", "name": "Stamina", "type": "number", "description": "Energy for hard work",
   "min": 0, "max": 100, "value": 80, "regen": 2, "descriptors": [] }
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## How to Add a Trait
+
+</summary>
+
 <!-- keywords: json, file, list, by hand, manual, schema, field, perk object, modifiers key, groupid, ai text key, unique ids -->
 
 1. Add an object to the top-level `traits` list. For a trait that one entity owns, add it to that entity's `traits` list.
 2. Give it a new `id` and a `name`. Trait ids must be unique across the world and every entity.
 3. Write `playerDescription` and `aiDescription`.
-4. Set `modifiers` to `[]` or to a list of [trait rows](#trait-rows).
-5. To put it in a group, set `groupId` to the [group's](#trait-groups) `id`.
+4. Set `modifiers` to `[]` or to a list of [trait rows](#user-content-trait-rows).
+5. To put it in a group, set `groupId` to the [group's](#user-content-trait-groups) `id`.
 
 ```json
 { "id": "strong", "name": "Strong", "playerDescription": "Above-average strength",
@@ -126,14 +151,24 @@ The import adds a new world. It never replaces the world you exported. Import sk
   "modifiers": [{ "id": "strong-stamina", "kind": "stat", "statId": "stamina", "facet": "max", "amount": 10 }] }
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## How to Add an Entity
+
+</summary>
+
 <!-- keywords: json, file, list, by hand, manual, schema, character, npc, aliases key, pronouns key, location ids, playable flag, summary key -->
 
 1. Add an object to the top-level `entities` list.
 2. Give it a new `id` and a `name`.
 3. Write `playerDescription`, `aiDescription` and, for a long description, `aiSummary`.
-4. Set `locations` to the ids of the locations where the entity is. When the app opens the world, it turns the list into a `kind` and one [Routine](#routines) and drops it. Leave it out for an entity with no fixed place.
-5. To make the entity playable, set `persona` to `true`. See [Persona Marks](#persona-marks).
+4. Set `locations` to the ids of the locations where the entity is. When the app opens the world, it turns the list into a `kind` and one [Routine](#user-content-routines) and drops it. Leave it out for an entity with no fixed place.
+5. To make the entity playable, set `persona` to `true`. See [Persona Marks](#user-content-persona-marks).
 
 ```json
 { "id": "smith", "name": "Mara", "aliases": ["the smith"], "pronouns": "she/her",
@@ -143,7 +178,17 @@ The import adds a new world. It never replaces the world you exported. Import sk
 
 ---
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Reading the Tables
+
+</summary>
+
 <!-- keywords: req column, checkmark meaning, required vs optional, uuid, legend, editor-only meaning, mandatory -->
 
 | Mark | Meaning |
@@ -154,42 +199,62 @@ The import adds a new world. It never replaces the world you exported. Import sk
 
 **Editor-only** fields organize the World Editor. The AI never reads them.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## The File
+
+</summary>
+
 <!-- keywords: top level keys, root object, import refused, wont load, invalid file, minimum valid, skeleton, missing sections -->
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
 | `formamorphKind` | | `"world"` | Export writes it. Import does not need it. |
-| `version` | | String | The app version that wrote the file, such as `"3.1.2"`. See [Versions and Older Files](#versions-and-older-files) |
-| `worldOverview` | ✓ | Object | Name, listing text and world-wide settings. See [worldOverview](#worldoverview) |
-| `stats` | ✓ | [Stat](#stats)[] | The global stats |
-| `statGroups` | | [StatGroup](#stat-groups)[] | Groups for the global stats |
-| `locations` | ✓ | [Location](#locations)[] | Places. A location can nest inside another |
-| `connections` | | [Connection](#connections)[] | Travel links between locations. Absent = travel follows nesting only |
-| `entities` | ✓ | [Entity](#entities)[] | People, creatures, objects and fixtures |
-| `entityGroups` | | [Group](#entity-groups)[] | Editor-only groups for entities |
-| `traits` | ✓ | [Trait](#traits)[] | The world's traits |
-| `traitGroups` | | [TraitGroup](#trait-groups)[] | Groups for the world's traits |
-| `placeholders` | | [Placeholder](#placeholders)[] | The world's shared placeholders |
-| `placeholderGroups` | | [Group](#placeholder-groups)[] | Editor-only groups for shared placeholders |
-| `dictionaries` | ✓ | [Dictionary](#dictionaries)[] | Lore books. Import makes one empty book when the list is absent or empty |
-| `statUpdates` | ✓ | [StatUpdate](#stat-updates)[] | An older field. Write `[]` |
-| `scripts` | | [Script](#scripts)[] | Scripts no stat or trait owns. They run with no `self` |
-| `tools` | | [Tool](#world-tools)[] | The World Tools, in **Tools** tab order. Absent = none |
-| `options` | | [WorldOption](#world-options)[] | The World Options, in **Options** tab order. Absent = none |
-| `items` | | [Item](#items)[] | The world's items, in **Items** tab order. Absent = none |
-| `currencies` | | [Currency](#currencies)[] | The world's money, in order. The first is the **Default**. Absent = none |
-| `slots` | | [Slot](#slots-and-bodies)[] | Where items equip, such as Hand. Absent = none |
-| `bodies` | | [Body](#slots-and-bodies)[] | Which slots each owner has. The first is the **Default**. Absent = no owner has slots |
-| `placements` | | [Placement](#starting-items)[] | The Starting Items. Absent = none |
-| `effects` | | [Effect](#effects)[] | The world's Effects. Absent = none |
-| `effectGroups` | | [Group](#effect-groups)[] | Editor-only groups for Effects. Absent = none |
+| `version` | | String | The app version that wrote the file, such as `"3.1.2"`. See [Versions and Older Files](#user-content-versions-and-older-files) |
+| `worldOverview` | ✓ | Object | Name, listing text and world-wide settings. See [worldOverview](#user-content-worldoverview) |
+| `stats` | ✓ | [Stat](#user-content-stats)[] | The global stats |
+| `statGroups` | | [StatGroup](#user-content-stat-groups)[] | Groups for the global stats |
+| `locations` | ✓ | [Location](#user-content-locations)[] | Places. A location can nest inside another |
+| `connections` | | [Connection](#user-content-connections)[] | Travel links between locations. Absent = travel follows nesting only |
+| `entities` | ✓ | [Entity](#user-content-entities)[] | People, creatures, objects and fixtures |
+| `entityGroups` | | [Group](#user-content-entity-groups)[] | Editor-only groups for entities |
+| `traits` | ✓ | [Trait](#user-content-traits)[] | The world's traits |
+| `traitGroups` | | [TraitGroup](#user-content-trait-groups)[] | Groups for the world's traits |
+| `placeholders` | | [Placeholder](#user-content-placeholders)[] | The world's shared placeholders |
+| `placeholderGroups` | | [Group](#user-content-placeholder-groups)[] | Editor-only groups for shared placeholders |
+| `dictionaries` | ✓ | [Dictionary](#user-content-dictionaries)[] | Lore books. Import makes one empty book when the list is absent or empty |
+| `statUpdates` | ✓ | [StatUpdate](#user-content-stat-updates)[] | An older field. Write `[]` |
+| `scripts` | | [Script](#user-content-scripts)[] | Scripts no stat or trait owns. They run with no `self` |
+| `tools` | | [Tool](#user-content-world-tools)[] | The World Tools, in **Tools** tab order. Absent = none |
+| `options` | | [WorldOption](#user-content-world-options)[] | The World Options, in **Options** tab order. Absent = none |
+| `items` | | [Item](#user-content-items)[] | The world's items, in **Items** tab order. Absent = none |
+| `currencies` | | [Currency](#user-content-currencies)[] | The world's money, in order. The first is the **Default**. Absent = none |
+| `slots` | | [Slot](#user-content-slots-and-bodies)[] | Where items equip, such as Hand. Absent = none |
+| `bodies` | | [Body](#user-content-slots-and-bodies)[] | Which slots each owner has. The first is the **Default**. Absent = no owner has slots |
+| `placements` | | [Placement](#user-content-starting-items)[] | The Starting Items. Absent = none |
+| `effects` | | [Effect](#user-content-effects)[] | The world's Effects. Absent = none |
+| `effectGroups` | | [Group](#user-content-effect-groups)[] | Editor-only groups for Effects. Absent = none |
 
 A stored world also has an `id`. Export leaves it out, and import gives the world a new one.
 
 > ⚠️ **Import refuses a world without `worldOverview`, `stats`, `locations`, `entities`, `traits` and `statUpdates`.** An empty list is enough.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Versions and Older Files
+
+</summary>
+
 <!-- keywords: backward compatible, legacy, outdated world, upgrade, deprecated keys, renamed properties, compatibility, converted automatically, migration, old version, old file -->
 
 Import runs every world through a migration. The migration changes an older shape into the current one, so a file from any version loads. These older forms still load:
@@ -214,9 +279,9 @@ Import runs every world through a migration. The migration changes an older shap
 | An entity link to a trait outside Blueprints | Removed, with its overrides |
 | A stat's `beforeCode` and `code` | Scripts with the timings `"before"` and `"after"` |
 | A script that uses `stats.find(…)` | The same code with the stat map |
-| A root `customPlayerVRM` | An Avatar in `worldOverview.vrmStore`. See [Avatar Picks](#avatar-picks) |
+| A root `customPlayerVRM` | An Avatar in `worldOverview.vrmStore`. See [Avatar Picks](#user-content-avatar-picks) |
 | An entity `startingLocationId` | Removed. A persona's Starts are where it can start |
-| An Option value's `statChanges`, and a Boolean Option's `onStatChanges` and `offStatChanges` (3.9.0 and older) | `modifiers`, `onModifiers` and `offModifiers` [rows](#option-rows). A change with no `type` did nothing, so it's dropped |
+| An Option value's `statChanges`, and a Boolean Option's `onStatChanges` and `offStatChanges` (3.9.0 and older) | `modifiers`, `onModifiers` and `offModifiers` [rows](#user-content-option-rows). A change with no `type` did nothing, so it's dropped |
 | An entity `starts` and `traversable` (3.7.0 and older) | One Routine with no gate, named "Routine 1", that holds them |
 | A stat with `type: "list"` | A `number` stat at its `min`. The items are dropped |
 | A Stomach, Fatness or Breastsize stat with no `morphBindings` | The matching body morphs |
@@ -228,7 +293,17 @@ Import runs every world through a migration. The migration changes an older shap
 
 Write new files in the current shape. A file with `scripts` loads in an older version of the app, but its scripts don't run there.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## worldOverview
+
+</summary>
+
 <!-- keywords: metadata block, title key, system prompt key, music key, welcome markdown, replace narration prompt, creator, tag array, persona restriction keys -->
 
 | Field | Req. | Type | Meaning |
@@ -236,17 +311,17 @@ Write new files in the current shape. A file with `scripts` loads in an older ve
 | `name` | ✓ | String | The world's name |
 | `description` | ✓ | String | The **Player-Facing Description**: card and listing text. The AI never reads it |
 | `author` | ✓ | String | Free text that names the author |
-| `thumbnail` | ✓ | [Image link](#media-fields) \| `null` | The card image |
-| `bgm` | ✓ | [Sound link](#media-fields) \| `null` | Background music |
-| `mediaList` | | Object | The world's [Media List](#media-fields): its named images and sounds, keyed by `id`. Absent = none |
+| `thumbnail` | ✓ | [Image link](#user-content-media-fields) \| `null` | The card image |
+| `bgm` | ✓ | [Sound link](#user-content-media-fields) \| `null` | Background music |
+| `mediaList` | | Object | The world's [Media List](#user-content-media-fields): its named images and sounds, keyed by `id`. Absent = none |
 | `systemPrompt` | ✓ | String | The **AI-Facing Description**: what the AI reads about the world. Players never see it |
 | `tags` | ✓ | String[] | Listing tags |
 | `vrmStore` | | Object | The world's Avatars, keyed by `id`. Each value is `{ "name": String, "file": MediaAsset, "hash": String }`. `hash` is optional. Entities refer to an entry by `id` through `vrmPick` |
-| `legacyVrmFallback` | | [Avatar pick](#avatar-picks) | Written by the migration of an older world, not for authors. It gives the played entity an Avatar when that entity has none. Absent = no fallback |
+| `legacyVrmFallback` | | [Avatar pick](#user-content-avatar-picks) | Written by the migration of an older world, not for authors. It gives the played entity an Avatar when that entity has none. Absent = no fallback |
 | `readme` | | String | Markdown the player sees when play starts |
 | `introReadme` | | String | Markdown the player sees on the first setup screen. It shares the readme's on and off switch |
 | `promptOverrides` | | Object | The world's **Custom Prompts**. See below. Absent = the player's prompts |
-| `openings` | | [Opening](#openings)[] | The world's own openings, in order |
+| `openings` | | [Opening](#user-content-openings)[] | The world's own openings, in order |
 | `openingWeights` | | Object | Draw weight per opening `id`. A missing entry weighs 1. `0` keeps an opening and never draws it |
 | `defaultTime` | | `"night"` \| `"dawn"` \| `"morning"` \| `"midday"` \| `"afternoon"` \| `"evening"` | The time of day a game starts at when the drawn opening has no `time`. Absent = the AI reads it from page one |
 | `weather` | | Object | The world's Weather: `{ "allowed": String[], "defaultWeather": String }`. `allowed` lists any of `"clear"`, `"rain"`, `"snow"`, `"storm"`, `"blizzard"`, `"hail"`, `"fog"`, `"sandstorm"`, `"ashfall"`, `"fallingLeaves"` and `"brightSun"`. One kind is the weather all story long; two or more let the story change it; empty = Clear alone. `defaultWeather` is an allowed kind, and is optional. Absent = Clear alone |
@@ -259,7 +334,7 @@ See [Starting Persona](Persona-Authoring#starting-persona) for how `startPersona
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
-| `images` | ✓ | [Gallery image](#media-fields)[] | One or more images. During the game, the Map shows the first visible one. A condition with no `owner` reads the played persona. The editor's canvas shows the first |
+| `images` | ✓ | [Gallery image](#user-content-media-fields)[] | One or more images. During the game, the Map shows the first visible one. A condition with no `owner` reads the played persona. The editor's canvas shows the first |
 | `frame` | ✓ | Object | `{ "x", "y", "width", "height" }` in canvas units. Every image fits inside it at its own aspect ratio |
 | `opacity` | ✓ | Number | From `0` to `1` |
 
@@ -274,7 +349,17 @@ See [Starting Persona](Persona-Authoring#starting-persona) for how `startPersona
 | `statUpdatesPrompt` | String | Replaces the stat updates system prompt |
 | `statUpdatesPromptEnabled` | Boolean | `false` keeps the text and does not use it |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Stats
+
+</summary>
+
 <!-- keywords: meter properties, threshold bands, morph bindings, code keys, lock flags, bonus object, percent unit, hidden flag -->
 
 Each stat is a number the game tracks. A stat in the top-level `stats` is global. A stat in an entity's `stats` is the entity's own, with the same fields. The AI reads it, and a [script](ScriptsGuide) can calculate it.
@@ -291,16 +376,16 @@ Each stat is a number the game tracks. A stat in the top-level `stats` is global
 | `starting` | | Number | The value a save gets when it did not have this stat yet. A new game also measures turn one's change from it. Absent = `value`. Keep it equal to `value` |
 | `regen` | ✓ | Number | The change per story hour. Negative drains |
 | `regenUnit` | | `"minutes"` \| `"hours"` \| `"days"` \| `"weeks"` | The span the editor shows **Regen** per. `regen` stays per hour. Absent = `"hours"` |
-| `descriptors` | ✓ | [Descriptor](#stat-descriptors)[] | Text for each band of values |
+| `descriptors` | ✓ | [Descriptor](#user-content-stat-descriptors)[] | Text for each band of values |
 | `thresholdUnit` | | `"raw"` \| `"percent"` | What a descriptor's `threshold` measures. `"raw"` = the stat's own units. `"percent"` = a percent of `min` to `max`. Absent = `"raw"`. A `percentage` stat is always percent |
-| `scripts` | | [Script](#scripts)[] | Code with this stat as `self`. See the [Scripts Guide](ScriptsGuide) |
+| `scripts` | | [Script](#user-content-scripts)[] | Code with this stat as `self`. See the [Scripts Guide](ScriptsGuide) |
 | `morphBindings` | | `{ name, by? }`[] | Avatar sliders this stat changes. From `min` to `max`, the stat adds 0 up to `by` to slider `name`. Absent `by` = 1. A negative `by` makes the slider smaller. The changes of several stats on one slider add up |
 | `colorBindings` | | `{ channel, color }`[] | Avatar colors this stat blends toward `color` (`#rrggbb`), in OKLab. `channel` is `skin`, `eye` or `hair`, once each. From `min` to `max`, the blend goes from 0 to the full target, and stops there. Several stats on one channel apply in stat-tree order. Avatars only |
-| `enabledWhen` | | [Requirement Row](#trait-requirements)[] | The **Enabled** rows: the stat is live while any row holds. Off, the player and the AI don't see it, and regen and code stop. A condition with no `owner` reads the stat's holder: the played persona for a world stat, else the entity that holds it. Absent or empty = always on |
+| `enabledWhen` | | [Requirement Row](#user-content-trait-requirements)[] | The **Enabled** rows: the stat is live while any row holds. Off, the player and the AI don't see it, and regen and code stop. A condition with no `owner` reads the stat's holder: the played persona for a world stat, else the entity that holds it. Absent or empty = always on |
 | `hidden` | | Boolean | `true` hides the stat from the player. The AI still reads it, and regen and code still run |
 | `noIncrease` / `noDecrease` | | Boolean | The AI can't raise or lower the value |
 | `noIncreaseMax` / `noDecreaseMax` | | Boolean | The AI can't raise or lower the max |
-| `groupId` | | String \| `null` | The [stat group's](#stat-groups) `id`. Absent, `null` or a group the owner lacks = the top level |
+| `groupId` | | String \| `null` | The [stat group's](#user-content-stat-groups) `id`. Absent, `null` or a group the owner lacks = the top level |
 | `order` | | Number | The order among the stats and groups with the same parent |
 
 > 🔁 Files from Formamorph 3.9 and earlier carry a stat's `enabled: false` and a trait's or Option's `statToggles`. The app reads them as `enabledWhen` rows: each "on" toggle becomes a row that checks its trait or Option value, each "off" toggle a **Not** condition, and a stat that started off with nothing to turn it on gets a row that never holds.
@@ -314,7 +399,7 @@ A script is one box of code with a timing. A stat, a trait, an item and the worl
 |---|---|---|---|
 | `id` | ✓ | String | Unique id |
 | `name` | | String | The script's name. Absent = the owner and timing name it |
-| `timing` | ✓ | `"before"` \| `"after"` \| `"output"` \| `"start"` \| `"switch"` | When it runs. `"before"` runs before the AI's turn, and its changes reach that turn's prompt. `"after"` runs after the AI's changes and regen. `"output"` runs on each completed narration sentence. `"start"` runs once on a new game's opening turn. `"switch"` runs when a trait turns on or off. An item takes [its own timings](#items) |
+| `timing` | ✓ | `"before"` \| `"after"` \| `"output"` \| `"start"` \| `"switch"` | When it runs. `"before"` runs before the AI's turn, and its changes reach that turn's prompt. `"after"` runs after the AI's changes and regen. `"output"` runs on each completed narration sentence. `"start"` runs once on a new game's opening turn. `"switch"` runs when a trait turns on or off. An item takes [its own timings](#user-content-items) |
 | `code` | ✓ | String | The JavaScript |
 | `order` | | Number | Run position within the timing. Scripts with an `order` run first, lowest first. The rest run after them, world scripts first, then each stat's in stat order |
 
@@ -329,7 +414,7 @@ A descriptor gives the AI a word or phrase for a band of values.
 | `id` | ✓ | String \| Number | Unique id |
 | `threshold` | ✓ | Number | The top of the band, in the stat's `thresholdUnit` |
 | `description` | ✓ | String | The text the AI reads while the value is in the band |
-| `placeholderPins` | | [Pin](#placeholder-pins)[] | Placeholder values pinned while the value is in the band |
+| `placeholderPins` | | [Pin](#user-content-placeholder-pins)[] | Placeholder values pinned while the value is in the band |
 
 The lowest band that holds the value wins, in any list order. A value above every threshold has no descriptor.
 
@@ -361,7 +446,7 @@ A group holds stats and other groups. The world's `statGroups` group the global 
 | `aiVisible` | | Boolean | `false` keeps the heading from the AI. Its stats move up one level. Absent = `true` |
 | `parentId` | ✓ | String \| `null` | The parent group's `id`. `null` = the top level |
 | `order` | | Number | The order among the stats and groups with the same parent |
-| `system` | | `"blueprints"` | Marks the world's Blueprints group. Its stats are [Blueprint stats](World-Editor-Stats#blueprint-stats-and-links), which reach play only through an entity's [stat link](#stat-links). Only one world group has it. An entity's group never has it |
+| `system` | | `"blueprints"` | Marks the world's Blueprints group. Its stats are [Blueprint stats](World-Editor-Stats#blueprint-stats-and-links), which reach play only through an entity's [stat link](#user-content-stat-links). Only one world group has it. An entity's group never has it |
 
 ### Stat Links
 
@@ -378,9 +463,19 @@ A stat link gives a Blueprint stat or stat group to an entity. During the game, 
 | `overrides` | | Object | Overrides per stat. The key is the original stat's `id`. A linked group keys each of its stats here |
 | `keyNames` | | Object | Outside a world only, such as in an entity file: stat `id` to name, for each key of `overrides` |
 
-Each override map can hold any [stat field](#stats) except `id`, `name`, `starting`, `groupId` and `order`. `value` is the **Base Value**. Each field holds `{ "value": …, "blueprint": … }`, as on a [trait link](#trait-links). An entity links each original stat one time.
+Each override map can hold any [stat field](#user-content-stats) except `id`, `name`, `starting`, `groupId` and `order`. `value` is the **Base Value**. Each field holds `{ "value": …, "blueprint": … }`, as on a [trait link](#user-content-trait-links). An entity links each original stat one time.
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ## Traits
+
+</summary>
+
 <!-- keywords: perk properties, prerequisite object, pick limits keys, mode values, default flag, category object, template folder flag, toggle flag -->
 
 A trait describes the player or an entity. The player picks traits before play. An entity can own traits too.
@@ -391,18 +486,18 @@ A trait describes the player or an entity. The player picks traits before play. 
 | `name` | ✓ | String | The name |
 | `playerDescription` | | String | What the player reads on the setup screen |
 | `aiDescription` | | String | What the AI reads while the trait is active |
-| `modifiers` | ✓ | [Trait row](#trait-rows)[] | Changes to stats while the trait is active. A global trait changes global stats. An entity's trait changes the entity's own stats, and global stats through a `"global"` row |
-| `groupId` | | String \| `null` | The [group's](#trait-groups) `id`. Absent or `null` = the top level |
+| `modifiers` | ✓ | [Trait row](#user-content-trait-rows)[] | Changes to stats while the trait is active. A global trait changes global stats. An entity's trait changes the entity's own stats, and global stats through a `"global"` row |
+| `groupId` | | String \| `null` | The [group's](#user-content-trait-groups) `id`. Absent or `null` = the top level |
 | `order` | | Number | The order among items in the same group |
 | `isDefault` | | Boolean | The trait starts selected |
 | `playerToggle` | | Boolean | The player can switch the trait on and off during the game |
 | `mode` | | `"alwaysOn"` \| `"hidden"` | Absent = Optional: the player picks. `"alwaysOn"` is active while its requirements hold, and the player can't switch it. `"hidden"` acts as `"alwaysOn"`, and the player never sees it. Both ignore `isDefault` and `playerToggle` |
-| `requires` | | [Requirement row](#trait-requirements)[] | Any one row that holds makes the trait available. Absent or empty = always available |
-| `placeholderPins` | | [Pin](#placeholder-pins)[] | Placeholder values pinned while the trait is active |
-| `body` | | `{ "pick"? }` | The Body its owner takes while the trait is active. `pick` is a [Body pick](#slots-and-bodies) other than absent. No `pick` = the row sets no Body |
+| `requires` | | [Requirement row](#user-content-trait-requirements)[] | Any one row that holds makes the trait available. Absent or empty = always available |
+| `placeholderPins` | | [Pin](#user-content-placeholder-pins)[] | Placeholder values pinned while the trait is active |
+| `body` | | `{ "pick"? }` | The Body its owner takes while the trait is active. `pick` is a [Body pick](#user-content-slots-and-bodies) other than absent. No `pick` = the row sets no Body |
 | `morphPins` | | `{ "name", "value" }`[] | Avatar sliders held at `value` while the trait is active, in place of the player's own. Any number. Bound stats add on top. When two active traits set one slider, the one switched on last wins. A link can't override it |
 | `colorPins` | | `{ "channel", "color" }`[] | Avatar colors (`skin`, `eye` or `hair`, once each) set to `color` (`#rrggbb`) while the trait is active, in place of the player's own. Bound stats blend on from it. When two active traits set one channel, the one switched on last wins. A link can't override it. Avatars only |
-| `scripts` | | [Script](#scripts)[] | Code with this trait as `self`. It runs while the trait is active. See the [Scripts Guide](ScriptsGuide) |
+| `scripts` | | [Script](#user-content-scripts)[] | Code with this trait as `self`. It runs while the trait is active. See the [Scripts Guide](ScriptsGuide) |
 
 See [World Editor: Traits](World-Editor-Traits) for how modes, requirements and pick counts behave during the game.
 
@@ -427,7 +522,7 @@ Each requirement has a `kind`:
 | `"group"` | `id`, `name`, `owner` | The owner has any trait in the group with this `id` |
 | `"playingAs"` | `id`, `name` | The player plays as the entity with this `id` |
 | `"stat"` | `id`, `name`, `owner`, `operator`, `value`, `unit` | The owner's stat with this `id` compares true against `value` |
-| `"item"` | `id`, `name`, `owner`, `status`, `state`, `identity` | The owner has an instance of the [item](#items) with this `id`: any instance under `status: "owned"`, or an equipped one under `"equipped"` |
+| `"item"` | `id`, `name`, `owner`, `status`, `state`, `identity` | The owner has an instance of the [item](#user-content-items) with this `id`: any instance under `status: "owned"`, or an equipped one under `"equipped"` |
 | `"time"` | `dayparts` | The story clock's time of day is one of `dayparts` |
 | `"weather"` | `kinds` | The world's weather is one of `kinds` |
 | `"opening"` | `openings` | The game started from one of `openings` |
@@ -459,13 +554,23 @@ A group holds traits and other groups. Both the world and each entity have a `tr
 | `order` | | Number | The order among items with the same parent |
 | `minPicks` | | Number | The fewest traits placed directly in the group that must be active. Absent = 0 |
 | `maxPicks` | | Number | The most traits placed directly in the group that can be active. Absent = no limit. `1` shows radio buttons |
-| `system` | | `"blueprints"` | Marks the world's [Blueprints](#blueprints) group. Only one world group has it, at the top level |
+| `system` | | `"blueprints"` | Marks the world's [Blueprints](#user-content-blueprints) group. Only one world group has it, at the top level |
 
 ### Blueprints
 
-The world group with `system: "blueprints"`, and every group below it, holds Blueprints items. The player never picks a Blueprints trait. It reaches play only through an entity's [link](#trait-links). Only a Blueprints trait or group can be linked.
+The world group with `system: "blueprints"`, and every group below it, holds Blueprints items. The player never picks a Blueprints trait. It reaches play only through an entity's [link](#user-content-trait-links). Only a Blueprints trait or group can be linked.
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ## Locations
+
+</summary>
+
 <!-- keywords: place properties, parent key, travel link object, two-way legs, spawn flag, backdrop key, map coordinates, hint key -->
 
 | Field | Req. | Type | Meaning |
@@ -476,18 +581,18 @@ The world group with `system: "blueprints"`, and every group below it, holds Blu
 | `aiDescription` | | String | The full description the AI reads |
 | `aiSummary` | | String | A short description the AI reads where the full one is too long |
 | `description` | | String | An older field. The player reads it when `playerDescription` is absent |
-| `images` | | [Gallery image](#media-fields)[] | The gallery, in author order. During the game, the backdrop shows the first visible image |
+| `images` | | [Gallery image](#user-content-media-fields)[] | The gallery, in author order. During the game, the backdrop shows the first visible image |
 | `imageTags` | | String | Comma-separated tags for image generation |
-| `ambientSound` | | [Sound link](#media-fields) | Looping sound |
+| `ambientSound` | | [Sound link](#user-content-media-fields) | Looping sound |
 | `sheltered` | | `true` | The player feels no weather here. Child locations don't inherit it. Read only while the world allows a kind other than Clear. Absent = open to the weather |
 | `isStarting` | | Boolean | A new game can start here. One marked = every game starts there. Several = the player picks. None = any location. A played entity's Start places join the choices |
 | `parentId` | | String \| `null` | The parent location's `id`. Absent or `null` = the top level. List order is the order among siblings |
-| `enabledWhen` | | [Requirement Row](#trait-requirements)[] | The **Enabled** rows: the location and the locations inside it are in the game while any row holds. A condition with no `owner` reads the played persona. Absent or empty = always on |
-| `unlockedWhen` | | [Requirement Row](#trait-requirements)[] | The **Unlocked** rows: the player may travel into the location and the locations inside it while any row holds. A condition with no `owner` reads the played persona. Absent or empty = never locked |
+| `enabledWhen` | | [Requirement Row](#user-content-trait-requirements)[] | The **Enabled** rows: the location and the locations inside it are in the game while any row holds. A condition with no `owner` reads the played persona. Absent or empty = always on |
+| `unlockedWhen` | | [Requirement Row](#user-content-trait-requirements)[] | The **Unlocked** rows: the player may travel into the location and the locations inside it while any row holds. A condition with no `owner` reads the played persona. Absent or empty = never locked |
 | `lockedText` | | string | What the player reads on the location while it's locked, in place of what unlocks it. Placeholders fill in |
 | `canvasPosition` | | `{ "x", "y" }` | Editor-only. The location's place on the Locations canvas, relative to its parent. Absent = automatic |
-| `placeholderPins` | | [Pin](#placeholder-pins)[] | Placeholder values pinned while the player is here. A child location does not get its parent's pins |
-| `openings` | | [Opening](#openings)[] | Openings that draw when a game starts at this exact location |
+| `placeholderPins` | | [Pin](#user-content-placeholder-pins)[] | Placeholder values pinned while the player is here. A child location does not get its parent's pins |
+| `openings` | | [Opening](#user-content-openings)[] | Openings that draw when a game starts at this exact location |
 | `openingWeights` | | Object | Draw weight per opening `id`, as in `worldOverview` |
 
 ### Connections
@@ -505,7 +610,17 @@ A connection is a travel link between two locations. A connection between two lo
 
 A connection needs at least one leg. Both legs = two-way. A leg has one optional field, `hint`: how the trip is made, such as "through the old gate". The AI reads it after the destination's name when the destination is one step away.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Entities
+
+</summary>
+
 <!-- keywords: npc properties, character object, persona marks, nickname list, gallery array, link object keys, card file extras, folder key -->
 
 | Field | Req. | Type | Meaning |
@@ -517,40 +632,40 @@ A connection needs at least one leg. Both legs = two-way. A leg has one optional
 | `type` | | String | An optional category label |
 | `strangerName` | | String | The **Stranger Name**: what the player calls the entity before meeting it. Absent = the player has met it from the start. See [Strangers](World-Editor-Entities#strangers) |
 | `strangerDescription` | | String | The **Stranger Description**: what the player reads about the entity before meeting it |
-| `persona` | | Boolean | The **Persona** mark. See [Persona Marks](#persona-marks) |
+| `persona` | | Boolean | The **Persona** mark. See [Persona Marks](#user-content-persona-marks) |
 | `personaOnly` | | Boolean | The entity exists only while the player plays it |
 | `customPersona` | | Boolean | The **Custom Persona** mark |
-| `body` | | [Body pick](#slots-and-bodies) | The Body it equips into. Absent = the Default |
+| `body` | | [Body pick](#user-content-slots-and-bodies) | The Body it equips into. Absent = the Default |
 | `playerDescription` | | String | What the player reads |
 | `aiDescription` | | String | The full description the AI reads |
 | `aiSummary` | | String | A short description the AI reads where the full one is too long |
-| `images` | | [Gallery image](#media-fields)[] | The gallery, in author order. The first image is the main one |
+| `images` | | [Gallery image](#user-content-media-fields)[] | The gallery, in author order. The first image is the main one |
 | `tags` | | String[] | Listing tags for Community Creations |
 | `imageTags` | | String | Comma-separated tags for image generation |
-| `sound` | | [Sound link](#media-fields) | A sound. A library entity holds a `MediaAsset` |
-| `model` | | [MediaAsset](#media-fields) | A 3D model |
-| `vrmPick` | | [Avatar pick](#avatar-picks) | The entity's Avatar. Absent = none |
+| `sound` | | [Sound link](#user-content-media-fields) | A sound. A library entity holds a `MediaAsset` |
+| `model` | | [MediaAsset](#user-content-media-fields) | A 3D model |
+| `vrmPick` | | [Avatar pick](#user-content-avatar-picks) | The entity's Avatar. Absent = none |
 | `locations` | | String[] | Only for the Persona-Only entity and the Custom Persona, which have no `kind`: the `id`s of the locations where the player can start as it. A Unique or a Generic entity has none; its `routines` say where it can be |
-| `enabledWhen` | | [Requirement Row](#trait-requirements)[] | The **Enabled** rows: the entity is in the game while any row holds. A condition with no `owner` reads the entity itself. Absent or empty = always on |
+| `enabledWhen` | | [Requirement Row](#user-content-trait-requirements)[] | The **Enabled** rows: the entity is in the game while any row holds. A condition with no `owner` reads the entity itself. Absent or empty = always on |
 | `kind` | | `"unique"` \| `"generic"` | A Unique entity is one body in one place. A Generic entity runs every Start at once, one presence each. Absent for the Persona-Only entity, the Custom Persona and an entity with no locations |
-| `routines` | | [Routine](#routines)[] | Only with a `kind`: the entity's Routines, in priority order. At least one |
+| `routines` | | [Routine](#user-content-routines)[] | Only with a `kind`: the entity's Routines, in priority order. At least one |
 | `knownIn` | | `"nowhere"` \| String[] | **Known In**: where the AI knows of the entity while it isn't present. `"nowhere"`, or location `id`s, each with every location below it. Absent = **Nearby** |
 | `onMap` | | `"onceMet"` \| `"whenNearby"` \| `"never"` | **On Map**: how the player's map shows the entity. Absent = `"always"`. A value this build does not know reads as `"always"` |
 | `relationships` | | `{ "targetId", "label" }`[] | **Relationships**, in author order, at most one per target. `targetId` is another entity's `id`, or `"you"` for the played persona. `label` is the target's role toward this entity |
-| `groupId` | | String \| `null` | Editor-only. The [entity group's](#entity-groups) `id`. Absent or `null` = no group |
+| `groupId` | | String \| `null` | Editor-only. The [entity group's](#user-content-entity-groups) `id`. Absent or `null` = no group |
 | `order` | | Number | Editor-only. The order in its group |
-| `openings` | | [Opening](#openings)[] | The entity's own openings |
+| `openings` | | [Opening](#user-content-openings)[] | The entity's own openings |
 | `openingWeights` | | Object | Draw weight per opening `id`, as in `worldOverview` |
-| `placeholders` | | [Placeholder](#placeholders)[] | Placeholders the entity owns, and its [copies](#copies) |
-| `traits` | | [Trait](#traits)[] | Traits the entity owns. They describe it to the AI. They are the player's when the player plays it |
-| `traitGroups` | | [TraitGroup](#trait-groups)[] | Groups for the entity's own traits |
-| `traitLinks` | | [TraitLink](#trait-links)[] | Links to Blueprints traits and groups |
+| `placeholders` | | [Placeholder](#user-content-placeholders)[] | Placeholders the entity owns, and its [copies](#user-content-copies) |
+| `traits` | | [Trait](#user-content-traits)[] | Traits the entity owns. They describe it to the AI. They are the player's when the player plays it |
+| `traitGroups` | | [TraitGroup](#user-content-trait-groups)[] | Groups for the entity's own traits |
+| `traitLinks` | | [TraitLink](#user-content-trait-links)[] | Links to Blueprints traits and groups |
 | `traitPlacement` | | `{ "groupId", "order" }` | Where the entity's node sits in the world's Traits tree. `groupId` is a world group `id` or `null` for the top level. Absent = the end of the top level |
-| `stats` | | [Stat](#stats)[] | Stats the entity owns, in order. They are the persona's stats when the player plays it |
-| `statGroups` | | [StatGroup](#stat-groups)[] | Groups for the entity's own stats |
-| `statLinks` | | [StatLink](#stat-links)[] | Links to Blueprint stats and stat groups |
+| `stats` | | [Stat](#user-content-stats)[] | Stats the entity owns, in order. They are the persona's stats when the player plays it |
+| `statGroups` | | [StatGroup](#user-content-stat-groups)[] | Groups for the entity's own stats |
+| `statLinks` | | [StatLink](#user-content-stat-links)[] | Links to Blueprint stats and stat groups |
 | `statPlacement` | | `{ "groupId", "order" }` | Where the entity's node sits in the world's Stats tree, as `traitPlacement` does for Traits |
-| `link` | | [ContentLink](#linked-copies) | What library item this copy follows. Absent = it follows nothing |
+| `link` | | [ContentLink](#user-content-linked-copies) | What library item this copy follows. Absent = it follows nothing |
 
 #### Routines
 
@@ -560,9 +675,9 @@ A Routine is one way an entity with a `kind` lives. An entity with one Routine a
 |---|---|---|
 | `id` | String | Unique within the entity |
 | `name` | String | The author's name, such as `"Routine 1"` |
-| `requires` | [Requirement Row](#trait-requirements)[] | When the Routine applies: while any row holds. A condition with no `owner` reads the entity itself. Absent or empty = always. This build stores it but doesn't read it yet; the first Routine always applies |
+| `requires` | [Requirement Row](#user-content-trait-requirements)[] | When the Routine applies: while any row holds. A condition with no `owner` reads the entity itself. Absent or empty = always. This build stores it but doesn't read it yet; the first Routine always applies |
 | `traversable` | `"anywhere"` \| String[] | Where a Unique entity may be led or called beyond its schedule: anywhere, or exact location `id`s. Absent = an empty list: its schedule places only. A Generic entity ignores it |
-| `starts` | [Start](#starts)[] | The Routine's beginnings, in author order. A Unique entity picks one by `weight` in each new game. A Generic entity runs all of them |
+| `starts` | [Start](#user-content-starts)[] | The Routine's beginnings, in author order. A Unique entity picks one by `weight` in each new game. A Generic entity runs all of them |
 
 ```json
 "routines": [{
@@ -626,7 +741,7 @@ One entity at most has `customPersona`, at the top level of the Traits tree. In 
 
 ### Trait Links
 
-A link gives a [Blueprints](#blueprints) trait or group to an entity. The entity does not get its own trait. The link takes every change to its original, except in the fields it overrides.
+A link gives a [Blueprints](#user-content-blueprints) trait or group to an entity. The entity does not get its own trait. The link takes every change to its original, except in the fields it overrides.
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
@@ -660,11 +775,21 @@ An entity file, or an entity in the library, can also carry these fields. The ap
 
 | Field | Type | Meaning |
 |---|---|---|
-| `sharedPlaceholders` | [Placeholder](#placeholders)[] | The world placeholders the entity's chips use |
-| `blueprints` | [Placeholder](#placeholders)[] | The blueprints the entity's copies read |
+| `sharedPlaceholders` | [Placeholder](#user-content-placeholders)[] | The world placeholders the entity's chips use |
+| `blueprints` | [Placeholder](#user-content-placeholders)[] | The blueprints the entity's copies read |
 | `locationRefs` | `{ "id", "name" }`[] | The locations the entity stood in, by name |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Openings
+
+</summary>
+
 <!-- keywords: greeting object, first message key, action or narration, self flag, kind values, intro entry -->
 
 An opening is one way a game can start. The world, each location and each entity have an `openings` list.
@@ -672,7 +797,7 @@ An opening is one way a game can start. The world, each location and each entity
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
 | `id` | ✓ | String | Unique within its owner. `openingWeights` uses it as the key |
-| `text` | ✓ | String | The text. It can hold [chips](#chips-in-text) |
+| `text` | ✓ | String | The text. It can hold [chips](#user-content-chips-in-text) |
 | `kind` | ✓ | `"action"` \| `"narration"` | `"action"` fills the player's input box. `"narration"` is page one, as written |
 | `self` | | `true` | A Self opening. It draws only while the player plays its owner. Only an entity with the Persona or Custom Persona mark can own one. Absent = an Others opening |
 | `time` | | `"night"` \| `"dawn"` \| `"morning"` \| `"midday"` \| `"afternoon"` \| `"evening"` | The time of day a game from this opening starts at. Absent = the world's `defaultTime` |
@@ -680,7 +805,17 @@ An opening is one way a game can start. The world, each location and each entity
 
 See [World Editor: Openings](World-Editor-Openings) for which openings draw.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Placeholders
+
+</summary>
+
 <!-- keywords: token syntax, double brace format, write token manually, random list object, weights map, pin object, roll flag, variable properties, override map -->
 
 A placeholder is a named value that a chip shows in text. The world's `placeholders` are shared. An entity's, an item's or a book's `placeholders` belong to it.
@@ -694,9 +829,9 @@ A placeholder is a named value that a chip shows in text. The world's `placehold
 | `roll` | | Boolean | `true` = a Wildcard, which draws one value per game. `false` = an Object, which joins all values with `", "`. Absent = a Wildcard with two or more values. With one value, the placeholder is a Variable |
 | `ownerId` | | String | The placeholder this one belongs to. Absent = the top level |
 | `sharedWeights` | | Object | Draw weights this placeholder sets on shared placeholders it reaches through its values. The outer key is a path of `id`s joined with `/`. The inner map is like `weights` |
-| `blueprintId` | | String | Makes this a [copy](#copies) of that blueprint |
+| `blueprintId` | | String | Makes this a [copy](#user-content-copies) of that blueprint |
 | `valueOverrides` | | Object | On a copy: changes per blueprint value `id` |
-| `groupId` | | String \| `null` | Editor-only. A shared placeholder's [group](#placeholder-groups) `id`. Absent or `null` = no group |
+| `groupId` | | String \| `null` | Editor-only. A shared placeholder's [group](#user-content-placeholder-groups) `id`. Absent or `null` = no group |
 
 Each value:
 
@@ -704,7 +839,7 @@ Each value:
 |---|---|---|---|
 | `id` | ✓ | String | Unique id. Pins and weights use it |
 | `text` | ✓ | String | The text. It can hold chips. A value that is exactly one chip makes that placeholder a part of this one |
-| `pins` | | [Pin](#placeholder-pins)[] | Placeholder values pinned while this value is the drawn one |
+| `pins` | | [Pin](#user-content-placeholder-pins)[] | Placeholder values pinned while this value is the drawn one |
 
 See [World Editor: Placeholders](World-Editor-Placeholders) for kinds, parts and weights.
 
@@ -720,7 +855,7 @@ A pin sets one placeholder to one value while its source is active. Traits, loca
 
 ### Copies
 
-A world shared placeholder in the [Blueprints group](#placeholder-groups), or a group below it, is a **blueprint**. An entity holds a copy of each blueprint its traits need, in its own `placeholders`, with `blueprintId` set. The app makes copies when it loads the world.
+A world shared placeholder in the [Blueprints group](#user-content-placeholder-groups), or a group below it, is a **blueprint**. An entity holds a copy of each blueprint its traits need, in its own `placeholders`, with `blueprintId` set. The app makes copies when it loads the world.
 
 A copy takes every change to its blueprint's values. Its own `values` hold only the values it adds. Its `valueOverrides` map a blueprint value `id` to changes:
 
@@ -761,7 +896,17 @@ The editor can add two more parts after the placement id. One is a path to a par
 
 Two chips need no placeholder. `{{user}}` is the [Persona Name chip](Persona-Authoring#the-persona-name-chip). `{{char}}` is the [Entity Name chip](Persona-Authoring#the-entity-name-chip).
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Dictionaries
+
+</summary>
+
 <!-- keywords: lorebook object, keyword array, regex flag, constant flag, position values, depth key, world info fields, token budget -->
 
 `dictionaries` is a list of books. Each book holds lore entries. An entry goes into the AI's prompt when one of its keywords is in the scanned text. See [What Gets Scanned](World-Editor-Dictionary#what-gets-scanned).
@@ -775,11 +920,11 @@ Each book:
 | `description` | | String | A note for people. The AI never reads it |
 | `enabled` | | Boolean | `false` turns off every entry in the book. Absent = on |
 | `tags` | | String[] | Listing tags for Community Creations |
-| `thumbnail` | | [Image](#media-fields) \| `null` | The listing image |
+| `thumbnail` | | [Image](#user-content-media-fields) \| `null` | The listing image |
 | `entries` | ✓ | Entry[] | The entries, in order |
-| `placeholders` | | [Placeholder](#placeholders)[] | Placeholders the book owns |
-| `sharedPlaceholders` | | [Placeholder](#placeholders)[] | In a dictionary file only: the world placeholders its entries use. Import clears it |
-| `link` | | [ContentLink](#linked-copies) | What library item this copy follows |
+| `placeholders` | | [Placeholder](#user-content-placeholders)[] | Placeholders the book owns |
+| `sharedPlaceholders` | | [Placeholder](#user-content-placeholders)[] | In a dictionary file only: the world placeholders its entries use. Import clears it |
+| `link` | | [ContentLink](#user-content-linked-copies) | What library item this copy follows |
 
 Book order sets the order in the prompt.
 
@@ -806,7 +951,17 @@ Book order sets the order in the prompt.
 | `tokenBudget` | | Number | Kept from an imported lorebook for export. The app does not use it |
 | `extensions` | | Object | Other imported lorebook fields, kept for export |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Linked Copies
+
+</summary>
+
 <!-- keywords: link object, library id, revision keys, source tracking, sync metadata, bundled from -->
 
 An entity or a book in a world can follow a library item. Its `link` object records that. Let the app write it. See [Linked Content](LinkedContent).
@@ -822,7 +977,17 @@ An entity or a book in a world can follow a library item. Its `link` object reco
 | `connections` | Object | What each world placeholder or location the source expects is in this world, by `id` |
 | `bundledFrom` | String | The copy came in an imported world file, and its library item is not on this machine |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Items
+
+</summary>
+
 <!-- keywords: item object, item fields, effects array, equip requirements key, uses, when empty, stackable flag, bound flag, slot rule, either of, all of, unidentified name, item scripts -->
 
 An item is a kind of object. During the game, a save holds Item Instances of it. See [World Editor: Items](World-Editor-Items) for how items behave.
@@ -836,21 +1001,21 @@ An item is a kind of object. During the game, a save holds Item Instances of it.
 | `aiSummary` | | String | A short description the AI reads where the full one is too long |
 | `unidentifiedName` | | String | The name an unidentified Item Instance shows. With it or `unidentifiedDescription` set, every instance starts unidentified |
 | `unidentifiedDescription` | | String | The description an unidentified Item Instance shows. Blank = `playerDescription` |
-| `images` | | [Gallery image](#media-fields)[] | The gallery, in author order. A condition with no `owner` reads the Item Instance's owner |
+| `images` | | [Gallery image](#user-content-media-fields)[] | The gallery, in author order. A condition with no `owner` reads the Item Instance's owner |
 | `imageTags` | | String | Comma-separated tags for image generation |
 | `icon` | | String | What the Inventory panel shows: an icon id, or `"none"` for the item's image. Absent, or an id the game doesn't know, derives an icon from the name, then the slot |
-| `placeholders` | | [Placeholder](#placeholders)[] | Placeholders the item owns. They roll once per game, and every Item Instance shows the same value |
+| `placeholders` | | [Placeholder](#user-content-placeholders)[] | Placeholders the item owns. They roll once per game, and every Item Instance shows the same value |
 | `value` | | Number | What the item is worth, in the base unit of its Currency |
-| `currencyId` | | String | The id of the [Currency](#currencies) it is priced in. Absent, or an id the world doesn't have = no price |
+| `currencyId` | | String | The id of the [Currency](#user-content-currencies) it is priced in. Absent, or an id the world doesn't have = no price |
 | `stackable` | | Boolean | `false` = instances never group into one row. Absent = stackable. Ignored while `uses` is 2 or more |
 | `uses` | | Number | The uses each Item Instance starts with, from 1. Absent = unlimited |
 | `whenEmpty` | | Object | What an instance's last use leaves: `{ "kind": "stays" }`, `{ "kind": "gone" }`, `{ "kind": "becomes", "itemId": "<item id>" }` or `{ "kind": "changesState", "state": "…" }`. Used only while `uses` is set. Absent = gone |
 | `state` | | String | The State word each Item Instance starts with. Absent = none |
 | `bound` | | Boolean | `true` = the player can't drop or give its instances |
-| `slotRule` | | Object | The [slots](#slots-and-bodies) it equips into: `{ "mode": "either", "slotIds": ["<slot id>", …] }` takes one of them, the first free in this order. `"mode": "all"` takes all of them. Absent = not equippable |
+| `slotRule` | | Object | The [slots](#user-content-slots-and-bodies) it equips into: `{ "mode": "either", "slotIds": ["<slot id>", …] }` takes one of them, the first free in this order. `"mode": "all"` takes all of them. Absent = not equippable |
 | `modifiers` | ✓ | Item row[] | What the item does to its owner. See below |
-| `equipRequires` | ✓ | [Requirement row](#trait-requirements)[] | Any one row that holds lets an owner equip it. Empty = any owner can |
-| `scripts` | | [Script](#scripts)[] | Code that runs on an event of one of its Item Instances. `timing` is `"gained"`, `"lost"`, `"equipped"`, `"unequipped"` or `"used"` |
+| `equipRequires` | ✓ | [Requirement row](#user-content-trait-requirements)[] | Any one row that holds lets an owner equip it. Empty = any owner can |
+| `scripts` | | [Script](#user-content-scripts)[] | Code that runs on an event of one of its Item Instances. `timing` is `"gained"`, `"lost"`, `"equipped"`, `"unequipped"` or `"used"` |
 
 Each item row:
 
@@ -864,21 +1029,31 @@ Each item row:
 | `amount` | | Number | `"stat"` only: the amount to add. Negative subtracts. A `"regen"` row's amount is per story hour |
 | `regenUnit` | | `"minutes"` \| `"hours"` \| `"days"` \| `"weeks"` | `"regen"` rows only: the span the editor shows the amount per. `amount` stays per hour. Absent = `"hours"` |
 | `traitId` | | String | `"trait"` only: the owner's trait with this `id` |
-| `effectId` | | String | `"effect"` only: the [Effect](#effects) it applies |
+| `effectId` | | String | `"effect"` only: the [Effect](#user-content-effects) it applies |
 | `power` | | Number | `"effect"` only: multiplies the Effect's stat amounts. Absent = 1 |
 | `duration` | | Object | Under `"firstObtain"` and `"used"` only. A `"stat"` or `"trait"` row takes `{ "kind": "time", "hours": N }` of story time; absent = Instant, for good. An `"effect"` row also takes `{ "kind": "instant" }` or `{ "kind": "permanent" }`; absent = the Effect's own duration |
 
 Under `"equipped"` and `"owned"`, every row holds while the item does. A timed row applied again runs as a second copy.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Effects
+
+</summary>
+
 <!-- keywords: effect object, effect modifiers, effect groups array, effectGroups, effect groupId, effect order -->
 
 An Effect is a named condition that changes stats or gives traits. See [World Editor: Effects](World-Editor-Effects) for its other fields as the editor shows them. These fields hold what it changes and set its place on the **Effects** tab:
 
 | Field | Req. | Type | Meaning |
 |---|---|---|---|
-| `modifiers` | ✓ | Object[] | What the Effect changes, as [Effect rows](#effect-rows) in the author's order |
-| `groupId` | | String \| `null` | Editor-only. The [Effect group's](#effect-groups) `id`. Absent or `null` = the top level |
+| `modifiers` | ✓ | Object[] | What the Effect changes, as [Effect rows](#user-content-effect-rows) in the author's order |
+| `groupId` | | String \| `null` | Editor-only. The [Effect group's](#user-content-effect-groups) `id`. Absent or `null` = the top level |
 | `order` | | Number | Editor-only. The order among the Effects and groups in the same place. With no `order`, Effects keep their order in the file |
 
 ### Effect Rows
@@ -907,7 +1082,17 @@ Editor-only groups for Effects.
 | `parentId` | ✓ | String \| `null` | The parent group's `id`. `null` = the top level |
 | `order` | | Number | The order among the Effects and groups with the same parent |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Currencies
+
+</summary>
+
 
 A Currency is a kind of money. See [World Editor: Items](World-Editor-Items) for how to set one up.
 
@@ -927,7 +1112,17 @@ Each `backing` is one of these:
 
 The game drops a Currency with no `id`, no `name` or an unknown `backing`.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Slots and Bodies
+
+</summary>
+
 <!-- keywords: equipment slots, capacity, hands, rings, body type, default body, none, wear, equip where, slot rule, two handed -->
 
 A **slot** is a name only. A **Body** lists the slots an owner has, and how many items each one holds. Items equip into the slots of their owner's Body.
@@ -980,7 +1175,17 @@ A trait's `body` row overrides this while the trait is active. A world trait set
 ]
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Starting Items
+
+</summary>
+
 <!-- keywords: placements, starting items key, starting gear json, give item at start, place item at location, hidden item, start equipped -->
 
 `placements` lists the [Starting Items](World-Editor-Items#starting-items): the Item Instances a new game begins with. A saved game never reads it.
@@ -994,7 +1199,17 @@ A trait's `body` row overrides this while the trait is active. A world trait set
 | `equipped` | | Boolean | `true` = the instances start equipped. Never on a location |
 | `source` | ✓ | Object | `{ "kind": "item", "itemId": "<item id>" }` |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## World Options
+
+</summary>
+
 <!-- keywords: options key, world option json, choice boolean number, values, default, onPins offPins, onModifiers offModifiers, option rows, shownToPlayer, midGame -->
 
 `options` lists the world's [Options](World-Editor-Options).
@@ -1008,9 +1223,9 @@ A trait's `body` row overrides this while the trait is active. A world trait set
 | `shownToPlayer` | ✓ | Boolean | `false` keeps the Option off every player screen |
 | `midGame` | ✓ | Boolean | `true` lets the player change it during play |
 | `playerDescription` | | String | Shows under the Option at new game. Never sent to the AI |
-| `values` | choice | Value[] | The named values: `id`, `name`, optional `placeholderPins`, optional `modifiers` ([Option rows](#option-rows)) |
-| `onPins`, `offPins` | | Pin[] | A boolean's [placeholder pins](#placeholder-pins) for each state |
-| `onModifiers`, `offModifiers` | | Object[] | A boolean's [Option rows](#option-rows) for each state. Absent = none |
+| `values` | choice | Value[] | The named values: `id`, `name`, optional `placeholderPins`, optional `modifiers` ([Option rows](#user-content-option-rows)) |
+| `onPins`, `offPins` | | Pin[] | A boolean's [placeholder pins](#user-content-placeholder-pins) for each state |
+| `onModifiers`, `offModifiers` | | Object[] | A boolean's [Option rows](#user-content-option-rows) for each state. Absent = none |
 | `min`, `max` | number | Number | The whole-number range |
 | `step` | | Number | The slider's step. Absent = 1 |
 
@@ -1030,7 +1245,17 @@ Each row changes one stat while its value is picked.
 | `regenUnit` | | `"minutes"` \| `"hours"` \| `"days"` \| `"weeks"` | `"regen"` rows only: the span the editor shows the amount per. `amount` stays per hour. Absent = `"hours"` |
 | `ownerId` | | String | The `id` of the entity whose own stat it changes. Absent = the global stat |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## World Tools
+
+</summary>
+
 <!-- keywords: tools key, world tool json, function object, params array, handler object, lookup, template, script handler, offered to, call limit -->
 
 `tools` lists the world's own Tools. See [Tools](Tools) for how they behave.
@@ -1057,12 +1282,32 @@ Each param has `name`, `type` (`"string"`, `"number"`, `"boolean"` or `"enum"`),
 | `"template"` | `body`: the text it returns |
 | `"script"` | `code`: the JavaScript. `timing`: `"call"`, `"output"` or `"after"`; absent = `"call"`. `reply`: the text an `"output"` or `"after"` call answers with; blank = `"Done."`. `stack`: `true` = every call in a turn fires |
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Stat Updates
+
+</summary>
+
 <!-- keywords: deprecated list, unused, empty array, obsolete, leftover, what is this for -->
 
 `statUpdates` is an older list. No screen edits it, and play does not read it. Write `[]`. An older file can hold records with `id`, `name`, `prompt`, `stats` (stat names) and `messageHistory`.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Media Fields
+
+</summary>
+
 <!-- keywords: base64, embed binary, encode image, huge file size, web address string, audio encoding, mime, asset object -->
 
 **Images** (`thumbnail`, a gallery image's `data`, book `thumbnail`) hold one string:
@@ -1088,10 +1333,10 @@ Each param has `name`, `type` (`"string"`, `"number"`, `"boolean"` or `"enum"`),
 | `mediaId` | | String | The `id` of an image in `mediaList`. A link to an `id` the list lacks reads as no image |
 | `data` | | Image | The picture itself, in a file written before the Media List or a library entity. Either `mediaId` or `data` is set |
 | `name` | | String | The picture's name, carried with `data` so a library or card round trip keeps it |
-| `requires` | | [Requirement rows](#trait-requirements) | The Visibility rule. Absent = always shown. On a location or the Map Background, a condition with no `owner` reads the played persona |
+| `requires` | | [Requirement rows](#user-content-trait-requirements) | The Visibility rule. Absent = always shown. On a location or the Map Background, a condition with no `owner` reads the played persona |
 | `weatherMask` | | String | Location images only: the `id` of a `"mask"` entry in `mediaList`, the image's [Weather Mask](World-Editor-Locations#weather-mask). It covers the whole picture, a Layered Image included. Absent, or an `id` the list lacks = no mask |
 
-**Image links** (`thumbnail`) are `{ "mediaId": "<id>" }`, or an [Image](#media-fields) string in a file written before the Media List. The app moves embedded pictures into the list on load.
+**Image links** (`thumbnail`) are `{ "mediaId": "<id>" }`, or an [Image](#user-content-media-fields) string in a file written before the Media List. The app moves embedded pictures into the list on load.
 
 **Sound links** (`bgm`, location `ambientSound`, entity `sound`) are `{ "mediaId": "<id>" }`: the `id` of a sound in `worldOverview.mediaList`. A link to an `id` the list lacks reads as no sound. A file written before the Media List holds the sound itself, a data URL for `bgm` and a `MediaAsset` for the others. The app moves it into the list on load.
 
@@ -1108,7 +1353,17 @@ Each param has `name`, `type` (`"string"`, `"number"`, `"boolean"` or `"enum"`),
 { "data": "data:model/vrm;base64,...", "type": "model/vrm", "name": "hero.vrm" }
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Avatar Picks
+
+</summary>
+
 <!-- keywords: vrm pick, entity avatar, avatar store reference, user's default, legacy keys, use3DModel, customPlayerVRM -->
 
 An Avatar pick says which Avatar an entity shows. It is an object with a `kind`:
@@ -1123,7 +1378,17 @@ Entities share an Avatar by naming the same `id`. A pick of an `id` the store la
 
 A world file from an older version can hold `use3DModel` and `customPlayerVRM` in `worldOverview`. The app moves the Avatar into `vrmStore` and sets `legacyVrmFallback` only when `use3DModel` is `true`. New files do not write those two keys.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ## Example World
+
+</summary>
+
 <!-- keywords: sample, starter, minimal, full file, copy paste, reference json, demo, boilerplate -->
 
 A short world. `...` replaces the media data.
@@ -1212,6 +1477,11 @@ A short world. `...` replaces the media data.
   "statUpdates": []
 }
 ```
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
 
 ## Related
 

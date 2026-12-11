@@ -161,7 +161,7 @@ Deleting an item, entity or location removes the rows that use it.
 
 | Field | Off | On |
 |---|---|---|
-| **Shown to Player** | The player never sees the Option. It still pins placeholders and opens [requirements](World-Editor-Traits#world-option-conditions), and a [script](Scripts-Reference#world-options) can set it. | The Option shows on the **Enter World** dialog. |
+| **Shown to Player** | The player never sees the Option. It still pins placeholders and opens [requirements](World-Editor-Traits#world-option-conditions), and a [script](Scripts-Reference#user-content-world-options) can set it. | The Option shows on the **Enter World** dialog. |
 | **Changeable During Play** | The player sets it only when the game starts. | The player can change it during play too, on the **World Options** tab of the game's right panel. See [How to Change a World Option](How-to-Play#how-to-change-a-world-option). An Option that is not shown never has a tab entry. |
 
 A Preset has neither field. It always shows when a new game starts and never during play.

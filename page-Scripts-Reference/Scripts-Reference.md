@@ -3,55 +3,55 @@
 
 <details><summary>On this page</summary>
 <ul>
-<li><a href="#quick-reference">Quick Reference</a></li>
-<li><a href="#writing-scripts">Writing Scripts</a>
+<li><a href="#user-content-quick-reference">Quick Reference</a></li>
+<li><a href="#user-content-writing-scripts">Writing Scripts</a>
 <ul>
-<li><a href="#basic-syntax">Basic Syntax</a></li>
-<li><a href="#self">Self</a></li>
-<li><a href="#stats">Stats</a></li>
-<li><a href="#owner">Owner</a></li>
-<li><a href="#accessing-other-stats">Accessing Other Stats</a></li>
-<li><a href="#stat-properties">Stat Properties</a></li>
-<li><a href="#writing-to-self">Writing to self</a></li>
-<li><a href="#writing-to-other-stats">Writing to Other Stats</a></li>
-<li><a href="#hiding-and-showing-a-stat">Hiding and Showing a Stat</a></li>
-<li><a href="#reading-this-turn">Reading This Turn</a></li>
-<li><a href="#placeholders">Placeholders</a></li>
-<li><a href="#traits">Traits</a></li>
-<li><a href="#persona">Persona</a></li>
-<li><a href="#entities">Entities</a></li>
-<li><a href="#dictionaries">Dictionaries</a></li>
-<li><a href="#items">Items</a></li>
-<li><a href="#currencies">Currencies</a></li>
-<li><a href="#effects">Effects</a></li>
-<li><a href="#world-options">World Options</a></li>
-<li><a href="#bodies">Bodies</a></li>
-<li><a href="#media">Media</a></li>
-<li><a href="#weather">Weather</a></li>
-<li><a href="#layers">Layers</a></li>
-<li><a href="#narration">Narration</a></li>
-<li><a href="#player">Player</a></li>
-<li><a href="#trait">Trait</a></li>
-<li><a href="#args">Args</a></li>
-<li><a href="#order-of-effects">Order of Effects</a></li>
-<li><a href="#the-story-clock">The Story Clock</a></li>
-<li><a href="#turn">Turn</a></li>
-<li><a href="#opening">Opening</a></li>
-<li><a href="#location">Location</a></li>
-<li><a href="#discover">Discover</a></li>
-<li><a href="#memory">Memory</a></li>
-<li><a href="#notes">Notes</a></li>
-<li><a href="#diary">Diary</a></li>
-<li><a href="#code-beats-the-ai">Code Beats the AI</a></li>
-<li><a href="#examples">Examples</a></li>
+<li><a href="#user-content-basic-syntax">Basic Syntax</a></li>
+<li><a href="#user-content-self">Self</a></li>
+<li><a href="#user-content-stats">Stats</a></li>
+<li><a href="#user-content-owner">Owner</a></li>
+<li><a href="#user-content-accessing-other-stats">Accessing Other Stats</a></li>
+<li><a href="#user-content-stat-properties">Stat Properties</a></li>
+<li><a href="#user-content-writing-to-self">Writing to self</a></li>
+<li><a href="#user-content-writing-to-other-stats">Writing to Other Stats</a></li>
+<li><a href="#user-content-hiding-and-showing-a-stat">Hiding and Showing a Stat</a></li>
+<li><a href="#user-content-reading-this-turn">Reading This Turn</a></li>
+<li><a href="#user-content-placeholders">Placeholders</a></li>
+<li><a href="#user-content-traits">Traits</a></li>
+<li><a href="#user-content-persona">Persona</a></li>
+<li><a href="#user-content-entities">Entities</a></li>
+<li><a href="#user-content-dictionaries">Dictionaries</a></li>
+<li><a href="#user-content-items">Items</a></li>
+<li><a href="#user-content-currencies">Currencies</a></li>
+<li><a href="#user-content-effects">Effects</a></li>
+<li><a href="#user-content-world-options">World Options</a></li>
+<li><a href="#user-content-bodies">Bodies</a></li>
+<li><a href="#user-content-media">Media</a></li>
+<li><a href="#user-content-weather">Weather</a></li>
+<li><a href="#user-content-layers">Layers</a></li>
+<li><a href="#user-content-narration">Narration</a></li>
+<li><a href="#user-content-player">Player</a></li>
+<li><a href="#user-content-trait">Trait</a></li>
+<li><a href="#user-content-args">Args</a></li>
+<li><a href="#user-content-order-of-effects">Order of Effects</a></li>
+<li><a href="#user-content-the-story-clock">The Story Clock</a></li>
+<li><a href="#user-content-turn">Turn</a></li>
+<li><a href="#user-content-opening">Opening</a></li>
+<li><a href="#user-content-location">Location</a></li>
+<li><a href="#user-content-discover">Discover</a></li>
+<li><a href="#user-content-memory">Memory</a></li>
+<li><a href="#user-content-notes">Notes</a></li>
+<li><a href="#user-content-diary">Diary</a></li>
+<li><a href="#user-content-code-beats-the-ai">Code Beats the AI</a></li>
+<li><a href="#user-content-examples">Examples</a></li>
 </ul>
 </li>
-<li><a href="#advanced-examples">Advanced Examples</a>
+<li><a href="#user-content-advanced-examples">Advanced Examples</a>
 <ul>
-<li><a href="#stat-scaling-with-level">Stat Scaling with Level</a></li>
-<li><a href="#fatigue-system">Fatigue System</a></li>
-<li><a href="#carrying-capacity">Carrying Capacity</a></li>
-<li><a href="#magical-power">Magical Power</a></li>
+<li><a href="#user-content-stat-scaling-with-level">Stat Scaling with Level</a></li>
+<li><a href="#user-content-fatigue-system">Fatigue System</a></li>
+<li><a href="#user-content-carrying-capacity">Carrying Capacity</a></li>
+<li><a href="#user-content-magical-power">Magical Power</a></li>
 </ul>
 </li>
 </ul>
@@ -99,7 +99,7 @@ A timing adds names to those objects. A script reads only the names its own timi
 | **`trait`** | When a Trait Switches only | `enabled`, `acquired`, `id`, `category`, `name`, `mode`, `available`, `group`, `playerToggle`, `owner` | `trait.enabled` | Read-only |
 | **`instance`** | The five item timings only | `id`, `category`, `item`, `owner`, `location`, `quantity`, `equipped`, `slot`, `hidden`, `unidentified`, `uses`, `state`, `image`, `layers`, `lose()`, `moveTo()`, `equip()`, `unequip()`, `use()`, `reveal()`, `setUses()`, `setState()` | `instance.quantity` | Verbs, and an image name |
 
-`args` holds what started the run (see [Args](#args)). A [World Tool](ScriptsGuide#world-tools)'s script reads the values the AI sent, such as `args.<Parameter>`.
+`args` holds what started the run (see [Args](#user-content-args)). A [World Tool](ScriptsGuide#world-tools)'s script reads the values the AI sent, such as `args.<Parameter>`.
 
 Follow these rules:
 
@@ -116,14 +116,19 @@ Follow these rules:
 
 ## Writing Scripts
 
+<details><summary>
+
 ### Basic Syntax
+
+</summary>
+
 <!-- keywords: what language, first script, minimal example, is return required, fixed number -->
 
 Your code is plain JavaScript. Return a number to set the stat's value. The code reads these names:
 
 - `stats`: a map of the global stats, keyed by name
 - `self`: the stat the code belongs to
-- `owner`: the entity that owns the stat. It is empty for a global stat. In a Blueprint stat, it is the entity the run is for (see [Owner](#owner))
+- `owner`: the entity that owns the stat. It is empty for a global stat. In a Blueprint stat, it is the entity the run is for (see [Owner](#user-content-owner))
 
 ```javascript
 // Example: Return a fixed value
@@ -132,30 +137,60 @@ return 50;
 
 A return value is optional. A script that only writes `self.min`, `self.max`, `self.regen`, `self.hidden`, a placeholder or a trait leaves the value to the AI and regen.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Self
+
+</summary>
+
 <!-- keywords: this stat, the running stat, own value, own entry, current stat, self name, self value -->
 <!-- route: worldEditorStat.code -->
 
-`self` is the stat the code belongs to, in every box. It has the [same members as a `stats` entry](#stat-properties).
+`self` is the stat the code belongs to, in every box. It has the [same members as a `stats` entry](#user-content-stat-properties).
 
 - In a global stat's code, it is the same entry as `stats.<own name>`.
 - In an entity stat's code, it is the same entry as `owner.stats.<own name>`.
 
-Five of its fields take writes (see [Writing to `self`](#writing-to-self)).
+Five of its fields take writes (see [Writing to `self`](#user-content-writing-to-self)).
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ### Stats
+
+</summary>
+
 <!-- keywords: global stats, stats map, stats object, all stats, other stats, read a stat, stat by name, stats in an entity's code, loop over stats -->
 <!-- route: worldEditorStat.code -->
 
 `stats` is a map of the global stats, keyed by name, in every box. An entity's scripts get the same map as a global stat's scripts, as with `traits`. It never holds the entity's own stats. Those are under `owner.stats`.
 
-Each entry has the [same members as `self`](#stat-properties). Each entry takes writes to `value`, `min`, `max`, `regen` and `hidden` (see [Writing to Other Stats](#writing-to-other-stats)). To read a stat by name, see [Accessing Other Stats](#accessing-other-stats).
+Each entry has the [same members as `self`](#user-content-stat-properties). Each entry takes writes to `value`, `min`, `max`, `regen` and `hidden` (see [Writing to Other Stats](#user-content-writing-to-other-stats)). To read a stat by name, see [Accessing Other Stats](#user-content-accessing-other-stats).
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ### Owner
+
+</summary>
+
 <!-- keywords: own stats, read the entity's other stats, script on a monster's stat, this entity, entity's own stat, self entity, creature code, npc code, blueprint owner, empty owner, owner is blank, owner stats, owner traits, owner placeholders -->
 <!-- route: worldEditorStat.code -->
 
-`owner` is the entity that owns the running stat. It has the same members as an [entity entry](#entities): `id`, `category`, `name`, `type`, `pronouns`, `inScene`, `met`, `location`, `following`, `waiting`, `kind`, `action`, `held`, `knownIn`, `knownInPlaces`, `description`, `summary`, `aliases`, `traits`, `placeholders`, `stats`, `items`, `body`, `image`, `sound`, `layers`, `instances`, `move()`, `follow()`, `unfollow()`, `meet()` and `diary()`.
+`owner` is the entity that owns the running stat. It has the same members as an [entity entry](#user-content-entities): `id`, `category`, `name`, `type`, `pronouns`, `inScene`, `met`, `location`, `following`, `waiting`, `kind`, `action`, `held`, `knownIn`, `knownInPlaces`, `description`, `summary`, `aliases`, `traits`, `placeholders`, `stats`, `items`, `body`, `image`, `sound`, `layers`, `instances`, `move()`, `follow()`, `unfollow()`, `meet()` and `diary()`.
 
 The entity's own stats are under `owner.stats`, its own traits under `owner.traits`, and its own placeholders under `owner.placeholders`.
 
@@ -180,7 +215,17 @@ In a global stat's box, `owner` is empty:
 
 > ℹ️ **Two entities can share a code name.** The later one is the entry in `entities`. `owner` is still the owner's own entry, so a same-name entity never shadows it.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Accessing Other Stats
+
+</summary>
+
 <!-- keywords: reference another, dot notation, square brackets, misspelled name, undefined, get hp, missing gives zero, randomized names -->
 <!-- route: codeRename -->
 
@@ -219,7 +264,17 @@ Clearing an Opening's name changes no code. The code editor then marks each comp
 
 > ℹ️ **In code, a placeholder chip in a stat name reads as the placeholder's own name.** A stat named `{{Beast}} Power` is `stats["Beast Power"]` in every playthrough, whatever the chip rolled. The player still sees the rolled name.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Stat Properties
+
+</summary>
+
 <!-- keywords: attributes, members, api reference, object shape, what can i read, disabled stat, hidden by perk, descriptors unavailable -->
 
 Each stat in the `stats` map has these properties, `self` included. So does each stat under `owner.stats`, `entities.<Entity>.stats` and `persona.stats`:
@@ -236,7 +291,7 @@ Each stat in the `stats` map has these properties, `self` included. So does each
 | `value` | Current value, with this turn's AI change and regen applied |
 | `enabled` | False while a trait's stat toggle switches the stat off. Read-only |
 | `regen` | Regen per story hour, with traits applied |
-| `hidden` | True when the stat is hidden from the player. The AI still reads it. See [Hiding and Showing a Stat](#hiding-and-showing-a-stat) |
+| `hidden` | True when the stat is hidden from the player. The AI still reads it. See [Hiding and Showing a Stat](#user-content-hiding-and-showing-a-stat) |
 | `descriptor` | Text of the band the value falls in, with chips filled in, as the AI reads it. Empty when no band applies. Read-only |
 | `previous` | The full stat at the start of the turn: `id`, `category`, `name`, `type`, `description`, `min`, `max`, `value`, `regen`, `hidden`, `descriptor`. Read-only |
 | `delta` | Every change this turn made, by source: `ai`, `regen`, `total`, `actual`. Read-only |
@@ -255,7 +310,17 @@ How `descriptor` reads:
 - ↩️ `previous.descriptor` reads the band at the start of the turn, with the placeholder pins of that time. So `self.previous.descriptor !== self.descriptor` is true on a turn whose change crossed a band.
 - 🧪 In **Test Code** and the **Test Bench**, chips read as you wrote them.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Writing to `self`
+
+</summary>
+
 <!-- keywords: raise the ceiling, upper limit, lower limit, regeneration rate, assign, modify own stat, underlined write, scale with level up, this keyword -->
 
 `self` is the stat the code belongs to.
@@ -271,7 +336,7 @@ A write through either path is one write. Five of its fields take writes:
 | `self.min = n` | Sets the floor to `n` now, but never below the authored min. Later changes apply from `n` |
 | `self.max = n` | Sets the cap to `n` now. Later changes apply from `n` |
 | `self.regen = n` | Sets regen per story hour to `n` now. Later changes apply from `n` |
-| `self.hidden = true` | Hides the stat from the player. `false` shows it. See [Hiding and Showing a Stat](#hiding-and-showing-a-stat) |
+| `self.hidden = true` | Hides the stat from the player. `false` shows it. See [Hiding and Showing a Stat](#user-content-hiding-and-showing-a-stat) |
 
 A field you do not write keeps what the turn gave it. So a script can set the cap and leave the value to the AI:
 
@@ -296,9 +361,19 @@ A bound write works like a value write. After `self.max = 20`, the cap reads 20 
 - A write to `hidden` of anything but `true` or `false` fails the run.
 - Every other field of `self` is read-only.
 
-To write a stat other than `self`, see [Writing to Other Stats](#writing-to-other-stats).
+To write a stat other than `self`, see [Writing to Other Stats](#user-content-writing-to-other-stats).
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ### Writing to Other Stats
+
+</summary>
+
 <!-- keywords: move another stat, change another stat, hub stat, one event many stats, write stats map, damage health from a roll, raise luck on a twenty, cap another stat, change another stat's max, change another stat's regen, change an entity's stat, drain an npc, push a global stat from an entity's code, cross-owner write, owner order, entity's own stats, npc stat code, two scripts write one stat, which write wins, order of stats, last write wins, target does not see the write, blueprint stat code, each owner's copy, two writers warning, two boxes write one field -->
 <!-- route: worldEditorStat.code -->
 
@@ -370,7 +445,17 @@ The [Test Bench](Test-Bench#issues) warns when more than one box writes the same
 
 A warning is not an error. The finding shows who writes a field and in what order, so you can check how the writes add up. Drag the rows in the **Scripts** tab to change the order.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Hiding and Showing a Stat
+
+</summary>
+
 <!-- keywords: reveal a stat, unhide, unlock a stat, show a stat later, secret stat, stat appears mid story, hide a stat, remove from panel, hidden stat, show to the player -->
 
 `hidden` is the stat's **Hidden** setting during a game. A hidden stat is not on the player's panel. Its change chips and its lines on trait cards are hidden too. The AI still reads it, and its regen and scripts still run.
@@ -392,12 +477,22 @@ if (stats.Anger.value >= 50) {
 - **`previous.hidden` reads the turn start.** Compare it with `hidden` to find the turn that showed the stat.
 - **A user Tool cannot write it.** The write is ignored and reported, as is every user Tool write.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Reading This Turn
+
+</summary>
+
 <!-- keywords: old value, how much it moved, overflow, wasted gain, halve damage, multiply narrator change, before and after, excess past maximum, requested amount -->
 
 This section is about After the AI scripts. Every stat has the turn's state from before the code ran:
 
-- `previous` holds the stat's fields at the start of the turn (see the `previous` row in [Stat Properties](#stat-properties)).
+- `previous` holds the stat's fields at the start of the turn (see the `previous` row in [Stat Properties](#user-content-stat-properties)).
 - `delta` holds every change the turn made to the stat, by source.
 
 In a Before the AI script, the AI and regen have done nothing yet. `previous` reads as the stat when the timing began, and `delta.ai`, `delta.regen` and `delta.total` read zero. `delta.actual` holds what earlier scripts wrote.
@@ -434,10 +529,20 @@ if (lost > 0 && self.value === self.max) {
 }
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Placeholders
+
+</summary>
+
 <!-- keywords: random text variables, nested path, reroll in script, string versus array, release a forced value, macros in scripts, check current wording, characters own variables, wrong type crashes -->
 
-`placeholders` holds the world's own placeholders, by name. A name with a space needs brackets: `placeholders["Hair Color"]`. A placeholder that an entity, a dictionary or an item owns is not in it. Read that one through its owner (see [Owned Placeholders](#owned-placeholders)). Each entry has:
+`placeholders` holds the world's own placeholders, by name. A name with a space needs brackets: `placeholders["Hair Color"]`. A placeholder that an entity, a dictionary or an item owns is not in it. Read that one through its owner (see [Owned Placeholders](#user-content-owned-placeholders)). Each entry has:
 
 | Member | What it is |
 | --- | --- |
@@ -524,7 +629,17 @@ An assignment to the whole entry pins too: `placeholders.Mood = 'calm'` is `plac
 
 A write to an unknown placeholder name is ignored. **Test Code** and the **Test Bench** both report it.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Traits
+
+</summary>
+
 <!-- keywords: perks, grant ability, status effect, buff, debuff, unlock, boolean flag, check if player has, apply condition, switch had no effect -->
 
 `traits` holds every trait in the world's own trait list, by name, whether the player has it or not. Blueprint items are in it. A trait that an entity owns is not in it. Each entry has:
@@ -561,7 +676,17 @@ A write to an unknown trait name is ignored. **Test Code** and the **Test Bench*
 
 > ℹ️ **In code, a placeholder chip in a trait name reads as the placeholder's own name.** A trait named `{{Beast}} Fury` is `traits["Beast Fury"]` in every playthrough, whatever the chip rolled. The player still sees the rolled name, and the turn log still writes it.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Persona
+
+</summary>
+
 <!-- keywords: hero object, who is being played, main character perks, current player body, nobody chosen, test run ignores it, custom persona, my character, my own character traits, player character trait -->
 
 `persona` is the entity the player plays: the picked persona, or the **Custom Persona** entity when the player picks **None**.
@@ -570,16 +695,16 @@ A write to an unknown trait name is ignored. **Test Code** and the **Test Bench*
 | --- | --- |
 | `name` | The persona's code name, never the name the player typed under **None**. Read-only |
 | `traits` | The persona's own traits by name, owned or linked |
-| `placeholders` | The placeholders the persona owns. See [Owned Placeholders](#owned-placeholders) |
-| `stats` | The persona's own stats by name, as an [entity's `stats`](#entities). Entries take writes |
+| `placeholders` | The placeholders the persona owns. See [Owned Placeholders](#user-content-owned-placeholders) |
+| `stats` | The persona's own stats by name, as an [entity's `stats`](#user-content-entities). Entries take writes |
 
-`persona` also has the `id`, `type`, `pronouns`, `inScene`, `met`, `location`, `following`, `waiting`, `kind`, `action`, `held`, `knownIn`, `knownInPlaces`, `description`, `summary`, `aliases`, `items`, `body`, `image`, `sound`, `layers` and `instances` of an [entity entry](#entities).
+`persona` also has the `id`, `type`, `pronouns`, `inScene`, `met`, `location`, `following`, `waiting`, `kind`, `action`, `held`, `knownIn`, `knownInPlaces`, `description`, `summary`, `aliases`, `items`, `body`, `image`, `sound`, `layers` and `instances` of an [entity entry](#user-content-entities).
 
 - `inScene` and `met` are always true for the played persona.
 - `location` is where the player is. `following` is always false.
 - `kind`, `action` and `knownIn` are always `''`, `held` is always false, and `knownInPlaces` is always empty.
 - While a persona plays, `persona.meet()` is ignored. `persona.move`, `follow`, `unfollow` and `diary` stop the script with an error.
-- Each entry in `persona.traits` has the [same members as a `traits` entry](#traits), for the persona's state. A write to `enabled` switches the persona's own trait, by the same rules as `traits`.
+- Each entry in `persona.traits` has the [same members as a `traits` entry](#user-content-traits), for the persona's state. A write to `enabled` switches the persona's own trait, by the same rules as `traits`.
 
 ```javascript
 // Lose a point each turn while the persona is Scarred.
@@ -591,7 +716,7 @@ if (persona.placeholders.Hair.text.includes('gray')) self.value -= 1;
 
 `persona.traits` and `traits` are separate. A global trait and a persona trait can share a name, and each map reads its own.
 
-An entry in `persona.stats` takes writes to `value`, `min`, `max`, `regen` and `hidden`. The write sets the persona's stat, by the rules in [Writing to Other Stats](#writing-to-other-stats).
+An entry in `persona.stats` takes writes to `value`, `min`, `max`, `regen` and `hidden`. The write sets the persona's stat, by the rules in [Writing to Other Stats](#user-content-writing-to-other-stats).
 
 When the player plays no entity, `persona` is an empty entry:
 
@@ -606,7 +731,17 @@ When the player plays no entity, `persona` is an empty entry:
 
 > ℹ️ **The editor offers the traits of every entity that can be played.** A library persona can bring traits and placeholders the world doesn't have, so an unknown name after `persona.traits` or `persona.placeholders` is a warning, not an error.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Entities
+
+</summary>
+
 <!-- keywords: companion status, is someone nearby, does character exist, invented ones missing, duplicate names, npc, npc traits, companion traits, another character's trait, side character -->
 
 `entities` holds every entity in the game by its code name: the world's own entities, the played persona, and the library entities the player added at **Enter World**. A name with a space needs brackets: `entities["Old Mira"]`. Each entry has:
@@ -632,29 +767,29 @@ When the player plays no entity, `persona` is an empty entry:
 | `summary` | The short AI summary, with each placeholder chip filled in. Read-only |
 | `aliases` | The entity's other names, as a list, with each placeholder chip filled in. Read-only |
 | `traits` | The entity's own traits by name, owned or linked |
-| `placeholders` | The placeholders the entity owns. See [Owned Placeholders](#owned-placeholders) |
+| `placeholders` | The placeholders the entity owns. See [Owned Placeholders](#user-content-owned-placeholders) |
 | `stats` | The entity's own stats by name. Entries take writes |
-| `items` | The Item Instances the entity owns. See [Items](#items). Read-only |
-| `effects` | The Effects the entity has, soonest end first. See [Effects](#effects). Read-only |
-| `body` | The entity's Body in force, or `null`. Assign a Body name to set its base Body. See [Bodies](#bodies) |
-| `image` | The name of the Media List image the entity shows first, or `null`. Assign an image's name to show it. See [Media](#media) |
-| `sound` | The name of the Media List sound the entity plays, or `null`. Assign a sound's name to play it. See [Media](#media) |
-| `layers` | The Layers of the Layered Image the entity shows, by name. See [Layers](#layers) |
-| `instances` | A Generic entity's copies, one per Start, each with its own `image`, `sound` and `layers`. Empty for any other entity. See [Media](#media) |
-| `move()` | Moves a Unique entity to a location. Ignored on a Generic entity. See [Moving Entities](#moving-entities) |
+| `items` | The Item Instances the entity owns. See [Items](#user-content-items). Read-only |
+| `effects` | The Effects the entity has, soonest end first. See [Effects](#user-content-effects). Read-only |
+| `body` | The entity's Body in force, or `null`. Assign a Body name to set its base Body. See [Bodies](#user-content-bodies) |
+| `image` | The name of the Media List image the entity shows first, or `null`. Assign an image's name to show it. See [Media](#user-content-media) |
+| `sound` | The name of the Media List sound the entity plays, or `null`. Assign a sound's name to play it. See [Media](#user-content-media) |
+| `layers` | The Layers of the Layered Image the entity shows, by name. See [Layers](#user-content-layers) |
+| `instances` | A Generic entity's copies, one per Start, each with its own `image`, `sound` and `layers`. Empty for any other entity. See [Media](#user-content-media) |
+| `move()` | Moves a Unique entity to a location. Ignored on a Generic entity. See [Moving Entities](#user-content-moving-entities) |
 | `follow()` | Makes a Unique entity follow the player. Ignored on a Generic entity |
 | `unfollow()` | Stops a Unique entity following or waiting, so it goes back to its usual places. Ignored on a Generic entity |
-| `meet()` | The player meets the entity. See [Meeting Entities](#meeting-entities) |
-| `diary(line)` | Adds a line to the entity's diary. See [Diary](#diary) |
-| `removeEffects(tag)` | Ends every Effect with that tag on the entity. See [Effects](#effects) |
+| `meet()` | The player meets the entity. See [Meeting Entities](#user-content-meeting-entities) |
+| `diary(line)` | Adds a line to the entity's diary. See [Diary](#user-content-diary) |
+| `removeEffects(tag)` | Ends every Effect with that tag on the entity. See [Effects](#user-content-effects) |
 
-Each entry in an entity's `stats` has the [same members as a `stats` entry](#stat-properties), `previous` and `delta` included.
+Each entry in an entity's `stats` has the [same members as a `stats` entry](#user-content-stat-properties), `previous` and `delta` included.
 
-- Code writes `value`, `min`, `max`, `regen` and `hidden` on an entry, by the rules in [Writing to Other Stats](#writing-to-other-stats). A write to any other field is ignored and reported.
+- Code writes `value`, `min`, `max`, `regen` and `hidden` on an entry, by the rules in [Writing to Other Stats](#user-content-writing-to-other-stats). A write to any other field is ignored and reported.
 - An entity's stats run every turn, whether or not the entity is in the scene.
 - A stat that the entity has switched off reads with `enabled` false. A write to it is ignored and reported.
 
-Each entry in an entity's `traits` has the [same members as a `traits` entry](#traits), for that entity's state. A write to `enabled` switches the entity's own trait. The other traits in its groups follow, as after a manual switch. A write to any other field is ignored.
+Each entry in an entity's `traits` has the [same members as a `traits` entry](#user-content-traits), for that entity's state. A write to `enabled` switches the entity's own trait. The other traits in its groups follow, as after a manual switch. A write to any other field is ignored.
 
 ```javascript
 // Mira's wound costs the party a point each turn.
@@ -724,7 +859,7 @@ Three calls on an entity's entry set its location. They work on a **Unique** ent
 
 How the calls apply:
 
-- **The writes apply when the turn ends**, after the player's move, the followers and the AI's entity answers. So a script's write wins over the AI's answer. Which scripts read a write before then depends on the timing. See [Where Each Timing Reads Entities](#where-each-timing-reads-entities).
+- **The writes apply when the turn ends**, after the player's move, the followers and the AI's entity answers. So a script's write wins over the AI's answer. Which scripts read a write before then depends on the timing. See [Where Each Timing Reads Entities](#user-content-where-each-timing-reads-entities).
 - **Calls apply in call order**, across every script of the turn. The last call on an entity wins.
 - **Three targets stop the script with an error:** a location your world does not have, the persona (which moves with the player), and an unknown entity name.
 - **A When a Trait Switches script that runs outside a turn applies none of them.**
@@ -766,7 +901,17 @@ Which scripts read an entity write before the turn ends:
 
 **Test Code** lists every authored entity except persona-only ones. No trait is chosen, and each stat is at its starting value, after one hour of regen in an After the AI box. A switch or a stat write that it makes is reported and never applied.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Dictionaries
+
+</summary>
+
 <!-- keywords: book variables, disabled book, lore owned values, unlock a book, switch a book on, switch a book off, hidden book -->
 
 `dictionaries` holds every dictionary in the game by its code name. Each entry has:
@@ -777,8 +922,8 @@ Which scripts read an entity write before the turn ends:
 | `category` | Always `"dictionary"`, what kind of entry this is. Read-only |
 | `name` | The dictionary's code name. Read-only |
 | `enabled` | True when the dictionary is on, so the AI can get its entries. Write `true` or `false` to switch it |
-| `entries` | The dictionary's entries by name. See [Entries](#entries) |
-| `placeholders` | The placeholders the dictionary owns. See [Owned Placeholders](#owned-placeholders) |
+| `entries` | The dictionary's entries by name. See [Entries](#user-content-entries) |
+| `placeholders` | The placeholders the dictionary owns. See [Owned Placeholders](#user-content-owned-placeholders) |
 
 ```javascript
 // The sky follows Sanity's band.
@@ -835,7 +980,17 @@ if (traits["Vault Key"].enabled) dictionaries.Lore.entries["Sealed Vault"].enabl
 - **A write of anything but `true` or `false` fails the run.**
 - **A user Tool cannot write it.** The write is ignored and reported, as is every user Tool write.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Items
+
+</summary>
+
 <!-- keywords: items, item instances, inventory, give item, take item, who owns, has key, equip from code, recharge, set uses, set state, use from code, reveal item, identify item, unidentified, item script, when gained, when lost, when equipped, when unequipped, when consumed -->
 
 `items` holds every item of the world by code name. Each entry has `id`, `category`, `name`, `unidentifiedName`, `unidentifiedDescription`, its own `placeholders`, and `instances`: its Item Instances in the game. An unidentified field is `''` when the item leaves it blank.
@@ -855,8 +1010,8 @@ Each Item Instance has these members. They are read-only, except `image`.
 | `unidentified` | True when the player sees the item's unidentified face |
 | `uses` | Uses left, or `null` when the item has no **Uses** |
 | `state` | Its **State** word, or `null` when it has none |
-| `image` | The name of the Media List image it shows, or `null`. Assign an image's name to show it. See [Media](#media) |
-| `layers` | The Layers of the Layered Image it shows, by name. See [Layers](#layers) |
+| `image` | The name of the Media List image it shows, or `null`. Assign an image's name to show it. See [Media](#user-content-media) |
+| `layers` | The Layers of the Layered Image it shows, by name. See [Layers](#user-content-layers) |
 
 An entity's entry, `persona` and a location's entry each have `items`: the Item Instances that it holds.
 
@@ -910,7 +1065,17 @@ stats.Spent.value += instance.quantity;
 
 **Test Code** reads a sample: one Item Instance of the item at the persona, with a quantity of 1.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Currencies
+
+</summary>
+
 <!-- keywords: currencies, money, balance, pay, toll, gold, items, price, afford, fee, bribe, income, change, refuse -->
 
 `currencies` holds every Currency of the world by code name. Each entry has `id`, `category`, `name`, `kind` (`"stat"`, `"items"` or `"name"`) and two calls. The world's **Currencies** entry on the **Items** tab sets them up.
@@ -941,7 +1106,17 @@ if (!toll.paid) player.toast("You can't pay the toll.");
 - **A user Tool reads `balance` and can't pay.** Calling `pay` stops the Tool with an error.
 - **Test Code and the Test Bench apply nothing.** **Test Code** lists each `pay` with its result. With no persona in play, `persona` holds only what the world places on the player, and a Global Stat. A payment it can't afford is refused. To test with a persona's own money, select a persona in the Test Bench.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Effects
+
+</summary>
+
 <!-- keywords: effects, effect, apply, remove, removeEffects, tag, tags, poison, curse, blessing, buff, condition, cure, cleanse, hours left, copies, power, source, from, instant -->
 
 `effects` holds every Effect of the world by code name. Each entry has `id`, `category`, `name`, `description`, `tags` and two calls. The **Effects** tab under **Combat** sets them up.
@@ -976,7 +1151,17 @@ effects.Poisoned.apply(persona, { hours: 1, power: 2, from: entities.Viper });
 - **Test Code applies nothing.** It lists each call with its holder.
 - **Each entity runs its Effects' Each Turn scripts in the order of the Scripts tab's Each Turn view.** All copies of a dragged Effect run together. Effects no one has dragged run after the dragged ones, in the order the entity got them.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### World Options
+
+</summary>
+
 <!-- keywords: options, world options, setting, switch, flag, choice, on or off, setup, unlock, open a door, hidden flag -->
 
 `options` holds every World Option by name, hidden ones too. You set them up on the **Options** tab.
@@ -1001,7 +1186,17 @@ if (turn.action.includes('lever')) options["Vault Open"] = true;
 - **`options` is read-only in a user Tool.**
 - **Test Code reads each Option's default.** The Test Bench reads the values you pick under **World Options** in its lens bar.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Bodies
+
+</summary>
+
 <!-- keywords: body, bodies, transform, wolf form, change slots, set body from code, body in force, base body, unequip on transform, unknown body name -->
 
 `body` is on an entity's entry, on `persona` and on `owner`. It reads the owner's Body in force, or `null` when the owner has no Body. A Body has:
@@ -1011,7 +1206,7 @@ if (turn.action.includes('lever')) options["Vault Open"] = true;
 | `name` | The Body's name. Read-only |
 | `slots` | The Body's slots, in the Body's order. A list. Read-only |
 
-Each slot has `name`, `capacity` and `items`: the Item Instances equipped in it. An **All of** item is listed under every slot it takes. They have the [members of an Item Instance](#items).
+Each slot has `name`, `capacity` and `items`: the Item Instances equipped in it. An **All of** item is listed under every slot it takes. They have the [members of an Item Instance](#user-content-items).
 
 ```javascript
 // A curse turns the player into a wolf for good.
@@ -1025,7 +1220,17 @@ persona.body = "Wolf";
 - **`body` reads the new Body in the same run,** with the items equipped in its slots.
 - **The base Body is saved with the game.** A script cannot return the base to the Body the world picked. Assign that Body's name.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Media
+
+</summary>
+
 <!-- keywords: change picture, swap image, show image from code, change portrait, wounded portrait, change outfit, set sound, change music, change ambience, media list, override image, clear image, per guard image -->
 
 A script shows or plays any entry of the world's **Media List** by naming it, the way `persona.body = "Wolf"` sets a Body.
@@ -1062,7 +1267,17 @@ const atGate = entities.Guard.instances.find((guard) => guard.location === "Gate
 if (atGate) atGate.image = "Captain";
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Weather
+
+</summary>
+
 <!-- keywords: weather, set weather, make it rain, storm, snow, blizzard, hail, fog, sandstorm, ashfall, falling leaves, bright sun, clear sky, read weather, world.weather, does not allow the weather -->
 
 `world.weather` is the World Weather: one weather for the whole world, as the Weather Pass or the story sets it. The world's kinds are set in the [World Editor](World-Editor-Overview).
@@ -1095,7 +1310,17 @@ if (location.name === "Cellar" && world.weather === "rain") world.weather = "cle
 - **Bright Sun still turns into Clear at nightfall.** A set to `"brightSun"` in a turn that ends at night becomes Clear, with no effect.
 - **A rewind past the turn undoes it.** The weather is saved with the turn.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Layers
+
+</summary>
+
 <!-- keywords: layered image, layer, variant, change outfit layer, swap hat, hide a layer, fade a layer, layer opacity, tint a layer, dye hair, recolor layer, layers is not defined, no layer named -->
 
 `layers` reaches the Layers of the Layered Image an owner shows now. It sits everywhere `image` does. Name a Layer by its name in the Layered Image.
@@ -1130,7 +1355,17 @@ const atGate = entities.Guard.instances.find((guard) => guard.location === "Gate
 if (atGate) atGate.layers.Helmet.variant = "Plumed Helmet";
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Narration
+
+</summary>
+
 <!-- keywords: rewrite a sentence, sentence hook, during ai output, narration object, narration sentence, sent, buffered, full, index, filter narration, replace words in the story, narration is not defined, error underline on narration -->
 <!-- route: worldEditorStat.code -->
 
@@ -1156,7 +1391,17 @@ narration.sentence = narration.sentence.replace('door', '[door](https://example.
 
 **Test Code** reads a sample. The **Sample Sentence** field gives `sentence`. `sent` and `buffered` are empty, and `index` is `0`.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Player
+
+</summary>
+
 <!-- keywords: ask the player, tell the player, toast, show an image, picture in the story, image in the narration, confirm, ask, input, prompt, dialog, choice, pick one, pick several, multiple, text field, question, answer, wait for the player, await, canceled prompt, player is not defined, message that stays in history -->
 <!-- route: worldEditorStat.code -->
 
@@ -1219,7 +1464,17 @@ A message or an image belongs to the turn that runs when the script makes it:
 
 **Test Code** and the **Test Bench** show the real question, one after another, as in a game. An edit to the code, or a close of the editor, closes an open prompt. `tell`, `toast` and `show` show as lines in the report. A `show` line names the image, its size and its wrap.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Trait
+
+</summary>
+
 <!-- keywords: trait that switched, switch script, trait switched on, trait switched off, trait enabled, which trait changed, when a trait switches, trait is not defined, trait read-only, error underline on trait, who switched the trait, player toggle or script, args.by switch cause -->
 <!-- route: worldEditorStat.code -->
 
@@ -1230,7 +1485,7 @@ A message or an image belongs to the turn that runs when the script makes it:
 | `enabled` | True when the switch turned the trait on. False when it turned the trait off |
 | `owner` | The code name of the entity that holds the trait, or `''` for a global trait |
 
-`trait` also has every other member of a [`traits` entry](#traits): `acquired`, `id`, `category`, `name`, `mode`, `available`, `group` and `playerToggle`.
+`trait` also has every other member of a [`traits` entry](#user-content-traits): `acquired`, `id`, `category`, `name`, `mode`, `available`, `group` and `playerToggle`.
 
 ```javascript
 // A stat or world script sees every switch. Wounded costs 5 Vigor.
@@ -1254,11 +1509,21 @@ Only the trait the player or the script named reads `'player'` or `'script'`. A 
 if (trait.name === 'Rage' && trait.enabled && args.by === 'player') stats.Gold.value -= 10;
 ```
 
-When a script switches a trait, its **When a Trait Switches** scripts run at once, before the next script in the list. The next script reads their full result. A switch that one of these scripts makes runs the same way, up to 8 levels deep. One action runs these scripts at most 100 times in all, counting the runs it starts between turns. Past either limit, the switch still applies, its scripts are skipped, and the console reports it. See [Order of Effects](#order-of-effects).
+When a script switches a trait, its **When a Trait Switches** scripts run at once, before the next script in the list. The next script reads their full result. A switch that one of these scripts makes runs the same way, up to 8 levels deep. One action runs these scripts at most 100 times in all, counting the runs it starts between turns. Past either limit, the switch still applies, its scripts are skipped, and the console reports it. See [Order of Effects](#user-content-order-of-effects).
 
 **Test Code** reads a sample. In a trait's own script, `trait` is that trait. In other scripts, it is the world's first trait in tree order, read as switched on, or a blank trait. `args.by` reads `'player'`.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Args
+
+</summary>
+
 <!-- keywords: args, arguments, trigger, what started the run, item event quantity, use target, who gave it, gift from player, where it came from, where it went, cause, by story player script rule, purchase, bought, sold, price paid, shop buy, sale not a gift, self.event, args empty, args read-only -->
 
 `args` holds what started the run. It's read-only, and it exists in every script.
@@ -1267,7 +1532,7 @@ When a script switches a trait, its **When a Trait Switches** scripts run at onc
 | --- | --- |
 | A [World Tool](ScriptsGuide#world-tools) script | The values the AI sent, such as `args.<Parameter>` |
 | An item script | The fields of the item event, below |
-| A **When a Trait Switches** script | `by`: what switched the trait (see [Trait](#trait)) |
+| A **When a Trait Switches** script | `by`: what switched the trait (see [Trait](#user-content-trait)) |
 | Any other script | Nothing. It's an empty object |
 
 An item script's `args`:
@@ -1311,7 +1576,17 @@ Only the story buys. A buy runs When Gained for the buyer and, when the seller's
 
 **Test Code** gives an item script a sample event: a quantity of 1, `by` as `'story'`, `from` and `to` as `null`, no purchase, and no target.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Order of Effects
+
+</summary>
+
 <!-- keywords: which script wins, priority, precedence, conflict, race condition, execution sequence, overwrite each other, see other scripts changes -->
 
 Each timing is a separate run. Within one run, scripts run one by one, in the order of the **Scripts** tab (see [Run Order](ScriptsGuide#run-order)). Each script reads what the scripts above it wrote: stats, trait switches, placeholder pins, dictionary entries, Item Instances, Currency balances, the sentence in During AI Output and `turn.choices` in After the AI.
@@ -1327,7 +1602,7 @@ After each script, its effects apply in this order:
 
 A bound that a stat writes applies at the written number, after that script's trait switches have changed the bounds.
 
-- **Later writes overwrite earlier ones.** The last write to a field wins. See [Writing to Other Stats](#writing-to-other-stats).
+- **Later writes overwrite earlier ones.** The last write to a field wins. See [Writing to Other Stats](#user-content-writing-to-other-stats).
 - **A failed script adds nothing.** The scripts below it still run, and they read the state as if it never ran.
 - **A switch applies to the scripts below it.** A script that an earlier script switched off is skipped. A script that an earlier script switched on runs if it is lower in the list.
 - **`previous` holds the start value.** In After the AI, it is the value at the start of the turn. In every other timing, it is the value when the timing began. `value` and `delta.actual` include earlier scripts' writes. `delta.ai` and `delta.regen` keep their meaning.
@@ -1337,14 +1612,24 @@ A bound that a stat writes applies at the written number, after that script's tr
 - **During AI Output scripts read an On Call Tool's writes.** When the AI calls a Tool during the reply, the Tool's writes apply at once, and scripts on later sentences read them. Item scripts and Currency payments read them too.
 - **A switch runs its When a Trait Switches scripts at once.** They run before the next script in the list, and the next script reads their result. A World Tool's switch does the same. Two scripts that switch one trait on and then off run these scripts twice, in that order.
 - **During AI Output switches wait.** A switch in this timing runs its scripts once, with After the AI. A later script on the sentence doesn't read their result.
-- **An inventory write runs its item scripts at once.** They run before the next script in the list, and the next script reads their result. See [Items](#items).
+- **An inventory write runs its item scripts at once.** They run before the next script in the list, and the next script reads their result. See [Items](#user-content-items).
 - **A later script reads the earlier scripts' Body, location, clock, memory, discovery and entity writes.** `location` with its `present` and `exits`, `clock`, `memories`, `entities` and `body` read as the earlier scripts left them.
 - **A failed script still adds nothing.** Later scripts read none of its writes.
 - **A script can write to the diary of an entity that an earlier script discovered.** The diary has no value to read, so only the write applies.
 
-The timings run in order against each other. Everything a Before the AI script wrote is in place when an After the AI script reads. On the opening turn, an At Game Start script's writes are in place when Before the AI reads, except its entity writes. See [Where Each Timing Reads Entities](#where-each-timing-reads-entities).
+The timings run in order against each other. Everything a Before the AI script wrote is in place when an After the AI script reads. On the opening turn, an At Game Start script's writes are in place when Before the AI reads, except its entity writes. See [Where Each Timing Reads Entities](#user-content-where-each-timing-reads-entities).
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
 
 ### The Story Clock
+
+</summary>
+
 <!-- keywords: calendar, date, day night cycle, duration, time passed, timer, how long slept, always one hour, in game time -->
 
 `clock` describes the story time. Its fields are read-only: a write to one is ignored and reported. To pass time, call `clock.advance`.
@@ -1381,10 +1666,20 @@ The timings run in order against each other. Everything a Before the AI script w
 if (traits.Resting.enabled) clock.advance(8 * 60);
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Turn
+
+</summary>
+
 <!-- keywords: player action, what the player typed, player input, turn count, turn counter, every fifth turn, ooc, what did the player say, what the ai wrote, read the narration, read the reply, read the choices, what choices the player has -->
 
-`turn` holds what the player did, which turn it is, and what the AI wrote back. Its fields are read-only, except `turn.choices` in an After the AI script (see [Change the choices](#change-the-choices)). A write to a read-only field is ignored and reported. `clock`, `location` and `notes` are read-only too. The editor underlines a write to them.
+`turn` holds what the player did, which turn it is, and what the AI wrote back. Its fields are read-only, except `turn.choices` in an After the AI script (see [Change the choices](#user-content-change-the-choices)). A write to a read-only field is ignored and reported. `clock`, `location` and `notes` are read-only too. The editor underlines a write to them.
 
 | Field | What it is |
 | --- | --- |
@@ -1393,7 +1688,7 @@ if (traits.Resting.enabled) clock.advance(8 * 60);
 | `turn.narration` | The page the player sees this turn, with the During AI Output rewrites applied. |
 | `turn.choices` | The choices the player sees this turn, in order, as a list of strings. |
 
-- **The page and choices wait for the reply.** Before the AI, At Game Start and During AI Output read `turn.narration` as `""` and `turn.choices` as `[]`. After the AI reads them filled. To work on each sentence as it streams, use `narration` (see [Narration](#narration)).
+- **The page and choices wait for the reply.** Before the AI, At Game Start and During AI Output read `turn.narration` as `""` and `turn.choices` as `[]`. After the AI reads them filled. To work on each sentence as it streams, use `narration` (see [Narration](#user-content-narration)).
 - **Choices off reads no choices.** When the player turns choices off, `turn.choices` is `[]`.
 - **Between turns, it reads the last page.** A switch the player makes, or a Tool call, reads the page and choices of the last turn that ended. While a turn runs, they read empty until its reply arrives.
 - **The opening turn reads the opening.** `turn.action` is the opening text the AI gets: the player's edit, else the drawn opening. An Opening Narration reads `""`.
@@ -1427,7 +1722,17 @@ An After the AI script can change the choices the player sees. Edit `turn.choice
 if (stats.Bridge.value === 0) turn.choices = turn.choices.filter((choice) => !/bridge/i.test(choice));
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Opening
+
+</summary>
+
 <!-- keywords: drawn opening, which opening, how the story started, opening name, route, branch on the start, ambush start, opening owner, opening text -->
 
 `opening` is the opening this playthrough started from. Every script reads it, on every turn. It is `null` when the game started without one of your openings, so `if (opening)` tells you an opening was drawn. Its fields are read-only.
@@ -1455,7 +1760,17 @@ if (stats.Bridge.value === 0) turn.choices = turn.choices.filter((choice) => !/b
 if (opening?.name === "ambush") stats.Health.value -= 20;
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Location
+
+</summary>
+
 <!-- keywords: move player, teleport, change scene, travel, where am i, current place, go to -->
 
 `locations` holds every location of the world by its code name, as `entities` holds the entities. A name with a space needs brackets: `locations["Old Mill"]`. `location` is the entry of the location the turn is at. Both have the same fields. All fields are read-only, except `image` and `ambience`.
@@ -1468,14 +1783,14 @@ if (opening?.name === "ambush") stats.Health.value -= 20;
 | `description` | The full AI description, with each placeholder chip filled in |
 | `summary` | The short AI summary, with each placeholder chip filled in |
 | `starting` | True when the game can start at the location |
-| `present` | The [entity entries](#entities) at the location. The persona comes first when the player is there, then the entities in `entities` order. A Unique entity is in `present` at its own location, and a follower at the player's. A Generic entity is in `present` at each place one of its presences is, once. An entity with no position is in `present` at every location it lists |
+| `present` | The [entity entries](#user-content-entities) at the location. The persona comes first when the player is there, then the entities in `entities` order. A Unique entity is in `present` at its own location, and a follower at the player's. A Generic entity is in `present` at each place one of its presences is, once. An entity with no position is in `present` at every location it lists |
 | `parent` | The code name of the location that holds this one. Empty at the top level |
 | `children` | The code names of the locations inside this one, in the editor's order |
 | `exits` | The direct ways out of here, each with a `name` (a code name), a `hint` (the Connection's travel hint, or empty), a `distance` (`'nearby'`, or `'far'` across a Far Connection) and `oneWay` (true when the Connection runs this way only). A parent, child or sibling with no Connection is `'nearby'` and two-way. A move can carry the player further than these |
-| `items` | The Item Instances lying at the location. See [Items](#items) |
-| `image` | The name of the Media List image the location shows first, or `null`. Assign an image's name to show it. See [Media](#media) |
-| `ambience` | The name of the Media List sound the location plays, or `null`. Assign a sound's name to play it. See [Media](#media) |
-| `layers` | The Layers of the Layered Image the location shows, by name. See [Layers](#layers) |
+| `items` | The Item Instances lying at the location. See [Items](#user-content-items) |
+| `image` | The name of the Media List image the location shows first, or `null`. Assign an image's name to show it. See [Media](#user-content-media) |
+| `ambience` | The name of the Media List sound the location plays, or `null`. Assign a sound's name to play it. See [Media](#user-content-media) |
+| `layers` | The Layers of the Layered Image the location shows, by name. See [Layers](#user-content-layers) |
 
 In a world with no location, `location.id` and `location.name` are empty, and `location.present` is an empty list. An unknown location name reads as a blank entry.
 
@@ -1491,7 +1806,7 @@ const exit = location.exits[Math.floor(Math.random() * location.exits.length)];
 if (exit) location.move(exit.name);
 ```
 
-`location.move` moves the player into a [locked](World-Editor-Locations#unlocked) location too. To open a locked location to the player, set the [World Option](#world-options) its **Unlocked** requirements read.
+`location.move` moves the player into a [locked](World-Editor-Locations#unlocked) location too. To open a locked location to the player, set the [World Option](#user-content-world-options) its **Unlocked** requirements read.
 
 `location` and its `exits` keep reading the location where the script started, even after `location.move` in the same script. The scripts below it read the new location, with its `present` and `exits`.
 
@@ -1518,7 +1833,17 @@ In an At Game Start script, `location.move` moves the player and does not change
 if (stats.Energy.value <= 0) location.move("Camp");
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Discover
+
+</summary>
+
 <!-- keywords: new character, add npc, spawn, introduce someone, meet, create entity -->
 
 `discover(<text>)` adds a new entity to the turn, as if the AI had introduced it.
@@ -1529,7 +1854,17 @@ if (stats.Energy.value <= 0) location.move("Camp");
 - **A blank name or a blank description throws a TypeError.** Both are trimmed.
 - **The entity clears with its turn.** A regenerate or a stopped turn discards it.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Memory
+
+</summary>
+
 <!-- keywords: remember, add memory, pin memory, recall, story so far, long-term memory, note -->
 
 `memories` is a list of the story's memories: the rows of the Memory panel, oldest first. It holds the summaries the story keeps and the **Custom** memories. A memory that the player deleted is not in it. The list is empty in **Test Code** and the **Test Bench**, where no game runs.
@@ -1597,7 +1932,7 @@ Four calls on a memory write the Memory panel's verdicts. The writes apply when 
 | `remove()` | Erases the memory, as **Delete This Memory** does. The player can restore it in the Memory Manager. A named memory keeps its name |
 
 - **`pin()` and `forget()` are ignored on a Custom memory.** The run lists each one as ignored. `edit(text)` and `remove()` work on a Custom memory.
-- **A verdict, an edit or a removal persists through a rewind**, as the player's does, except an edit or a removal on a [named memory](#named-memories).
+- **A verdict, an edit or a removal persists through a rewind**, as the player's does, except an edit or a removal on a [named memory](#user-content-named-memories).
 - **A World Tool can write a verdict too.** An On Call Tool's verdict applies when the turn ends. An After the AI Tool's verdict applies with the After the AI scripts.
 
 ```js
@@ -1609,7 +1944,17 @@ const last = memories.filter((m) => !m.custom).at(-1);
 if (last && !last.kept) last.pin();
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Notes
+
+</summary>
+
 <!-- keywords: player notes, notes text, read notes -->
 
 `notes` is the player's notes, as one text. It is empty in **Test Code** and the **Test Bench**, where no game runs. It is read-only.
@@ -1619,7 +1964,17 @@ if (last && !last.kept) last.pin();
 if (notes.includes("swordfish")) traits.GateOpen.enabled = true;
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Diary
+
+</summary>
+
 <!-- keywords: character diary, journal, entity memory, what they remember, first person -->
 
 `entities.<Entity>.diary(<text>)` adds a line to an entity's diary for this turn, after the AI's entry. The AI still writes its entry. A diary line reads in the entity's own voice. The key also resolves as an id: `entities["<id>"].diary(<text>)`.
@@ -1633,7 +1988,17 @@ if (notes.includes("swordfish")) traits.GateOpen.enabled = true;
 if (traits.Betrayed.enabled) entities.Mira.diary("I trusted them, and they sold me out.");
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Code Beats the AI
+
+</summary>
+
 <!-- keywords: who wins, ai overrides, script vs ai, precedence location clock -->
 
 A script's move, advance or discovery wins over the AI's answer for the same turn. Memory and diary lines are the exception. They join the AI's summary and diary entries. With no script write, the AI's answer applies.
@@ -1646,7 +2011,17 @@ A stat re-roll treats them in three ways:
 - **Made again from the new stats:** memories, named memories, appended lines, diary lines and `meet()` calls. A `pin()`, `forget()`, `edit()` or `remove()` on an unnamed memory is undone first.
 - **Left alone:** a memory that the player edited or deleted.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Examples
+
+</summary>
+
 <!-- keywords: sample scripts, cookbook, survival needs, decay over time, combat math, rng, randomness same number, soft cap, copy paste ideas -->
 
 #### Percentage-Based Stat
@@ -1789,10 +2164,20 @@ return baseRate * activityMultiplier * sizeFactor;
 
 > 💡 **Use the `regen` field for plain regeneration.** Regen at a fixed rate already scales with story hours, with no code. Use `clock.deltaHours` when the rate depends on something else: the time of day, another stat or a threshold.
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
 ## Advanced Examples
 <!-- keywords: rpg attributes, hp per level, leveling up, exhaustion, tiredness, encumbrance, inventory weight, spell strength, dnd style -->
 
+<details><summary>
+
 ### Stat Scaling with Level
+
+</summary>
+
 
 ```javascript
 // Scale Health based on Level and Constitution
@@ -1811,7 +2196,17 @@ const constitutionBonus = (constitution - 10) * 2;
 return baseHealth + levelBonus + constitutionBonus;
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Fatigue System
+
+</summary>
+
 
 ```javascript
 // Calculate Fatigue based on recent actions and Stamina
@@ -1829,7 +2224,17 @@ const staminaFactor = 1 - (stamina / staminaMax);
 return Math.min(actionFatigue * staminaFactor, 100);
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Carrying Capacity
+
+</summary>
+
 
 ```javascript
 // Calculate Carrying Capacity based on Strength
@@ -1852,7 +2257,17 @@ if (strength <= 50) {
 return capacity;
 ```
 
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
+
+<details><summary>
+
 ### Magical Power
+
+</summary>
+
 
 ```javascript
 // Calculate Magical Power based on Intelligence, Wisdom, and current Mana
@@ -1872,3 +2287,8 @@ const manaFactor = 0.5 + (0.5 * (mana / maxMana));
 
 return (basePower + wisdomBonus) * manaFactor;
 ```
+
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+
+</details>
