@@ -4,7 +4,7 @@
 <li><a href="Home">🏠 Home</a></li>
 </ul>
 
-<details open><summary><b>Playing</b></summary>
+<details open><summary><h3>Playing</h3></summary>
 <ul>
 <li><a href="Connect-Your-Own-AI">🔌 Connect Your Own AI</a></li>
 <li><a href="Install-on-Android">📱 Install on Android</a></li>
@@ -12,10 +12,9 @@
 <li><a href="Avatars">🧍 Avatars</a></li>
 <li><a href="Starting-a-Game">🚪 Starting a Game</a></li>
 <li><a href="How-to-Play">🎮 How to Play</a></li>
-<li><details open><summary><a href="Formaquestion">❓ Formaquestion</a></summary>
+<li><a href="Formaquestion">❓ Formaquestion</a>
 <ul>
-<li><kbd><b><a href="Formaquestion-Settings">⚙️ Formaquestion Settings</a></b></kbd>
-<details open><summary>On this page</summary>
+<li><mark><b>&nbsp;⚙️ Formaquestion Settings&nbsp;</b></mark>
 <ul>
 <li><a href="#how-to-use-a-different-ai-for-help">How to Use a Different AI for Help</a></li>
 <li><a href="#how-to-edit-the-preset-that-help-uses">How to Edit the Preset That Help Uses</a></li>
@@ -29,23 +28,13 @@
 <li><a href="#how-to-use-formaquestion-as-a-plain-chat">How to Use Formaquestion as a Plain Chat</a></li>
 <li><a href="#general">General</a></li>
 <li><a href="#endpoint">Endpoint</a></li>
-<li><a href="#prompts">Prompts</a>
-<ul>
-<li><a href="#the-preset-file">The Preset File</a></li>
+<li><a href="#prompts">Prompts</a></li>
+<li><a href="#tools">Tools</a></li>
 </ul>
 </li>
-<li><a href="#tools">Tools</a>
-<ul>
-<li><a href="#how-to-let-your-ai-read-more-of-the-guide">How to Let Your AI Read More of the Guide</a></li>
-<li><a href="#my-tools">My Tools</a></li>
-<li><a href="#how-to-share-tools-with-the-games-list">How to Share Tools With the Game's List</a></li>
-</ul>
-</li>
-</ul>
-</details></li>
 <li><a href="Formaquestion-Mascot">🧸 Formaquestion Mascot</a></li>
 </ul>
-</details></li>
+</li>
 <li><a href="Saves-and-Backup">💾 Saves and Backup</a></li>
 <li><a href="Memory">🧠 Story Memory</a></li>
 <li><a href="Entities">🎭 Entities in Game</a></li>
@@ -53,39 +42,15 @@
 <li><a href="Community-Creations">🌐 Community Creations</a></li>
 <li><a href="Account">👤 Your Account</a></li>
 <li><a href="Feedback">💬 Bugs and Suggestions</a></li>
-<li><details><summary><a href="Settings">⚙️ Settings</a></summary>
-<ul>
-<li><a href="Endpoint-Settings">🔌 Endpoint Settings</a></li>
-<li><a href="Prompts">📜 Prompts</a></li>
-<li><a href="Prompt-Chips">🔣 Prompt Chips</a></li>
-<li><a href="Tools">🧰 Tools</a></li>
-<li><a href="Image-Generation">🎨 Image Generation</a></li>
-</ul>
-</details></li>
+<li><a href="Settings">⚙️ Settings</a></li>
 </ul>
 </details>
 
-<details><summary><b>Reference</b></summary>
+<details><summary><h3>Reference</h3></summary>
 <ul>
 <li><a href="Glossary">🔤 Glossary</a></li>
 <li><a href="TextFormatting">✍️ Text Formatting</a></li>
-<li><details><summary><a href="WorldEditor">🛠️ World Editor</a></summary>
-<ul>
-<li><a href="World-Editor-Overview">🌍 Overview</a></li>
-<li><a href="World-Editor-Media">📦 Media</a></li>
-<li><a href="World-Editor-Openings">🎬 Openings</a></li>
-<li><a href="World-Editor-Stats">📊 Stats</a></li>
-<li><a href="World-Editor-Entities">🎭 Entities</a></li>
-<li><a href="World-Editor-Items">🎒 Items</a></li>
-<li><a href="World-Editor-Locations">🗺️ Locations</a></li>
-<li><a href="World-Editor-Traits">🧬 Traits</a></li>
-<li><a href="World-Editor-Effects">⏳ Effects</a></li>
-<li><a href="World-Editor-Options">🔘 Options</a></li>
-<li><a href="World-Editor-Blueprints">🔗 Blueprints</a></li>
-<li><a href="World-Editor-Dictionary">📖 Dictionary</a></li>
-<li><a href="World-Editor-Placeholders">🧩 Placeholders</a></li>
-</ul>
-</details></li>
+<li><a href="WorldEditor">🛠️ World Editor</a></li>
 <li><a href="Test-Bench">🧪 Test Bench</a></li>
 <li><a href="Persona-Authoring">🪪 Personas for Authors</a></li>
 <li><a href="WorldFormat">📐 World Format</a></li>
@@ -95,7 +60,7 @@
 </ul>
 </details>
 
-<details><summary><b>Project</b></summary>
+<details><summary><h3>Project</h3></summary>
 <ul>
 <li><a href="Changelog">📝 Changelog</a></li>
 </ul>

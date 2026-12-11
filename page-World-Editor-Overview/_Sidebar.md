@@ -4,7 +4,7 @@
 <li><a href="Home">🏠 Home</a></li>
 </ul>
 
-<details><summary><b>Playing</b></summary>
+<details><summary><h3>Playing</h3></summary>
 <ul>
 <li><a href="Connect-Your-Own-AI">🔌 Connect Your Own AI</a></li>
 <li><a href="Install-on-Android">📱 Install on Android</a></li>
@@ -12,12 +12,7 @@
 <li><a href="Avatars">🧍 Avatars</a></li>
 <li><a href="Starting-a-Game">🚪 Starting a Game</a></li>
 <li><a href="How-to-Play">🎮 How to Play</a></li>
-<li><details><summary><a href="Formaquestion">❓ Formaquestion</a></summary>
-<ul>
-<li><a href="Formaquestion-Settings">⚙️ Formaquestion Settings</a></li>
-<li><a href="Formaquestion-Mascot">🧸 Formaquestion Mascot</a></li>
-</ul>
-</details></li>
+<li><a href="Formaquestion">❓ Formaquestion</a></li>
 <li><a href="Saves-and-Backup">💾 Saves and Backup</a></li>
 <li><a href="Memory">🧠 Story Memory</a></li>
 <li><a href="Entities">🎭 Entities in Game</a></li>
@@ -25,26 +20,17 @@
 <li><a href="Community-Creations">🌐 Community Creations</a></li>
 <li><a href="Account">👤 Your Account</a></li>
 <li><a href="Feedback">💬 Bugs and Suggestions</a></li>
-<li><details><summary><a href="Settings">⚙️ Settings</a></summary>
-<ul>
-<li><a href="Endpoint-Settings">🔌 Endpoint Settings</a></li>
-<li><a href="Prompts">📜 Prompts</a></li>
-<li><a href="Prompt-Chips">🔣 Prompt Chips</a></li>
-<li><a href="Tools">🧰 Tools</a></li>
-<li><a href="Image-Generation">🎨 Image Generation</a></li>
-</ul>
-</details></li>
+<li><a href="Settings">⚙️ Settings</a></li>
 </ul>
 </details>
 
-<details open><summary><b>Reference</b></summary>
+<details open><summary><h3>Reference</h3></summary>
 <ul>
 <li><a href="Glossary">🔤 Glossary</a></li>
 <li><a href="TextFormatting">✍️ Text Formatting</a></li>
-<li><details open><summary><a href="WorldEditor">🛠️ World Editor</a></summary>
+<li><a href="WorldEditor">🛠️ World Editor</a>
 <ul>
-<li><kbd><b><a href="World-Editor-Overview">🌍 Overview</a></b></kbd>
-<details open><summary>On this page</summary>
+<li><mark><b>&nbsp;🌍 Overview&nbsp;</b></mark>
 <ul>
 <li><a href="#how-to-set-the-worlds-images">How to Set the World's Images</a></li>
 <li><a href="#how-to-add-background-music">How to Add Background Music</a></li>
@@ -54,7 +40,7 @@
 <li><a href="#the-right-column-custom-prompts">The right column: Custom Prompts</a></li>
 <li><a href="#upload-or-link">Upload or link</a></li>
 </ul>
-</details></li>
+</li>
 <li><a href="World-Editor-Media">📦 Media</a></li>
 <li><a href="World-Editor-Openings">🎬 Openings</a></li>
 <li><a href="World-Editor-Stats">📊 Stats</a></li>
@@ -68,7 +54,7 @@
 <li><a href="World-Editor-Dictionary">📖 Dictionary</a></li>
 <li><a href="World-Editor-Placeholders">🧩 Placeholders</a></li>
 </ul>
-</details></li>
+</li>
 <li><a href="Test-Bench">🧪 Test Bench</a></li>
 <li><a href="Persona-Authoring">🪪 Personas for Authors</a></li>
 <li><a href="WorldFormat">📐 World Format</a></li>
@@ -78,7 +64,7 @@
 </ul>
 </details>
 
-<details><summary><b>Project</b></summary>
+<details><summary><h3>Project</h3></summary>
 <ul>
 <li><a href="Changelog">📝 Changelog</a></li>
 </ul>
