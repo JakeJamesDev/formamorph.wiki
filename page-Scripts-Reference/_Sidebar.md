@@ -36,7 +36,13 @@
 <li><mark><b>&nbsp;🧮 Scripts Reference&nbsp;</b></mark>
 <ul>
 <li><a href="#user-content-quick-reference">Quick Reference</a></li>
-<li><a href="#user-content-writing-scripts">Writing Scripts</a></li>
+<li><a href="#user-content-start-here">Start Here</a></li>
+<li><a href="#user-content-stat-scripts">Stat Scripts</a></li>
+<li><a href="#user-content-persona-and-entities">Persona and Entities</a></li>
+<li><a href="#user-content-places-and-things">Places and Things</a></li>
+<li><a href="#user-content-world-data">World Data</a></li>
+<li><a href="#user-content-story-and-time">Story and Time</a></li>
+<li><a href="#user-content-player-and-run">Player and Run</a></li>
 <li><a href="#user-content-advanced-examples">Advanced Examples</a></li>
 </ul>
 </li>
