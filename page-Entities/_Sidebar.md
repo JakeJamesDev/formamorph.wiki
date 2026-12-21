@@ -19,6 +19,7 @@
 <ul>
 <li><a href="#how-to-see-who-is-in-the-scene">How to See Who Is in the Scene</a></li>
 <li><a href="#how-to-add-your-own-entities-to-a-game">How to Add Your Own Entities to a Game</a></li>
+<li><a href="#how-to-hide-an-entity-for-now">How to Hide an Entity for Now</a></li>
 <li><a href="#how-to-remove-an-entity-from-your-game">How to Remove an Entity from Your Game</a></li>
 <li><a href="#how-to-get-descriptions-for-new-entities">How to Get Descriptions for New Entities</a></li>
 <li><a href="#three-kinds-of-entity">Three Kinds of Entity</a></li>

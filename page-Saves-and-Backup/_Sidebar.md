@@ -20,6 +20,8 @@
 <li><a href="#how-to-export-a-save">How to Export a Save</a></li>
 <li><a href="#how-to-import-a-save">How to Import a Save</a></li>
 <li><a href="#how-to-make-a-backup">How to Make a Backup</a></li>
+<li><a href="#auto-backups">Auto Backups</a></li>
+<li><a href="#backup-reminder">Backup Reminder</a></li>
 <li><a href="#how-to-restore-a-backup">How to Restore a Backup</a></li>
 <li><a href="#how-to-update-the-desktop-app">How to Update the Desktop App</a></li>
 <li><a href="#the-save-game-dialog">The Save Game Dialog</a></li>
@@ -29,6 +31,7 @@
 <li><a href="#when-a-world-cant-be-read">When a World Can't Be Read</a></li>
 <li><a href="#the-backup--restore-dialog">The Backup &amp; Restore Dialog</a></li>
 <li><a href="#where-your-data-lives">Where Your Data Lives</a></li>
+<li><a href="#the-restore-your-data-dialog">The Restore Your Data Dialog</a></li>
 <li><a href="#the-merge-your-other-data-dialog">The Merge Your Other Data Dialog</a></li>
 <li><a href="#app-updates">App Updates</a></li>
 </ul>
